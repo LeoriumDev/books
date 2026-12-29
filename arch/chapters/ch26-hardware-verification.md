@@ -341,7 +341,7 @@ The same methods work outside of chips. The Linux kernel accepts a small program
 
 </details>
 
-## 26.6 In a company
+## 26.6 Teams, emulators, and the end of testing
 
 ### Who does what
 

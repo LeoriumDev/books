@@ -114,7 +114,7 @@ The gray wires are not dead. They carry values too: *b* has the content of some 
 
 ### The constant
 
-Between the instruction and the wire *constant* stands a small circuit, the **immediate generator**. It puts the bits of the constant in order and copies the sign bit, as you did by hand in Sections 10.2 to 10.4. It has no adder, only wires and a few small multiplexers. In this book, we do not print it, because it is a homework exercise in many courses. Our processor below gets the ready constant from a second memory.
+Between the instruction and the wire *constant* stands a small circuit, the **immediate generator**. It puts the bits of the constant in order and copies the sign bit, as you did by hand in Sections 10.2 to 10.4. It has no adder, only wires and a few small multiplexers. We do not print it here, because it is a good exercise. Our processor below gets the ready constant from a second memory.
 
 ### Check yourself
 

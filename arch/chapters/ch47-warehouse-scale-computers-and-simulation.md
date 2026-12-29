@@ -420,7 +420,7 @@ Allow 75 minutes, on paper, without a computer.
 
 1. 48 servers per rack with 50 Gbit/s each, and 6 cables of 200 Gbit/s upward. What is the oversubscription? How much does each server get in the worst case?
 2. Each machine is slow for 0.1% of its requests. A page asks 500 of them. Which share of the pages is slow?
-3. Run MapReduce by hand for "largest temperature per city": (Tainan, 31) (Taipei, 28) | (Tainan, 33) (Hualien, 27) | (Taipei, 30) (Tainan, 29). What does map output, what does reduce do? Why may one take the maximum already on the map machine? Is this also true for the *average*?
+3. Run MapReduce by hand for "largest temperature per city": (Lima, 31) (Rome, 28) | (Lima, 33) (Cairo, 27) | (Rome, 30) (Lima, 29). What does map output, what does reduce do? Why may one take the maximum already on the map machine? Is this also true for the *average*?
 4. The computers of a building need 6 MW, the PUE is 1.3. Energy per year? Cost at \$0.10 per kWh? What does a PUE of 1.1 save?
 5. A server needs 80 W idle and 240 W full. How much work per joule does it do at 25%, compared with 100%?
 6. A server costs \$7,200 and lasts 60 months. No interest. It uses 200 W on average, PUE 1.25, \$0.08 per kWh, 730 hours per month. Cost per month? Share of electricity?
@@ -435,7 +435,7 @@ Allow 75 minutes, on paper, without a computer.
 
 1. 2,400 / 1,200 = 2. 25 Gbit/s.
 2. 1 - 0.999^500 = 39%.
-3. Map outputs (city, temperature), reduce takes the largest: Hualien 27, Tainan 33, Taipei 30. The maximum of maxima is the maximum, so fewer data travel. The average of averages is wrong if the numbers of values differ. Send (sum, count) instead.
+3. Map outputs (city, temperature), reduce takes the largest: Cairo 27, Lima 33, Rome 30. The maximum of maxima is the maximum, so fewer data travel. The average of averages is wrong if the numbers of values differ. Send (sum, count) instead.
 4. 6 · 1.3 · 8,760 = 68,328 MWh, \$6.83 million. With 1.1: 57,816 MWh, saves \$1.05 million.
 5. Power 80 + 0.25 · 160 = 120 W. 0.25 · 240 / 120 = 50%.
 6. 120 + 0.2 · 1.25 · 730 · 0.08 = 120 + 14.60 = \$134.60. 11%.

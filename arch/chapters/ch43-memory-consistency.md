@@ -2,7 +2,7 @@
 
 One thread writes a message and then sets a flag. Another one waits for the flag and then reads the message. It sees the flag, reads, and gets the *old* message. Both programs are correct line by line, the caches are coherent, and no line of code was executed twice.
 
-The explanation: the two stores did not become visible in the order in which they were written. Every modern processor does such things, and compilers do even more. This chapter says exactly which orders a machine promises, how to demand the missing ones, and how a normal programmer can avoid the question. It is the most abstract chapter of this part. So we test everything: on the Mac, and with a machine that tries every order.
+The explanation: the two stores did not become visible in the order in which they were written. Every modern processor does such things, and compilers do even more. This chapter says exactly which orders a machine promises, how to demand the missing ones, and how a normal programmer can avoid the question. We test everything: on the Mac, and with a machine that tries every order.
 
 By the end of this chapter, you can:
 
@@ -403,7 +403,7 @@ The MIPS R10000 of the 1990s even provided full SC with this trick. In 1998, Mar
 
 So why did RISC-V choose a weak model? The manual gives the reason: it should allow the simplest and the most aggressive cores, and also those inside of larger systems. Strong models cost area, energy, and effort for verification. Every program for the weak model also runs on a machine with TSO. The opposite is not true: programs that were tested only on TSO machines are often wrong here. This is a real danger, and it was discussed for years.
 
-### A case from a company
+### A missing acquire
 
 In 2021, researchers at Huawei published a tool, **VSync**, that does what our lab does: it goes through all orders that a weak model allows, but for real locks. They used it on a lock in one of the company's products, an MCS lock (Chapter 45). An *acquire* was missing. The result was seriously corrupted data. The error had come in when code for x86 was carried over to Arm: on x86, the missing acquire costs nothing and changes nothing.
 

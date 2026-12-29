@@ -41,7 +41,7 @@ Each chapter has the same shape, so that you always know where you are.
 5. **The quiz** shows what stayed in your memory.
 6. **Key terms and references** come last. The terms are also given in Traditional Chinese, and the references name the pages to read, and the papers worth reading in full.
 
-The numbers in the text are not decoration. Programs were run, compilers were asked, and numbers from other people come with a reference. [About this book](about.md) says how it was checked, and what was not.
+The numbers in the text come from programs that were run and compilers that were asked. Numbers from other people come with a reference. [About this book](about.md) says how it was checked, and what was not.
 
 ### The labs
 

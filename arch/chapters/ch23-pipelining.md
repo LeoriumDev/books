@@ -173,7 +173,7 @@ So one builds a shortcut: from the pipeline registers behind EX and MEM, wires l
 
 An arrow in such a drawing may never point back to an earlier cycle. Use this as a test for any idea.
 
-A small circuit compares register numbers and sets the multiplexers. We do not print it here. It is a homework exercise in many courses, and finding its special cases is the best part. But you can find them on paper: What if two older instructions both write the register? What if the register is `x0`? What if the older instruction writes nothing at all, such as a store?
+A small circuit compares register numbers and sets the multiplexers. We do not print it here, because it is a good exercise. You can find its special cases on paper: What if two older instructions both write the register? What if the register is `x0`? What if the older instruction writes nothing at all, such as a store?
 
 ### Loads
 

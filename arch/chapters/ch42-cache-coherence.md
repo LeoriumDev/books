@@ -296,7 +296,7 @@ With eight threads, the difference is a factor of 52. The program with the neigh
 <figcaption><b>Figure 42.8</b> The numbers of Table 42.3. The long bars are the price of a shared line. No thread ever reads the counter of another one.</figcaption>
 </figure>
 
-### A case from a company
+### Twelve percent of the machines
 
 In 2022, engineers at Netflix moved a Java service to machines with three times as many hardware threads (48 instead of 16; Amazon calls them vCPUs, and two of them share a core). They expected about three times the throughput. They got 25% more.
 

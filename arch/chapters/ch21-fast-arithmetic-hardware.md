@@ -1,6 +1,6 @@
 # Chapter 21. Fast arithmetic hardware
 
-In the lab of a school, one builds an adder and a multiplier and is proud that they are right. In a company, the question begins there: can it be twice as fast, at half the area, with a third of the energy? The units for arithmetic are among the most carefully optimized circuits of all. A chip for language models contains tens of thousands of them, and each saved gate is saved tens of thousands of times.
+When an adder or a multiplier gives the right result, the next question is what it costs. Can it be twice as fast, at half the area, with a third of the energy? The units for arithmetic are among the most carefully optimized circuits of all. A chip for language models contains tens of thousands of them, and each saved gate is saved tens of thousands of times.
 
 Chapter 18 showed fast adders. This chapter builds everything else from them: multiplication, division, and floating point. All numbers for area, delay, and energy were measured with the open 130 nm cells of Chapter 25.
 

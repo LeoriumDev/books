@@ -4,7 +4,7 @@
 
 ## Who made it
 
-Leorium started this book, chose what it covers and how it explains, and asked for many changes on the way. Most of the text, the programs, and the figures were written with Claude, an AI model by Anthropic. You should know this, because such a model can write a wrong sentence that sounds right. So the book was built to be checked.
+This book is by Leorium. Most of the text, the programs, and the figures were written with Claude, an AI model by Anthropic. You should know this, because such a model can write a wrong sentence that sounds right. So the book was built to be checked.
 
 ## How it was checked
 
