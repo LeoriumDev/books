@@ -1,0 +1,34 @@
+name: Report a mistake
+description: A wrong number, a sentence that is hard to follow, or a lab test that rejects a right solution
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping. Issues are public, so leave out anything private.
+  - type: dropdown
+    id: book
+    attributes:
+      label: Book
+      options:
+        - Computer Architecture
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page, or a link to the line in this repository
+      placeholder: https://leorium.com/arch/ch10
+    validations:
+      required: true
+  - type: textarea
+    id: mistake
+    attributes:
+      label: What is wrong?
+      description: The section, the exact words or numbers, and why you think they are wrong
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Only for labs and programs
+      description: Your system, your compiler with its version, and what the test printed
