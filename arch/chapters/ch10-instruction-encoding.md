@@ -655,7 +655,7 @@ int starts(const uint16_t *code, int n, int *where) {
 
 ## Quiz 10
 
-Allow 60 minutes, on paper, with Figure 10.1 and Table 10.1 beside you. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, with Figure 10.1 and Table 10.1 beside you.
 
 1. Encode `and t0,s1,a7`.
 

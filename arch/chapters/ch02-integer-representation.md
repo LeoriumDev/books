@@ -681,7 +681,7 @@ Part 1: 180 and -76; `0xd3`; `0xffb4`; 100 + 50 = 150, which reads as -106; -77 
 
 ## Quiz 2
 
-Allow 60 minutes, on paper, without a compiler. `int` has 32 bits. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a compiler. `int` has 32 bits.
 
 1. Write `0x2F5` in decimal and 1000 in hexadecimal. How many address bits does a memory of 16 GiB need?
 

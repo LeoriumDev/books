@@ -451,7 +451,7 @@ Then measure your functions with a clock. Without the cache model, `rd` and `wr`
 
 ## Quiz 28
 
-Allow 50 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer.
 
 1. A loop reads every third `float` of a large array. The blocks have 64 bytes. What is the miss rate?
 2. A table has 1,000 rows and 500 columns of `int`. The outer loop runs over the columns. The cache has 8 KiB, blocks of 32 bytes, and 2 ways. About how many accesses miss, and how many after exchanging the loops?

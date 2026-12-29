@@ -484,7 +484,7 @@ The files are in [lab-40.zip](https://leorium.com/arch/downloads/lab-40.zip). St
 
 ## Quiz 40
 
-Allow 60 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a computer.
 
 1. What do the 32 threads of a warp share, and what does each have for itself?
 2. A warp executes 12 instructions between two loads, and a load takes 468 cycles. How many warps are needed? Which part of the core is used with 24?

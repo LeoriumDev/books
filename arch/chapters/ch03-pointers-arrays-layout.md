@@ -825,7 +825,7 @@ Part 1: `struct packet` has `length` at 4, `flag` at 8, and size 12. `struct sam
 
 ## Quiz 3
 
-Allow 60 minutes, on paper, without a compiler. Assume RV32 unless a question says otherwise. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a compiler. Assume RV32 unless a question says otherwise.
 
 1. `short v[6]; short *p = &v[1], *q = &v[5];` Give `q - p`, `(char *)q - (char *)p`, and `sizeof v / sizeof *p`.
 

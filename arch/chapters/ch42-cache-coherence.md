@@ -45,7 +45,7 @@ Both rules are about whole *lines*, not words. A cache has one tag and one state
 
 ### What coherence does not promise
 
-Coherence is about *one* location. It does not say in which order another core sees my writes to *two* locations. This is the question of **consistency**, and the topic of Chapter 43. The two words are often confused, also in interviews.
+Coherence is about *one* location. It does not say in which order another core sees my writes to *two* locations. This is the question of **consistency**, and the topic of Chapter 43. The two words are often confused.
 
 Coherence is also only about caches. A value that the compiler keeps in a register is not in a cache, and no protocol will update it (Section 41.2). And on small chips, some devices do not take part (Section 33.3).
 
@@ -467,7 +467,7 @@ Then delete the line in `still` that treats the Upgrade, and read what the check
 
 ## Quiz 42
 
-Allow 50 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer.
 
 1. What are the two rules of coherence? Which one is broken in Figure 42.1?
 2. What do the four letters of MESI mean? In which states is the value in the memory old?

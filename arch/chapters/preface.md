@@ -8,9 +8,9 @@ It keeps asking three questions. How does it work? Why was it built this way, an
 
 You need to know the syntax of C: variables, loops, functions, and `printf`. That is all. You do not need assembly language, electronics, algorithms, or an operating systems course. Every new term is explained where it first appears, with an example that has real numbers.
 
-Starting from zero does not mean staying there. The later sections of a chapter reach the level of a graduate course in computer systems. You will read original research papers, judge design decisions with numbers, and see how companies such as Arm, NVIDIA, Google, and Apple solve the same problems in products. Three kinds of readers may find it useful:
+You will read original research papers, judge design decisions with numbers, and see how companies such as Arm, NVIDIA, Google, and Apple solve the same problems in products. Three kinds of readers may find it useful:
 
-- **students** who take a course in computer organization or architecture, or prepare for graduate study;
+- **students** who take a course in computer organization or architecture;
 - **programmers** who want to know why their code is slow, or what a debugger is showing them;
 - **future engineers** of compilers, operating systems, and chips, who need the whole picture before they specialize.
 
@@ -35,7 +35,7 @@ The examples use RISC-V, an open instruction set. It is small enough to learn co
 Each chapter has the same shape, so that you always know where you are.
 
 1. **A short introduction** says what the chapter answers and which chapters you need before it.
-2. **The sections** explain one idea at a time. Each starts with a plain case and ends with the hard one. At the end of a section, two or three questions under *Check yourself* tell you whether to go on.
+2. **The sections** explain one idea at a time, starting with a plain case. At the end of a section, two or three questions under *Check yourself* tell you whether to go on.
 3. **The summary** fits on one screen. Use it to review.
 4. **The lab** lets you build or measure something.
 5. **The quiz** shows what stayed in your memory.
@@ -57,15 +57,15 @@ FAIL  sat_add(5, -3)
 4 of 32 checks pass
 ```
 
-The parts go from easy to hard, usually in this order. First you **predict** a result on paper, because a wrong prediction teaches more than a right one that you only read. Then you **build**: a memory allocator, a linker, a trap handler, an arithmetic unit made of gates. At the end you **explain**, with a few questions that a test cannot check. A solution with answers is included, closed until you open it. Try for at least half an hour before you do.
+The parts usually come in this order. First you **predict** a result on paper, because a wrong prediction teaches more than a right one that you only read. Then you **build**: a memory allocator, a linker, a trap handler, an arithmetic unit made of gates. At the end you **explain**, with a few questions that a test cannot check. A solution with answers is included, closed until you open it. Try for at least half an hour before you do.
 
 ### The quizzes
 
-A quiz has 8 to 12 questions and takes 45 to 75 minutes, on paper and without a computer. The first questions check the basics, such as this one from Chapter 5:
+A quiz has 8 to 12 questions and takes 45 to 75 minutes, on paper and without a computer. Some questions ask you to calculate, such as this one from Chapter 5:
 
 > Decode the binary32 pattern `0xC2F70000`. Encode 0.15625 in binary32.
 
-The last ones ask you to judge, as a graduate exam or a job interview would. This one is from Chapter 8:
+Others ask you to judge a design. This one is from Chapter 8:
 
 > A processor has 12 levels of gates in its cycle. A new instruction would halve the time of one kind of loop, but it adds a level. The loop takes 10% of the cycles of your programs. Should you add the instruction? From which share on is it worth it?
 
@@ -154,10 +154,10 @@ The book has nine parts.
 |---|---|---|
 | 27 | [Caches](ch27-caches.md) | Why most memory accesses are fast, and when they are not |
 | 28 | [Cache-friendly code](ch28-cache-friendly-code.md) | Changing a program so that the cache works for it |
-| 29 | [Advanced caches](ch29-advanced-caches.md) *(extra)* | Replacement, prefetching, and many misses at once |
+| 29 | [Cache replacement and prefetching](ch29-advanced-caches.md) *(extra)* | Replacement, prefetching, and many misses at once |
 | 30 | [Main memory](ch30-main-memory.md) *(extra)* | How DRAM works, and how a controller plans its accesses |
 | 31 | [Virtual memory and the operating system](ch31-virtual-memory.md) | Page tables and the TLB: every program with its own memory |
-| 32 | [Address translation and protection in depth](ch32-address-translation-and-protection-in-depth.md) *(extra)* | Virtual machines and other levels of protection |
+| 32 | [TLBs, memory protection, and virtual machines](ch32-address-translation-and-protection-in-depth.md) *(extra)* | Virtual machines and other levels of protection |
 | 33 | [Devices, buses, and DMA](ch33-devices-buses-dma.md) | How the processor talks to disks, networks, and keyboards |
 | 34 | [Storage, networks, and dependability](ch34-storage-networks-dependability.md) *(extra)* | Data that survives failures, and data that travels |
 

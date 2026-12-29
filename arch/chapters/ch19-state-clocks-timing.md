@@ -474,7 +474,7 @@ The files are in [lab-19.zip](https://leorium.com/arch/downloads/lab-19.zip). It
 
 ## Quiz 19
 
-Allow 70 minutes, on paper, without a computer. Use the flip-flop of this chapter: setup 50 ps, hold 30 ps, clock to output 40 to 60 ps. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer. Use the flip-flop of this chapter: setup 50 ps, hold 30 ps, clock to output 40 to 60 ps.
 
 1. What does a D latch do while its clock is 1, and what while it is 0? What does a flip-flop do?
 

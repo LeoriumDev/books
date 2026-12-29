@@ -505,7 +505,7 @@ Then measure your own computer: `extra/roof.c` prints its roofline (for processo
 
 ## Quiz 44
 
-Allow 50 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer.
 
 1. A program needs 60 s on one core, 20% of it serial. How long with 8 cores? What is the limit?
 2. What is the difference between strong and weak scaling? Give an example for each.

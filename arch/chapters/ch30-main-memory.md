@@ -442,7 +442,7 @@ The files are in [lab-30.zip](https://leorium.com/arch/downloads/lab-30.zip). St
 
 ## Quiz 30
 
-Allow 60 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a computer.
 
 1. What happens to the bits of a row while it is opened, and what do the sense amplifiers do?
 2. tRCD = CL = tRP = 14 ns, the burst takes 3 ns. Give the time of a read for the three cases.

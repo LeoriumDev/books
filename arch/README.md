@@ -59,10 +59,10 @@ Issues are public, so leave out anything private. A pull request is welcome too,
 
 - [27 Caches](chapters/ch27-caches.md)
 - [28 Cache-friendly code](chapters/ch28-cache-friendly-code.md)
-- [29 Advanced caches](chapters/ch29-advanced-caches.md)
+- [29 Cache replacement and prefetching](chapters/ch29-advanced-caches.md)
 - [30 Main memory](chapters/ch30-main-memory.md)
 - [31 Virtual memory and the operating system](chapters/ch31-virtual-memory.md)
-- [32 Address translation and protection in depth](chapters/ch32-address-translation-and-protection-in-depth.md)
+- [32 TLBs, memory protection, and virtual machines](chapters/ch32-address-translation-and-protection-in-depth.md)
 - [33 Devices, buses, and DMA](chapters/ch33-devices-buses-dma.md)
 - [34 Storage, networks, and dependability](chapters/ch34-storage-networks-dependability.md)
 

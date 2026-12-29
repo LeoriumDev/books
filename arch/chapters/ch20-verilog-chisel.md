@@ -637,7 +637,7 @@ The files are in [lab-20.zip](https://leorium.com/arch/downloads/lab-20.zip). Wr
 
 ## Quiz 20
 
-Allow 70 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer.
 
 1. What does the tool build for each line? (a) `assign y = {4{s}} & a;` with 4-bit *a* (`{4{s}}` is *s* four times) (b) `assign y = a == b;` (c) `always @(posedge clk) if (e) q <= d;`
 

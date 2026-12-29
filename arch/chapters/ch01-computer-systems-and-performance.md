@@ -632,7 +632,7 @@ Part 1: `a1` = 8, `a0` = 136, `a4` = 30, `a5` = 40. Then the word at address 140
 
 ## Quiz 1
 
-Allow 50 minutes, on paper, with a calculator. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, with a calculator.
 
 1. True or false, with a reason: (a) Two processors with the same ISA run the same program in the same time. (b) A program compiled for RISC-V runs on an Arm processor if both are 32-bit machines. (c) Moore's law says that processors double in speed every two years.
 

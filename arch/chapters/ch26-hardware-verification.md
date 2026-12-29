@@ -428,7 +428,7 @@ The files are in [lab-26.zip](https://leorium.com/arch/downloads/lab-26.zip). St
 
 ## Quiz 26
 
-Allow 75 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 75 minutes, on paper, without a computer.
 
 1. Give a safety rule and a liveness rule for a traffic light at a crossing.
 2. "If `full` is 1, then `in_ready` is 0" passed in all 5,000 tests. Which number do you ask for?

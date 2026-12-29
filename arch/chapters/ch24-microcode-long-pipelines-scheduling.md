@@ -477,7 +477,7 @@ The files are in [lab-24.zip](https://leorium.com/arch/downloads/lab-24.zip). St
 
 ## Quiz 24
 
-Allow 70 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer.
 
 1. Write the rows for `jal rd, constant` on the machine with one bus. PC can give and take. When the rows start, PC contains the address of the `jal`, and there is a constant 4.
 2. A control store has 2,048 rows with 60 bits. An analysis finds only 200 different patterns among the rows. How can this be used, and how many bits are saved?

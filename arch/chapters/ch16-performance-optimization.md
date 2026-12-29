@@ -625,7 +625,7 @@ double chance(const double *a, const double *b, int n) {
 
 ## Quiz 16
 
-Allow 60 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a computer.
 
 1. A profile shows: `parse` 60%, `sort` 25%, everything else 15%. You can make `parse` 2 times as fast, or `sort` 10 times. Which is better? Give both speedups.
 

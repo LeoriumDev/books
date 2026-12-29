@@ -509,7 +509,7 @@ The files are in [lab-45.zip](https://leorium.com/arch/downloads/lab-45.zip). St
 
 ## Quiz 45
 
-Allow 65 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 65 minutes, on paper, without a computer.
 
 1. 16 cores wait. How many requests does a handover cost with a ticket lock, and with a queue lock? Where does the difference come from?
 2. In `queue_release`, `next` is 0. Why may the thread not simply store 0 into the tail? Describe the sequence that goes wrong.

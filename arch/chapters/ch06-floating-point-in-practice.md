@@ -441,7 +441,7 @@ If only `exact.c` gets the option, `two_sum` and both tests of `dot` fail. In al
 
 ## Quiz 6
 
-Allow 70 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer.
 
 1. *a* = 1000.001 and *b* = 1000.000 are both `float` results of long calculations, with a relative error of $10^{-6}$. What can you say about *a* - *b*?
 2. Give better formulas for (a) $\frac{1 - \cos x}{x}$ for small *x*, (b) $\ln x - \ln y$ for $x \approx y$, (c) $x - \sqrt{x^2 - 1}$ for large *x*.

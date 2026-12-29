@@ -445,7 +445,7 @@ The files are in [lab-36.zip](https://leorium.com/arch/downloads/lab-36.zip). `o
 
 ## Quiz 36
 
-Allow 45 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 45 minutes, on paper, without a computer.
 
 1. What are RAW, WAR, and WAW? Which of them remain after renaming?
 2. Rename: `lw x3, 0(x1)`; `add x4, x3, x2`; `lw x3, 4(x1)`; `mul x4, x4, x3`. The map starts with xi → pi, the free list with p32, p33, …

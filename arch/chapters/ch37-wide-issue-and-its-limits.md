@@ -520,7 +520,7 @@ How good can such a model be? The designers of the Pentium also had a simulator 
 
 ## Quiz 37
 
-Allow 65 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 65 minutes, on paper, without a computer.
 
 1. Rename this group of three with the map x1 → p7, x2 → p9 and the free registers p20, p21, …: `add x2, x1, x2`; `sub x1, x2, x2`; `or x2, x1, x2`.
 2. How many comparators do the sources need when 10 instructions are renamed? By which factor do the forwarding paths grow from 4 to 10?

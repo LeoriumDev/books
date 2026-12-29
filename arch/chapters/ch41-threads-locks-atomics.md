@@ -555,7 +555,7 @@ Then break your solution on purpose: remove the loop around `sc.w`, or change th
 
 ## Quiz 41
 
-Allow 50 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer.
 
 1. What do two threads of one process share, and what does each have for itself?
 2. Two threads each execute `x = x + 1` and then `x = x * 2` once, on an `x` that is 0 at first. Name the highest result, if each of the lines is atomic. Can the result be 1, if they are not?

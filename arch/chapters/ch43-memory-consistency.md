@@ -532,7 +532,7 @@ Then change one acquire in your ring to `relaxed` and look at the message of the
 
 ## Quiz 43
 
-Allow 50 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer.
 
 1. What is the difference between coherence and consistency? Give a program that is coherent but not sequentially consistent.
 2. Name the two conditions of sequential consistency.

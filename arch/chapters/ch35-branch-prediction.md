@@ -497,7 +497,7 @@ The files are in [lab-35.zip](https://leorium.com/arch/downloads/lab-35.zip). Th
 
 ## Quiz 35
 
-Allow 45 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 45 minutes, on paper, without a computer.
 
 1. A loop runs 5 times and is entered 100 times. How many wrong guesses do a one-bit and a two-bit predictor make for its branch, apart from the very first rounds?
 2. 15% of the instructions are branches, and 98% are guessed right. How many wrong guesses per 1,000 instructions? What is the CPI, if it is 0.2 otherwise, and a wrong guess costs 18 cycles?

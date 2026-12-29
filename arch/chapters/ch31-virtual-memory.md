@@ -580,7 +580,7 @@ The files are in [lab-31.zip](https://leorium.com/arch/downloads/lab-31.zip). `v
 
 ## Quiz 31
 
-Allow 45 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 45 minutes, on paper, without a computer.
 
 1. A page table with one level, 4 KiB pages: page 0 → frame 3, page 1 → frame 6. Translate 0x0FF8 and 0x1004.
 2. In Sv32, how much memory does one entry of the root cover? How much does one second-level table cover?

@@ -531,7 +531,7 @@ At least 1.17 cycles. The address of the memory now needs a multiplexer, 30 ps. 
 
 ## Quiz 22
 
-Allow 45 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 45 minutes, on paper, without a computer.
 
 1. List the architectural state of an RV32I processor. Why is the ALU not in the list?
 2. Which of the five steps does `sw` use? Which parts of the datapath stand still, or do useless work?

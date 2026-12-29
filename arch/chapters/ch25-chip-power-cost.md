@@ -401,7 +401,7 @@ Then one task without a test. Take a number from this chapter that you do not be
 
 ## Quiz 25
 
-Allow 50 minutes, on paper, without a computer. A calculator is allowed. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer. A calculator is allowed.
 
 1. What does a standard cell library contain, and who makes it?
 2. Put these steps in the right order: routing, synthesis, tapeout, placement, test of the dies, sign-off.

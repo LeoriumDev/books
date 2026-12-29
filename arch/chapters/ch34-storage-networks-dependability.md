@@ -448,7 +448,7 @@ The files are in [lab-34.zip](https://leorium.com/arch/downloads/lab-34.zip). St
 
 ## Quiz 34
 
-Allow 75 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 75 minutes, on paper, without a computer.
 
 1. A computing center has 20,000 disks with an MTTF of 1,000,000 hours. How many failures per week does the data sheet predict? How many are there at 4% per year?
 2. A system has an MTTF of 1,000 hours and is repaired in 2 hours. Availability? What is better: twice the MTTF, or a quarter of the MTTR?

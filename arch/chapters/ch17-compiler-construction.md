@@ -474,7 +474,7 @@ The files are in [lab-17.zip](https://leorium.com/arch/downloads/lab-17.zip). St
 
 ## Quiz 17
 
-Allow 70 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer.
 
 1. Cut into tokens by the rule of C: `if(a&&&b)x>>=1;`
 2. Draw the tree of `a - b / c - d`, and write the stack code.

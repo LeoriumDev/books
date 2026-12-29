@@ -1,4 +1,4 @@
-# Chapter 32. Address translation and protection in depth
+# Chapter 32. TLBs, memory protection, and virtual machines
 
 Chapter 31 built virtual memory from two parts: a table in memory, and a small cache for its entries. On paper, a load now has to do two things one after the other: translate the address, then look into the cache. A real core does both in the same three or four cycles. This chapter shows how, and what goes wrong if one is careless.
 
@@ -525,7 +525,7 @@ The files are in [lab-32.zip](https://leorium.com/arch/downloads/lab-32.zip). St
 
 ## Quiz 32
 
-Allow 70 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer.
 
 1. A first-level cache should have 64 KiB with pages of 4 KiB and no synonym problem. How many ways does it need? Name two other solutions.
 2. A cache has 16 KiB, 2 ways, blocks of 64 bytes, and pages of 4 KiB. Which virtual pages of a frame may be used with page coloring?

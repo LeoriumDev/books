@@ -192,11 +192,11 @@ What follows are *guesses*, and they are ours. For the first ones, we also say w
 
 ## Where to go from here
 
-You now have the whole picture. Three ways lead on from it:
+Three ways lead on from here:
 
 - **Down, into the chip.** VLSI design: transistors, layout, timing, and power. Chapters 18 to 25 were the door.
 - **Up, into the software.** Operating systems and compilers. You know what both need from the machine.
-- **Deeper, into the research.** Read the papers named at the end of each chapter. New work appears at the conferences ISCA, MICRO, HPCA, and ASPLOS, and companies present their chips each August at Hot Chips.
+- **On, into the research.** Read the papers named at the end of each chapter. New work appears at the conferences ISCA, MICRO, HPCA, and ASPLOS, and companies present their chips each August at Hot Chips.
 
 And build something. Change an open processor, measure it, and find out why your first explanation was wrong.
 

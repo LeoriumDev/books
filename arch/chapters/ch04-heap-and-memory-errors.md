@@ -728,7 +728,7 @@ Part 3: in `remove_done`, `*link = t->next` stood after `free(t)`. It must come 
 
 ## Quiz 4
 
-Allow 60 minutes, on paper, without a compiler. Assume RV32 unless a question says otherwise. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a compiler. Assume RV32 unless a question says otherwise.
 
 1. For each variable or block, name its region and the moment its life ends.
 

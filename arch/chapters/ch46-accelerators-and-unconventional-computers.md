@@ -644,7 +644,7 @@ The files are in [lab-46.zip](https://leorium.com/arch/downloads/lab-46.zip). St
 
 ## Quiz 46
 
-Allow 65 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 65 minutes, on paper, without a computer.
 
 1. An accelerator has no cache. How do the data get to the arithmetic in time?
 2. Values from -0.5 to 2.05 become 8-bit numbers. Give scale and zero point. Which *q* belongs to 1.0, and which one to 3.0?

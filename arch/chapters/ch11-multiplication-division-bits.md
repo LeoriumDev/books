@@ -2,7 +2,7 @@
 
 RV32I can add, subtract, and shift, but it cannot multiply. That is a choice. A multiplier is a large circuit, and a tiny controller may not need one. This chapter shows how multiplication and division are built from smaller steps, in software or in hardware. Then it looks at the instructions that do them directly, and at what they cost.
 
-The second half is about bits. There are faster ways than the obvious loops to count ones, find the highest bit, or store a small set in an integer, and questions about them are popular in interviews.
+The second half is about bits. There are faster ways than the obvious loops to count ones, find the highest bit, or store a small set in an integer.
 
 By the end of the chapter you should be able to:
 
@@ -748,7 +748,7 @@ div7:
 
 ## Quiz 11
 
-Allow 65 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 65 minutes, on paper, without a computer.
 
 1. Trace `multiply(9, 5)` in a table like Table 11.1.
 

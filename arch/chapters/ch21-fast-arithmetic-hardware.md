@@ -432,7 +432,7 @@ The files are in [lab-21.zip](https://leorium.com/arch/downloads/lab-21.zip). St
 
 ## Quiz 21
 
-Allow 75 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 75 minutes, on paper, without a computer.
 
 1. Compress 1011, 0110, and 1101 with a carry-save adder. Check the sum.
 2. How many steps does a tree need for 9 rows, 27 rows, 64 rows?

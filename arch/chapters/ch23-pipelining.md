@@ -276,7 +276,7 @@ There was a third way. In the first MIPS processors, the instruction *after* a b
 
 ### A method
 
-Questions of this kind are in every exam and in many interviews, and in practice, people use the same method to understand a hot loop. Do not draw boxes if you do not have to. Write down for each instruction the cycle in which it is in EX:
+People use this method to understand a hot loop. Do not draw boxes if you do not have to. Write down for each instruction the cycle in which it is in EX:
 
 1. The first instruction is in EX in cycle 3.
 2. Each next instruction: 1 more than the one before.
@@ -456,7 +456,7 @@ Then one task without a test. Choose a loop from your own code. Compile it for R
 
 ## Quiz 23
 
-Allow 50 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks. Unless a question says something else, use the pipeline with forwarding and branches in EX.
+Allow 50 minutes, on paper, without a computer. Unless a question says something else, use the pipeline with forwarding and branches in EX.
 
 1. What do latency and throughput mean? Which one does pipelining improve?
 2. How many cycles do 50 independent instructions need in a pipeline with 5 stages?

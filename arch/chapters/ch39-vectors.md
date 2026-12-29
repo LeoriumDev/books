@@ -549,7 +549,7 @@ This chapter leaves out the smaller subsets for controllers (Zve), rounding and 
 The files are in [lab-39.zip](https://leorium.com/arch/downloads/lab-39.zip). `vec.h` describes all functions, and `lab.c` contains one finished example. `sh run.sh` builds *one* program and runs its 17 tests on three simulated machines, with registers of 128, 256, and 1,024 bits.
 
 1. **Predictions.** Answer the six questions in `predict.h`, before you write anything.
-2. **Strips.** Write `add_arrays`, `axpy`, and `sum`. The last strip of `sum` is the difficult part.
+2. **Strips.** Write `add_arrays`, `axpy`, and `sum`. Think about the last strip of `sum`.
 3. **Masks.** Write `clip`, `count_byte`, and `keep_positive`.
 4. **Memory.** Write `column_sum` with a stride, `lookup` with indexes, and `length`, a `strlen`. The tests put a string at the very end of the memory.
 5. **Numbers.** Write `chime_cycles`, the time of a loop in strips with start-up and chimes, and `speedup`.
@@ -568,7 +568,7 @@ Then compare the three machines: which of your loops would profit from still lon
 
 ## Quiz 39
 
-Allow 50 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer.
 
 1. Name the three kinds of parallel work in programs, and one kind of hardware for each.
 2. VLEN = 512, elements of 32 bits, `m2`. How many elements does a strip have at most? How many strips do 1,000 elements need?

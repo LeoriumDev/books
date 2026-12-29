@@ -451,7 +451,7 @@ The files are in [lab-13.zip](https://leorium.com/arch/downloads/lab-13.zip). St
 
 ## Quiz 13
 
-Allow 70 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer.
 
 1. Write `x = (a + b) * c - d` for a stack machine and for an accumulator machine. How many accesses to data memory does each need?
 2. What does this program do on the machine with one instruction? Words 0 to 5: `7 7 3 6 7 -1`. Word 6 is 5, and word 7 is 9.

@@ -460,7 +460,7 @@ Then one task without a test. Write a short sequence of addresses and send it th
 
 ## Quiz 27
 
-Allow 50 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer.
 
 1. A cache has 16 KiB, blocks of 64 bytes, and 4 ways. Addresses have 32 bits. How many bits have offset, set number, and tag?
 2. What are the valid bit and the dirty bit for?

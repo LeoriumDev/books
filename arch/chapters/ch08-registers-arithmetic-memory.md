@@ -843,7 +843,7 @@ sat_add:
 
 ## Quiz 8
 
-Allow 50 minutes, on paper, without a computer. Assume RV32I if nothing else is said. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 50 minutes, on paper, without a computer. Assume RV32I if nothing else is said.
 
 1. Translate `return (a << 3) - b + 7;`. `a` is in `a0`, and `b` in `a1`.
 

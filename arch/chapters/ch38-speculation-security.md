@@ -507,7 +507,7 @@ The files are in [lab-38.zip](https://leorium.com/arch/downloads/lab-38.zip). `m
 
 ## Quiz 38
 
-Allow 45 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 45 minutes, on paper, without a computer.
 
 1. What belongs to a threat model? Give one for a web browser, in three sentences.
 2. A signature has 16 bytes. How many values must an attacker try at most, if the comparison stops at the first wrong byte, and the time can be measured? And if it does not stop?

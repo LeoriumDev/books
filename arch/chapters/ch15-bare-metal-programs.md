@@ -796,7 +796,7 @@ int choose_slot(struct slot slots[2]) {
 
 ## Quiz 15
 
-Allow 60 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a computer.
 
 1. Put in the right order, and say which step may be exchanged with which: clear `.bss`, call `main`, set `sp`, copy `.data`.
 

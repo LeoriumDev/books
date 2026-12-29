@@ -426,7 +426,7 @@ The files are in [lab-33.zip](https://leorium.com/arch/downloads/lab-33.zip). Th
 
 ## Quiz 33
 
-Allow 45 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 45 minutes, on paper, without a computer.
 
 1. Name two things that a processor may do with loads from memory, but not with loads from a device register.
 2. What does "posted" mean for a store to a device, and what follows for a driver?

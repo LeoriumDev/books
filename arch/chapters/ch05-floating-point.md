@@ -636,7 +636,7 @@ uint16_t bf16_add(uint16_t a, uint16_t b) {
 
 ## Quiz 5
 
-Allow 70 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer.
 
 1. Decode the binary32 pattern `0xC2F70000`. Encode 0.15625 in binary32.
 

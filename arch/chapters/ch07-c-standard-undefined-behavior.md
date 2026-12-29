@@ -530,7 +530,7 @@ The files are in [lab-07.zip](https://leorium.com/arch/downloads/lab-07.zip). St
 
 ## Quiz 7
 
-Allow 70 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 70 minutes, on paper, without a computer.
 
 1. Classify: (a) reading an array element that was never written; (b) `sizeof(int)`; (c) `(unsigned char)300`; (d) `printf("%d", 3.5)`; (e) the order in which `f(a(), b())` calls `a` and `b`.
 2. Which of these may a compiler remove: (a) a store to a local variable that is never read; (b) a store to a `volatile` variable that is never read; (c) `malloc(100)` with a `free` right after it; (d) a call of a function in another file whose result is not used?

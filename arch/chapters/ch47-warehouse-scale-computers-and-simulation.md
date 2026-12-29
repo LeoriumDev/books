@@ -416,7 +416,7 @@ The files are in [lab-47.zip](https://leorium.com/arch/downloads/lab-47.zip). St
 
 ## Quiz 47
 
-Allow 75 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 75 minutes, on paper, without a computer.
 
 1. 48 servers per rack with 50 Gbit/s each, and 6 cables of 200 Gbit/s upward. What is the oversubscription? How much does each server get in the worst case?
 2. Each machine is slow for 0.1% of its requests. A page asks 500 of them. Which share of the pages is slow?

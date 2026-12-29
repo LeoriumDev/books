@@ -622,7 +622,7 @@ int choose(Object *const objects[], int program, int n, uint8_t used[]) {
 
 ## Quiz 14
 
-Allow 60 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a computer.
 
 1. Say which tool reports each error: (a) a misspelled `#include` file, (b) a call with too few arguments, (c) a function that is declared but defined nowhere, (d) an unknown instruction in a `.S` file.
 

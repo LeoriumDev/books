@@ -1,4 +1,4 @@
-# Chapter 29. Advanced caches
+# Chapter 29. Cache replacement and prefetching
 
 A cache answers two questions all day long: *what do I throw out?* and *what should I fetch before anybody asks?* Chapter 27 gave the simplest answers: the block that was used longest ago, and nothing. In a small cache, that is nearly good enough. In a large one, it can waste most of the space.
 
@@ -440,7 +440,7 @@ The files are in [lab-29.zip](https://leorium.com/arch/downloads/lab-29.zip). St
 
 ## Quiz 29
 
-Allow 60 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a computer.
 
 1. Why can one not build OPT, and what is it good for nevertheless?
 2. A loop over 1,000 blocks in a fully associative cache with 900. Give the miss rates of LRU and OPT after the first round.

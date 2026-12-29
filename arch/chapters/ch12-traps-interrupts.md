@@ -730,7 +730,7 @@ int get(struct queue *q, uint32_t *v) {
 
 ## Quiz 12
 
-Allow 60 minutes, on paper, without a computer. Questions 9 to 12 are of the kind that a graduate course asks.
+Allow 60 minutes, on paper, without a computer.
 
 1. For each event, say whether the handler must change `mepc`: (a) `ecall`, (b) a timer interrupt, (c) an illegal instruction that the handler emulates, (d) a load from a page that the kernel has just brought into memory.
 
