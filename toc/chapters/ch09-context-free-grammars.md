@@ -19,16 +19,20 @@ You need Chapters 3, 5, and 6.
 In Section 5.5, a regular grammar had rules such as *A* → *aB*: one character, and then a variable at the end. Now we allow *any* row of characters and variables on the right side.
 
 <div class="thm" id="thm-9-1" data-status="definition" data-uses="">
+
 **Definition 9.1 (context-free grammar).** A **context-free grammar** has an alphabet Σ, a finite set of **variables** that are not in Σ, one of which is the **start variable**, and a finite set of **rules** *A* → α. Here *A* is a variable, and α is a finite row of variables and characters from Σ. It may be empty. We then write *A* → ε.
 
 A **step** replaces one variable *A* in a row by α, where *A* → α is a rule. We write β ⇒ γ if one step leads from β to γ. A **derivation** is a list of rows in which each one follows from the row before it by a step. (If it is not clear which variable was replaced, we also write this down.) The language *L*(*G*) of a grammar *G* is the set of all words over Σ that have a derivation from the start variable. A language is **context-free** if it is the language of a context-free grammar.
+
 </div>
 
 "Context-free" means: *A* may be replaced wherever it stands. Its neighbors, the context, do not matter.
 
 We write several rules for the same variable in one line, separated by a vertical bar. The bar means "or". In this book, the variable of the first rule is the start variable. Here is a grammar with two rules:
 
-$$S \to (S)S \mid \varepsilon$$
+```math
+S \to (S)S \mid \varepsilon
+```
 
 Its characters are the two parentheses. Read it like this: "A correct text is either empty, or it is an opening parenthesis, a correct text, a closing parenthesis, and another correct text." The grammar looks like a recursive function, and in Chapter 11 it will become one.
 
@@ -41,12 +45,12 @@ Its characters are the two parentheses. Read it like this: "A correct text is ei
 
 | language | grammar |
 |---|---|
-| $0^n1^n$ | *S* → 0*S*1 \| ε |
+| $`0^n1^n`$ | *S* → 0*S*1 \| ε |
 | palindromes over {*a*, *b*} | *S* → *aSa* \| *bSb* \| *a* \| *b* \| ε |
-| $a^ib^jc^k$ with *j* = *i* + *k* | *S* → *AC*, *A* → *aAb* \| ε, *C* → *bCc* \| ε |
+| $`a^ib^jc^k`$ with *j* = *i* + *k* | *S* → *AC*, *A* → *aAb* \| ε, *C* → *bCc* \| ε |
 | numbers without unnecessary zeros | *N* → 0 \| *DR*, *R* → 0*R* \| *DR* \| ε, *D* → 1 \| 2 \| ... \| 9 |
 
-The first and second line show the main trick: characters that belong together are produced *in the same step*. The third line shows how to combine parts. The word $a^ib^{i+k}c^k$ is $a^ib^i$ followed by $b^kc^k$, and each part has its own variable.
+The first and second line show the main trick: characters that belong together are produced *in the same step*. The third line shows how to combine parts. The word $`a^ib^{i+k}c^k`$ is $`a^ib^i`$ followed by $`b^kc^k`$, and each part has its own variable.
 
 Now a grammar from practice. JSON is a format that programs use to exchange data, for example `{"name": "Ada", "born": [10, 12, 1815]}`. Its standard [1] describes it by rules. Without the details for spaces, strings, and numbers, they look like this:
 
@@ -63,7 +67,7 @@ Here, a whole word such as `value` is one variable. A value can contain an array
 ### Check yourself
 
 1. Give a derivation of *aabbbc* in the third grammar of Table 9.1.
-2. Change the first grammar so that it produces $0^n1^n$ only for *n* ≥ 1.
+2. Change the first grammar so that it produces $`0^n1^n`$ only for *n* ≥ 1.
 3. Which language has the grammar *S* → *aS*?
 
 <details><summary>Answers</summary>
@@ -79,23 +83,29 @@ Here, a whole word such as `value` is one variable. A value can contain an array
 In Figure 9.1, we always replaced the first variable from the left. We could also begin with another one. The word (())() has 80 different derivations, but they differ only in the *order* of the steps. The tree shows what they have in common.
 
 <div class="thm" id="thm-9-2" data-status="definition" data-uses="9.1">
+
 **Definition 9.2 (parse tree, ambiguous).** A **parse tree** of a grammar is a finite tree with a variable at its root. Below each variable *A* stand, from left to right, the symbols of the right side of one rule for *A*, or a single ε if the rule is *A* → ε. The variables among them are continued in the same way. The characters and ε are the leaves. The tree is a tree *of* the word that one gets by reading the characters at the leaves from left to right.
 
 A grammar is **ambiguous** if some word has two different parse trees whose root is the start variable.
 
 A derivation is a **leftmost derivation** if each step replaces the first variable from the left.
+
 </div>
 
 <div class="thm" id="thm-9-3" data-status="proved" data-uses="9.1 9.2 3.3">
+
 **Theorem 9.3 (trees and derivations).** Let *A* be a variable of a grammar, and *w* a word. (a) There is a derivation of *w* from *A* if and only if there is a parse tree of *w* with the root *A*. (b) The number of parse trees of *w* with the root *A* is equal to the number of leftmost derivations of *w* from *A*.
+
 </div>
 <div class="proof">
+
 *Idea.* A tree fixes everything except the order, and "leftmost" fixes the order.
 
 1. *From a derivation to a tree.* Begin with a single node *A*. When a step replaces a variable by α, hang the symbols of α below the node of this variable. During the whole time, the variables and characters at the ends of the tree, read from left to right, are the current row. At the end, we have a parse tree of *w*.
 2. *From a tree to a leftmost derivation.* Walk through the rows from the root: always take the first variable from the left, and replace it by the symbols that stand below it in the tree. There are finitely many variables in the tree, and each one is replaced once. So this ends, with the word *w*. Steps 1 and 2 together prove (a).
 3. *These two are inverse to each other on leftmost derivations.* In a leftmost step, two rows that follow each other show which rule was used, because the replaced variable is the first one. If we draw the tree of a leftmost derivation and then read off its derivation by step 2, we replace the same variables in the same order by the same rules. So we get back the derivation. If we read off the leftmost derivation of a tree and draw its tree by step 1, each node gets the same symbols below it as before. So we get back the tree.
 4. So different trees belong to different leftmost derivations, and every leftmost derivation comes from a tree. This is (b).
+
 </div>
 
 So a grammar is ambiguous exactly if some word has two leftmost derivations from the start variable.
@@ -126,15 +136,19 @@ Let the **depth** of a row of parentheses be the number of opening ones minus th
 </figure>
 
 <div class="thm" id="thm-9-4" data-status="proved" data-uses="9.2 9.3 3.3">
+
 **Theorem 9.4 (the grammar of parentheses).** The grammar *S* → (*S*)*S* | ε produces exactly the words of parentheses that are nested correctly. It is not ambiguous.
+
 </div>
 <div class="proof">
+
 *Idea.* Cut the word at the first return to depth 0.
 
 1. *Nothing wrong.* We use strong induction on the number of variables in the parse tree of *w*. If the first rule is *S* → ε, then *w* = ε is nested correctly. Otherwise, *w* = (*u*)*v*, and *u* and *v* have smaller trees. So they are nested correctly. We follow the depth. After "(", it is 1. In *u*, it is 1 plus the depth in *u*, so at least 1, and exactly 1 at the end. After ")", it is 0. Then it goes on like the depth in *v*: never below 0, and 0 at the end. So *w* is nested correctly.
 2. *Nothing forgotten.* We use strong induction on the length of a correctly nested word *w*. If *w* = ε, use *S* → ε. Otherwise, *w* begins with "(", because the depth may not be −1. The depth is 1 after this character, and 0 at the end of *w*. Look at the first later place where it is 0. The character just before this place must be ")". So *w* = (*u*)*v*, where the place is between ")" and *v*.
 3. Within *u*, the depth of *w* is never 0, so it is always at least 1, and at the end of *u* it is 1. The depth in *u* alone is one less. So it is always at least 0, and 0 at the end: *u* is nested correctly. The depth in *v* alone is the same as in *w*, because *v* begins at depth 0. So *v* is nested correctly, too. Both are shorter than *w*. By the hypothesis, *S* produces *u* and *v*, and so it produces (*S*)*S* and then (*u*)*v*.
 4. *Not ambiguous.* We prove by strong induction on the length that each word *w* of the language has only one tree. For ε, only the rule *S* → ε is possible. If *w* is not empty, the first rule is *S* → (*S*)*S*, and *w* = (*u*)*v* with *u* and *v* from the language. By step 1, the depth in *w* is at least 1 until the end of *u*, and it is 0 after the next character. So this ")" is at the *first* return to 0. There is only one such place. So *u* and *v* are fixed, and by the hypothesis, each has only one tree.
+
 </div>
 
 Notice the pattern. "Nothing wrong" is an induction on the tree. "Nothing forgotten" is an induction on the length of the word, and it needs an idea: where must the word be cut?
@@ -155,7 +169,9 @@ Notice the pattern. "Nothing wrong" is an induction on the tree. "Nothing forgot
 
 Why should we care about ambiguity? Because a program uses the tree to find the meaning. Look at this grammar for calculations. To keep it small, the letter *a* stands for any number.
 
-$$E \to E + E \mid E * E \mid (E) \mid a$$
+```math
+E \to E + E \mid E * E \mid (E) \mid a
+```
 
 <figure>
 <img src="../figures/fig09-2.svg" width="680" alt="Two parse trees for 2+3*4. In the left tree, the times sign is below the plus sign, and the value is 14. In the right tree, the plus sign is below, and the value is 20.">
@@ -164,14 +180,19 @@ $$E \to E + E \mid E * E \mid (E) \mid a$$
 
 One way out is to add rules in plain words: "\* before +, and from left to right". The parser generator Bison, for example, lets you write such rules. The other way is to put these rules into the grammar. We use three variables: an expression *E* is a sum of terms, a term *T* is a product of factors, and a factor *F* is a number or something in parentheses.
 
-$$E \to E + T \mid T \qquad T \to T * F \mid F \qquad F \to (E) \mid a$$
+```math
+E \to E + T \mid T \qquad T \to T * F \mid F \qquad F \to (E) \mid a
+```
 
 Now + can never stand below \* without parentheses. And because *E* stands on the left in *E* + *T*, the word *a* + *a* + *a* can only be read as (*a* + *a*) + *a*. (This is a standard example. It is also in the textbooks [2] and [15].)
 
 <div class="thm" id="thm-9-5" data-status="proved" data-uses="9.2 3.3">
+
 **Theorem 9.5 (the grammar of expressions).** The grammar with *E*, *T*, and *F* produces the same language as the grammar with only *E*, and it is not ambiguous.
+
 </div>
 <div class="proof">
+
 *Idea.* The last plus sign outside parentheses must come from the root.
 
 1. We say that a sign is *outside* if it does not stand between two parentheses that belong together. In all words that these grammars produce, the parentheses are nested correctly, because each rule brings both of them. A word from *F* is *a* or (*v*), so no sign is outside. The rules *T* → *T* \* *F* and *T* → *F* show: a word from *T* is a list of one or more words from *F*, joined by signs \*. So it has no outside +. In the same way, a word from *E* is a list of one or more words from *T*, joined by signs +. And every such list can be produced.
@@ -181,15 +202,18 @@ Now + can never stand below \* without parentheses. And because *E* stands on th
 5. *F*: the first character decides the rule. If it is "(", the word is (*v*), and *v* is shorter.
 6. *T*: if the word has an outside \*, the rule must be *T* → *T* \* *F*, because words from *F* have none. The part from *F* has no outside \*. So the \* of the rule is the *last* outside one. This fixes the cut, and both parts are shorter. If the word has no outside \*, the rule must be *T* → *F*, and *F* has been done for this length.
 7. *E*: the same with + instead of \*, and *T* instead of *F*.
+
 </div>
 
 Can every ambiguous grammar be repaired? No.
 
 <div class="thm" id="thm-9-6" data-status="cited" data-uses="9.2">
+
 **Theorem 9.6 (some languages are always ambiguous).** There are context-free languages for which every grammar is ambiguous. (Rohit Parikh proved this in the 1960s [3].)
+
 </div>
 
-An example that is often given is the set of all $a^ib^jc^k$ with *i* = *j* or *j* = *k*. For *i* = *j*, take *S* → *AC*, *A* → *aAb* | ε, *C* → *cC* | ε. The other half is similar. But the words $a^nb^nc^n$ belong to both halves, and one can show that no grammar avoids counting some of them twice. The proof needs more tools than we have, and we leave it out. There is also no program that decides, for every grammar, whether it is ambiguous. We prove this in Chapter 15.
+An example that is often given is the set of all $`a^ib^jc^k`$ with *i* = *j* or *j* = *k*. For *i* = *j*, take *S* → *AC*, *A* → *aAb* | ε, *C* → *cC* | ε. The other half is similar. But the words $`a^nb^nc^n`$ belong to both halves, and one can show that no grammar avoids counting some of them twice. The proof needs more tools than we have, and we leave it out. There is also no program that decides, for every grammar, whether it is ambiguous. We prove this in Chapter 15.
 
 ### Check yourself
 
@@ -208,7 +232,9 @@ An example that is often given is the set of all $a^ib^jc^k$ with *i* = *j* or *
 For algorithms and for proofs, it is annoying that a rule can have any length. Fortunately, rules of two kinds are enough, with one exception for the empty word.
 
 <div class="thm" id="thm-9-7" data-status="definition" data-uses="9.1">
+
 **Definition 9.7 (Chomsky normal form).** A grammar with the start variable *S* is in **normal form** if each rule has one of these forms: *A* → *BC* with two variables *B* and *C* that are not *S*; *A* → *a* with one character *a*; or *S* → ε.
+
 </div>
 
 On the way there, we need to know which variables can produce the empty word. The following small procedure finds them. It *marks* variables. We will meet its idea again and again.
@@ -216,29 +242,37 @@ On the way there, we need to know which variables can produce the empty word. Th
 > Mark every variable *A* that has a rule whose right side contains only marked variables, or nothing at all. Repeat until nothing changes.
 
 <div class="thm" id="thm-9-8" data-status="proved" data-uses="9.3 3.3">
+
 **Theorem 9.8 (marking).** (a) The procedure marks exactly the variables that can produce ε. (b) If we allow marked variables *and characters* on the right side, it marks exactly the variables that can produce some word. So a program can decide whether the language of a grammar is empty.
+
 </div>
 <div class="proof">
+
 1. We prove (b). For (a), leave out everything about characters.
 2. *Every marked variable produces a word.* We use induction on the order of the marking. When *A* is marked, there is a rule *A* → α in which each variable has been marked before. So each of them produces a word. Put these words into α, and you get a word that *A* produces.
 3. *Every variable that produces a word is marked.* Suppose that *A* produces a word. Take a parse tree with the root *A*. We use strong induction on the number of its variables. The variables directly below the root have smaller trees, so they are marked at the end. So the rule at the root has only marked variables and characters on its right side. The procedure does not stop before *A* is marked, too.
 4. The procedure stops, because each round except the last marks a new variable. The language is empty exactly if the start variable is not marked.
+
 </div>
 
 <div class="thm" id="thm-9-9" data-status="proved" data-uses="9.3 9.7 9.8 3.3">
+
 **Theorem 9.9 (normal form).** For every context-free grammar, there is a grammar in normal form that produces the same language. A program can construct it.
+
 </div>
 <div class="proof">
+
 *Idea.* Five repairs. Each keeps the language, except that the fourth loses the empty word. At the end, we give it back. No repair destroys what the ones before it have done.
 
 1. *A new start.* Add a new start variable *S'* with the single rule *S'* → *S*. Now the start variable is on no right side. The language is the same.
-2. *Characters.* In each right side with at least two symbols, replace each character *a* by a new variable $X_a$, and add the rule $X_a \to a$. The new variable can only become *a*. So the language is the same.
-3. *Long rules.* Replace *A* → $B_1B_2 \ldots B_k$ with *k* ≥ 3 by *A* → $B_1N_1$, $N_1 \to B_2N_2$, ..., $N_{k-2} \to B_{k-1}B_k$. The variables $N_i$ are new for each rule. Each of them has only one rule. So whoever uses the first of these rules must use all of them, and gets $B_1B_2 \ldots B_k$. Now each right side has at most two symbols, and if there are two, both are variables.
+2. *Characters.* In each right side with at least two symbols, replace each character *a* by a new variable $`X_a`$, and add the rule $`X_a \to a`$. The new variable can only become *a*. So the language is the same.
+3. *Long rules.* Replace *A* → $`B_1B_2 \ldots B_k`$ with *k* ≥ 3 by *A* → $`B_1N_1`$, $`N_1 \to B_2N_2`$, ..., $`N_{k-2} \to B_{k-1}B_k`$. The variables $`N_i`$ are new for each rule. Each of them has only one rule. So whoever uses the first of these rules must use all of them, and gets $`B_1B_2 \ldots B_k`$. Now each right side has at most two symbols, and if there are two, both are variables.
 4. *Empty rules.* Find the variables that can produce ε by Theorem 9.8(a). For each rule *A* → *BC*: if *B* can produce ε, add *A* → *C*; if *C* can, add *A* → *B*. Then remove all rules *A* → ε. *Claim:* each variable *A* now produces exactly the same words as before, except ε.
     - *Nothing new:* a new rule *A* → *C* can be replaced by *A* → *BC* and a derivation of ε from *B*. And without rules *A* → ε, no row can become shorter, so ε is not produced.
     - *Nothing lost:* take a tree for a word *w* ≠ ε before the repair. Remove each largest subtree that produces only ε. The root is not removed, because *w* ≠ ε. A variable that is still there produces at least one character, so at least one of its children is still there. If it had two children and one was removed, the rule was *A* → *BC*, and one of them can produce ε. So the shorter rule exists. We get a tree for *w* in the new grammar.
 5. *Rules with a single variable.* For each variable *A*, find all variables *B* that one can reach from *A* by rules of the form *C* → *D* alone, also *A* itself. For each rule *B* → α in which α is not a single variable, add *A* → α. Then remove all rules of the form *C* → *D*. *Nothing new:* the new rule stands for a chain of old ones. *Nothing lost:* in a tree, each chain of single variables from *A* to *B*, followed by a rule *B* → α, becomes one step with *A* → α. A chain cannot be the end of a tree, so each one is followed by such a rule.
 6. If *S'* could produce ε before repair 4, add the rule *S'* → ε. Because *S'* is on no right side, this adds only the word ε. Now every rule has one of the three forms, and the language is the old one. Each repair is a finite procedure, so a program can do all of this.
+
 </div>
 
 <figure>
@@ -246,28 +280,32 @@ On the way there, we need to know which variables can produce the empty word. Th
 <figcaption><b>Figure 9.4</b> The word () in the grammar <i>S</i> → (<i>S</i>)<i>S</i> | ε: at first, after the long rule is cut into pairs, and in normal form.</figcaption>
 </figure>
 
-**Table 9.2** The grammar *S* → (*S*)*S* | ε on its way. $S_0$ is the new start variable. Repairs 1 to 3 give the second column.
+**Table 9.2** The grammar *S* → (*S*)*S* | ε on its way. $`S_0`$ is the new start variable. Repairs 1 to 3 give the second column.
 
 | variable | after repairs 1 to 3 | normal form |
 |---|---|---|
-| $S_0$ | *S* | *L* $N_1$ \| ε |
-| *S* | *L* $N_1$ \| ε | *L* $N_1$ |
-| $N_1$ | *S* $N_2$ | *S* $N_2$ \| *R* *S* \| ) |
-| $N_2$ | *R* *S* | *R* *S* \| ) |
+| $`S_0`$ \| *S* \| *L* $`N_1`$ \| ε |
+| *S* | *L* $`N_1`$ \| ε \| *L* $`N_1`$ |
+| $`N_1`$ \| *S* $`N_2`$ \| *S* $`N_2`$ \| *R* *S* \| ) |
+| $`N_2`$ | *R* *S* | *R* *S* \| ) |
 | *L* | ( | ( |
 | *R* | ) | ) |
 
-The order of the repairs is important. Suppose that we remove empty rules *before* we cut long ones. A rule with *k* different variables that all can be empty would then need a version for each way to leave some out: $2^k - 1$ rules. After the cut, there are only two or three rules for each pair.
+The order of the repairs is important. Suppose that we remove empty rules *before* we cut long ones. A rule with *k* different variables that all can be empty would then need a version for each way to leave some out: $`2^k - 1`$ rules. After the cut, there are only two or three rules for each pair.
 
 What is the normal form good for? For one thing, every derivation has a known length.
 
 <div class="thm" id="thm-9-10" data-status="proved" data-uses="9.7">
+
 **Theorem 9.10 (length of a derivation).** In a grammar in normal form, every derivation of a word with *n* ≥ 1 characters from the start variable has exactly 2*n* − 1 steps.
+
 </div>
 <div class="proof">
+
 1. The rule *S* → ε is not used: it could be used only in the first step, because *S* is on no right side, and then the word would be empty.
 2. The row has one symbol at the beginning, and *n* at the end. A step *A* → *BC* makes the row longer by one, and *A* → *a* does not change its length. So there are *n* − 1 steps of the first kind.
 3. Each of the *n* characters comes from its own step *A* → *a*. So there are *n* steps of the second kind, and (*n* − 1) + *n* = 2*n* − 1 together.
+
 </div>
 
 So we have a first method to decide whether a grammar produces a word: try all lists of 2*n* − 1 steps. There are finitely many. But their number grows exponentially.
@@ -325,13 +363,17 @@ int produces(const Grammar *g, const char *w) {
 The method is called **CYK**, after John Cocke, Daniel Younger, and Tadao Kasami, who found it independently in the 1960s.
 
 <div class="thm" id="thm-9-11" data-status="proved" data-uses="3.3 9.3 9.7 9.9">
+
 **Theorem 9.11 (the table).** Let *G* be a grammar in normal form with *r* rules. For a word with *n* ≥ 1 characters, the cell of each piece finally contains exactly the variables that produce the piece. The function `produces` looks at rules at most *r* × (*n*³ − *n*)/6 + *r* × (*n* + 1) times. So for a fixed grammar, a program can decide in time *O*(*n*³) whether a word is in the language.
+
 </div>
 <div class="proof">
+
 1. *Correct.* We use strong induction on the length *l* of the piece. For *l* = 1, only a rule *A* → *a* can produce the piece: with *A* → *BC*, both parts would have at least one character, because only the start variable can produce ε, and it is on no right side.
 2. For *l* ≥ 2, the first rule must be *A* → *BC*, with *B* for the first *c* characters of the piece and *C* for the others. Again, both parts are not empty, so 1 ≤ *c* ≤ *l* − 1. The program tries all rules and all these *c*. By the hypothesis, the cells of the two shorter pieces are right. They are already complete, because the program goes from short to long pieces.
-3. *Time.* For each length *l* ≥ 2, there are *n* − *l* + 1 pieces and *l* − 1 cuts. A piece and a cut together are three different places: the beginning, the cut, and the end, chosen from the *n* + 1 places before, between, and after the characters. So there are $\binom{n+1}{3} = (n^3 - n)/6$ of them. For each, the program looks at each rule once.
+3. *Time.* For each length *l* ≥ 2, there are *n* − *l* + 1 pieces and *l* − 1 cuts. A piece and a cut together are three different places: the beginning, the cut, and the end, chosen from the *n* + 1 places before, between, and after the characters. So there are $`\binom{n+1}{3} = (n^3 - n)/6`$ of them. For each, the program looks at each rule once.
 4. In the first loop, the program looks at each rule once and compares it with at most *n* characters. This is at most *r* × (*n* + 1). Together with step 3, we have the bound. For a fixed grammar, *r* is a constant, so the bound is *O*(*n*³). If the grammar is not in normal form, transform it once by Theorem 9.9. The empty word needs only a look at the rules for the start variable.
+
 </div>
 
 The same table can count. Put into each cell not only "yes" or "no", but the *number* of trees. For a rule *A* → *BC* and a cut, multiply the numbers of the two parts. Add up the products of all rules and all cuts. This is right because two trees are different if they differ in the first rule, in the cut, or in one of the parts.
@@ -368,7 +410,7 @@ This way of working, "solve all small problems once, and store the results", is 
 
 <details><summary>Answers</summary>
 
-1. *S* → *L* $N_1$, cut after one character: *L* gives "(", and $N_1$ gives ")".
+1. *S* → *L* $`N_1`$, cut after one character: *L* gives "(", and $`N_1`$ gives ")".
 2. (1000³ − 1000)/6 = 166,666,500. That is fine once, but not each time you press a key in your editor. Chapter 11 is about faster methods for grammars that are nice enough.
 
 </details>
@@ -376,20 +418,24 @@ This way of working, "solve all small problems once, and store the results", is 
 ## 9.7 What grammars can build
 
 <div class="thm" id="thm-9-12" data-status="proved" data-uses="9.1 5.10 5.11 6.3">
+
 **Theorem 9.12 (closure, and regular languages).** (a) If *K* and *L* are context-free, then so are *K* ∪ *L*, *KL*, and *K*\*. (b) Every regular language is context-free. (c) Some context-free languages are not regular.
+
 </div>
 <div class="proof">
-1. Take grammars for *K* and *L* with start variables $S_1$ and $S_2$. Rename the variables so that no variable belongs to both, and none is a character of *K* or *L*. Add a new start variable *S* and these rules. For the union: *S* → $S_1$ | $S_2$. For *KL*: *S* → $S_1S_2$. For *K*\*: *S* → $S_1S$ | ε.
-2. For the union, the first step chooses one of the grammars. Because no variable belongs to both, the rest of the derivation stays in this one. For *KL*, the two halves of the row develop separately, one by the rules for *K*, the other by those for *L*. For the star, the rule is used some number *k* ≥ 0 of times, then *S* → ε, and each of the *k* variables $S_1$ gives a word from *K*.
+
+1. Take grammars for *K* and *L* with start variables $`S_1`$ and $`S_2`$. Rename the variables so that no variable belongs to both, and none is a character of *K* or *L*. Add a new start variable *S* and these rules. For the union: *S* → $`S_1`$ | $`S_2`$. For *KL*: *S* → $`S_1S_2`$. For *K*\*: *S* → $`S_1S`$ | ε.
+2. For the union, the first step chooses one of the grammars. Because no variable belongs to both, the rest of the derivation stays in this one. For *KL*, the two halves of the row develop separately, one by the rules for *K*, the other by those for *L*. For the star, the rule is used some number *k* ≥ 0 of times, then *S* → ε, and each of the *k* variables $`S_1`$ gives a word from *K*.
 3. For (b), each regular language has a regular grammar by Theorem 5.11, and the rules of a regular grammar are allowed in Definition 9.1.
-4. For (c), take $0^n1^n$. It has a grammar in Table 9.1, and it is not regular by Theorem 6.3.
+4. For (c), take $`0^n1^n`$. It has a grammar in Table 9.1, and it is not regular by Theorem 6.3.
+
 </div>
 
 Intersection and complement are missing here, and not by accident. In Chapter 10, we will see that the context-free languages are *not* closed under them.
 
 ### Check yourself
 
-1. Write a grammar for the words $0^n1^n$ or $1^n0^n$.
+1. Write a grammar for the words $`0^n1^n`$ or $`1^n0^n`$.
 2. Why must the variables be renamed in step 1? Give an example where it goes wrong.
 
 <details><summary>Answers</summary>
@@ -569,7 +615,7 @@ Allow 90 minutes, on paper. Questions 2(c), 3, 4, and 10, and also Theorem 9.10,
 
 1. Draw the parse tree of ()() for *S* → (*S*)*S* | ε. How many derivations does the word have, if any variable may be replaced in each step?
 
-2. Write a grammar for each language: (a) $a^ib^j$ with *i* ≤ *j* ≤ 2*i*; (b) $a^ib^j$ with *i* ≠ *j*; (c) words over {*a*, *b*} with odd length and an *a* in the middle.
+2. Write a grammar for each language: (a) $`a^ib^j`$ with *i* ≤ *j* ≤ 2*i*; (b) $`a^ib^j`$ with *i* ≠ *j*; (c) words over {*a*, *b*} with odd length and an *a* in the middle.
 
 3. Prove that *S* → *aSbS* | *bSaS* | ε produces exactly the words with as many *a* as *b*. Is the grammar ambiguous?
 
@@ -579,17 +625,17 @@ Allow 90 minutes, on paper. Questions 2(c), 3, 4, and 10, and also Theorem 9.10,
 
 6. Fill in the table for the word *aabb* and the grammar *S* → *XN* | *XY*, *P* → *XN* | *XY*, *N* → *PY*, *X* → *a*, *Y* → *b*.
 
-7. In mathematics, $a^{b^c}$ means $a^{(b^c)}$. Add an operator ^ to the grammar with *E*, *T*, and *F*. It should be stronger than \* and be read from the right. What is the tree of *a* \* *a* ^ *a* ^ *a*?
+7. In mathematics, $`a^{b^c}`$ means $`a^{(b^c)}`$. Add an operator ^ to the grammar with *E*, *T*, and *F*. It should be stronger than \* and be read from the right. What is the tree of *a* \* *a* ^ *a* ^ *a*?
 
-8. Let $A_i \to A_{i+1} \mid a_i$ for 1 ≤ *i* < *n*, and $A_n \to a_n$, with the start variable $A_1$ and *n* different characters. How many rules have the variables $A_1, \ldots, A_n$ together after repair 5 of Theorem 9.9? What do you learn about the size of the result? Is there a smaller normal form for this language?
+8. Let $`A_i \to A_{i+1} \mid a_i`$ for 1 ≤ *i* < *n*, and $`A_n \to a_n`$, with the start variable $`A_1`$ and *n* different characters. How many rules have the variables $`A_1, \ldots, A_n`$ together after repair 5 of Theorem 9.9? What do you learn about the size of the result? Is there a smaller normal form for this language?
 
 9. Show with a grammar of *n* + 1 variables that a grammar can be exponentially shorter than its longest word, although its language is finite.
 
-10. Let *G* be in normal form with *v* variables, and let every variable occur in some parse tree of a word with the start variable at its root. Prove: if *L*(*G*) is finite, then each word in it has at most $2^{v-1}$ characters. *Hint:* look at a path in a tree on which a variable appears twice.
+10. Let *G* be in normal form with *v* variables, and let every variable occur in some parse tree of a word with the start variable at its root. Prove: if *L*(*G*) is finite, then each word in it has at most $`2^{v-1}`$ characters. *Hint:* look at a path in a tree on which a variable appears twice.
 
 11. Prove that the context-free languages are closed under reversal and under homomorphisms (Definition 6.9).
 
-12. Let $c_n$ be the number of correctly nested words with *n* pairs of parentheses. Prove that $c_0 = 1$ and $c_{n+1} = c_0c_n + c_1c_{n-1} + \ldots + c_nc_0$, and calculate $c_5$. Where does your proof use that the grammar is not ambiguous?
+12. Let $`c_n`$ be the number of correctly nested words with *n* pairs of parentheses. Prove that $`c_0 = 1`$ and $`c_{n+1} = c_0c_n + c_1c_{n-1} + \ldots + c_nc_0`$, and calculate $`c_5`$. Where does your proof use that the grammar is not ambiguous?
 
 <details><summary>Answers</summary>
 
@@ -601,21 +647,21 @@ Allow 90 minutes, on paper. Questions 2(c), 3, 4, and 10, and also Theorem 9.10,
 
 4. The word *iixex* has two trees: *S* ⇒ *iS* with *S* giving *ixex*, and *S* ⇒ *iSeS* with the first *S* giving *ix*. The other grammar: *S* → *M* | *U*, *M* → *iMeM* | *x*, *U* → *iS* | *iMeU*. *M* means that every *i* has its *e*. Between an *i* and its *e* there may be only a word from *M*. Otherwise, a free *i* would stand nearer to the *e*. (A word from *U* contains an *i* without *e*. The first *i* decides: it has no *e*, or it has one, and then the free one is behind it.)
 
-5. $S_0$ → *S*; *S* → *XN* | *T*; *N* → *SY*; *T* → *ZT* | ε; *X* → *a*, *Y* → *b*, *Z* → *c*. All of $S_0$, *S*, *T* can be empty. So add *N* → *Y* and *T* → *Z*. The result: $S_0$ → *XN* | *ZT* | *c* | ε, *S* → *XN* | *ZT* | *c*, *N* → *SY* | *b*, *T* → *ZT* | *c*, and *X*, *Y*, *Z* as before.
+5. $`S_0`$ → *S*; *S* → *XN* | *T*; *N* → *SY*; *T* → *ZT* | ε; *X* → *a*, *Y* → *b*, *Z* → *c*. All of $`S_0`$, *S*, *T* can be empty. So add *N* → *Y* and *T* → *Z*. The result: $`S_0`$ → *XN* | *ZT* | *c* | ε, *S* → *XN* | *ZT* | *c*, *N* → *SY* | *b*, *T* → *ZT* | *c*, and *X*, *Y*, *Z* as before.
 
 6. Length 1: *X*, *X*, *Y*, *Y*. Length 2: –, *S* and *P* (from *XY*), –. Length 3: –, *N* (from *PY*, for *abb*). Length 4: *S* and *P* (from *XN*, cut after the first character). So the word is in the language.
 
 7. *T* → *T* \* *P* | *P*, *P* → *F* ^ *P* | *F*, and the rest as before. The recursion is on the right side, so *a* ^ *a* ^ *a* is *a* ^ (*a* ^ *a*). The root *E* leads to *T*, which becomes *T* \* *P*. The left *T* gives the first *a*. The *P* becomes *F* ^ *P*, and the second *P* again *F* ^ *P*.
 
-8. $A_i$ gets the rules $A_i \to a_j$ for all *j* from *i* to *n*, which are *n* − *i* + 1 rules. Together there are *n*(*n* + 1)/2, instead of 2*n* − 1. So the result of our construction can be larger, by a factor that grows with the size of the grammar. This is a polynomial and does not hurt much. Here, there is a much smaller normal form: one variable with the rules *S* → $a_1$ | ... | $a_n$. Our construction also keeps variables that one can no longer reach.
+8. $`A_i`$ gets the rules $`A_i \to a_j`$ for all *j* from *i* to *n*, which are *n* − *i* + 1 rules. Together there are *n*(*n* + 1)/2, instead of 2*n* − 1. So the result of our construction can be larger, by a factor that grows with the size of the grammar. This is a polynomial and does not hurt much. Here, there is a much smaller normal form: one variable with the rules *S* → $`a_1`$ | ... | $`a_n`$. Our construction also keeps variables that one can no longer reach.
 
-9. $A_0 \to A_1A_1$, $A_1 \to A_2A_2$, ..., $A_{n-1} \to A_nA_n$, $A_n \to a$. The only word has $2^n$ characters. The grammar has *n* + 1 rules.
+9. $`A_0 \to A_1A_1`$, $`A_1 \to A_2A_2`$, ..., $`A_{n-1} \to A_nA_n`$, $`A_n \to a`$. The only word has $`2^n`$ characters. The grammar has *n* + 1 rules.
 
-10. Suppose that some word in the language has more than $2^{v-1}$ characters. Its tree is binary, apart from the last steps *A* → *a*. A path with *k* variables on it from the root to a leaf passes *k* − 1 rules of the form *A* → *BC*. If each path had at most *v* variables, there would be at most $2^{v-1}$ leaves, because the number of variables at most doubles from one level to the next. So some path has more than *v* variables, and by the pigeonhole principle, some variable *A* appears on it twice. The upper *A* produces *xyz*, where *y* is the word of the lower *A*. Here *x* and *z* are not both empty, because between the two, there is at least one rule *A* → *BC*, and the other child produces at least one character. So one can replace the lower tree by a copy of the upper one, as often as one likes. Each time, the word gets longer. So the language is infinite. (The condition on the variables was not even needed.)
+10. Suppose that some word in the language has more than $`2^{v-1}`$ characters. Its tree is binary, apart from the last steps *A* → *a*. A path with *k* variables on it from the root to a leaf passes *k* − 1 rules of the form *A* → *BC*. If each path had at most *v* variables, there would be at most $`2^{v-1}`$ leaves, because the number of variables at most doubles from one level to the next. So some path has more than *v* variables, and by the pigeonhole principle, some variable *A* appears on it twice. The upper *A* produces *xyz*, where *y* is the word of the lower *A*. Here *x* and *z* are not both empty, because between the two, there is at least one rule *A* → *BC*, and the other child produces at least one character. So one can replace the lower tree by a copy of the upper one, as often as one likes. Each time, the word gets longer. So the language is infinite. (The condition on the variables was not even needed.)
 
 11. *Reversal:* write each right side backward. By induction on the size of the tree, *A* produces *w* in the old grammar if and only if it produces the reverse of *w* in the new one: a tree of the new grammar is a mirror image of an old one. *Homomorphism h:* rename the variables so that none is a character of the new alphabet. Then replace each character *a* in each rule by the word *h*(*a*). A tree of *w* becomes a tree of *h*(*w*), and each tree of the new grammar comes from one of the old grammar, because the rules correspond to each other. Two old rules may become the same new one. Then choose one of them.
 
-12. $c_0 = 1$, for ε. A word with *n* + 1 pairs has the form (*u*)*v*, where *u* has *i* pairs and *v* has *n* − *i*, for some *i* from 0 to *n*. For a fixed *i*, there are $c_i \times c_{n-i}$ choices. The sum counts each word once, because *u* and *v* are fixed by the word. This is step 4 of Theorem 9.4. With an ambiguous grammar, some words would be counted twice. The numbers are 1, 1, 2, 5, 14, 42, so $c_5$ = 42. (They are called Catalan numbers.)
+12. $`c_0 = 1`$, for ε. A word with *n* + 1 pairs has the form (*u*)*v*, where *u* has *i* pairs and *v* has *n* − *i*, for some *i* from 0 to *n*. For a fixed *i*, there are $`c_i \times c_{n-i}`$ choices. The sum counts each word once, because *u* and *v* are fixed by the word. This is step 4 of Theorem 9.4. With an ambiguous grammar, some words would be counted twice. The numbers are 1, 1, 2, 5, 14, 42, so $`c_5`$ = 42. (They are called Catalan numbers.)
 
 If you missed question 1, reread Section 9.2; for 2, 9.1; for 3 and 12, 9.3; for 4 and 7, 9.4; for 5, 8, 9, and 10, 9.5; for 6, 9.6; and for 11, 9.7.
 

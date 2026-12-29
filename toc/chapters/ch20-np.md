@@ -20,9 +20,9 @@ You need Chapters 12, 13, 14, and 19. (Question 11 of the quiz also needs Chapte
 
 Here is the problem from the beginning.
 
-**SUBSET-SUM.** Given are whole numbers $a_1, \ldots, a_k$ ≥ 0 and a target *s*, all in binary. Is there a group of them (each number used at most once) whose sum is *s*?
+**SUBSET-SUM.** Given are whole numbers $`a_1, \ldots, a_k`$ ≥ 0 and a target *s*, all in binary. Is there a group of them (each number used at most once) whose sum is *s*?
 
-There are $2^k$ groups. Trying all of them takes too long, already for *k* = 60. But if somebody gives you a group, you only have to add. A group is easy to write down: one bit for each number, 1 for "take it" and 0 for "leave it".
+There are $`2^k`$ groups. Trying all of them takes too long, already for *k* = 60. But if somebody gives you a group, you only have to add. A group is easy to write down: one bit for each number, 1 for "take it" and 0 for "leave it".
 
 <figure>
 <img src="../figures/fig20-1.svg" width="680" alt="The numbers 22, 9, 31, 17, 12, 14 with the certificate 001110: the sum grows to 60. Below, a dot for each of the 64 groups at its sum from 0 to 105; two groups have the sum 60.">
@@ -30,7 +30,9 @@ There are $2^k$ groups. Trying all of them takes too long, already for *k* = 60.
 </figure>
 
 <div class="thm" id="thm-20-1" data-status="definition" data-uses="19.7">
+
 **Definition 20.1 (NP).** A language *L* over an alphabet Σ is in **NP** if there are a language *R* in P and a polynomial *p*, whose coefficients are whole numbers ≥ 0, with this property: a word *w* ∈ Σ\* is in *L* if and only if there is a word *t* over {0, 1} with at most *p*(|*w*|) letters such that *w*#*t* is in *R*. (The sign # is not in Σ.) Such a word *t* is called a **certificate** for *w*.
+
 </div>
 
 So *R* is the check, and *t* is what your friend writes down. For SUBSET-SUM, *t* has *k* bits.
@@ -41,23 +43,27 @@ Three more examples:
 
 - **Coloring.** Can the vertices of a graph be colored with three colors, such that two neighbors never have the same color? The certificate gives the colors, with two bits for each vertex.
 - **Not prime.** Is the number *N* ≥ 2 a product of two smaller numbers? The certificate is a divisor *d* with 1 < *d* < *N*.
-- **Sudoku** with $n^2 \times n^2$ cells. The certificate is the filled grid.
+- **Sudoku** with $`n^2 \times n^2`$ cells. The certificate is the filled grid.
 
-And here is a question that does not seem to fit: is there *no* group with the sum *s*? What would you write down as evidence? A list of all $2^k$ groups is too long. For some inputs, there is a simple reason, for example if *s* is larger than the sum of all numbers. But nobody knows a kind of short certificate that works for *all* inputs and that can be checked in polynomial time. "Yes" and "no" are not treated equally in this definition. We come back to this in Chapter 22.
+And here is a question that does not seem to fit: is there *no* group with the sum *s*? What would you write down as evidence? A list of all $`2^k`$ groups is too long. For some inputs, there is a simple reason, for example if *s* is larger than the sum of all numbers. But nobody knows a kind of short certificate that works for *all* inputs and that can be checked in polynomial time. "Yes" and "no" are not treated equally in this definition. We come back to this in Chapter 22.
 
 **The name.** NP does *not* mean "not polynomial". The letters stand for *nondeterministic polynomial time*. This is the older definition, with guessing machines.
 
 <div class="thm" id="thm-20-2" data-status="proved" data-uses="12.5 12.6 19.8 20.1">
+
 **Theorem 20.2 (checking is guessing).** A language *L* is in NP if and only if there are a nondeterministic Turing machine *N* and a polynomial *q* (with whole numbers as coefficients) such that *N* recognizes *L*, and for each word with *n* letters, every run of *N* stops after at most *q*(*n*) steps.
+
 </div>
 <div class="proof">
+
 *Idea.* A guessing machine can guess the certificate. And the list of all guesses is itself a certificate.
 
-1. *From checking to guessing.* Let *R* and *p* be as in the definition. We may assume that *p*(*n*) = *c* × $n^k$ + *c* with whole numbers *c* and *k* ≥ 1. For every polynomial is at most such a function. We can use this longer limit, if we first change the check: the new check also counts the letters of *t*, and says no if there are more than the *old* limit allows. The machine *N* writes *p*(*n*) marks on a work tape. Then it writes # behind the input and guesses letters 0 or 1, at most one for each mark. At any time, it may stop guessing.
+1. *From checking to guessing.* Let *R* and *p* be as in the definition. We may assume that *p*(*n*) = *c* × $`n^k`$ + *c* with whole numbers *c* and *k* ≥ 1. For every polynomial is at most such a function. We can use this longer limit, if we first change the check: the new check also counts the letters of *t*, and says no if there are more than the *old* limit allows. The machine *N* writes *p*(*n*) marks on a work tape. Then it writes # behind the input and guesses letters 0 or 1, at most one for each mark. At any time, it may stop guessing.
 2. Then *N* runs the machine for *R* on *w*#*t* and gives its answer. Some run says yes if and only if a certificate exists. Each run needs a polynomial number of steps, because *w*#*t* has at most *n* + 1 + *p*(*n*) letters.
-3. *From guessing to checking.* Let *N* have at most $2^d$ rules for each case, for some *d* ≥ 1. We number them with *d* bits. The certificate is a list of at most *q*(*n*) such numbers, one for each step.
+3. *From guessing to checking.* Let *N* have at most $`2^d`$ rules for each case, for some *d* ≥ 1. We number them with *d* bits. The certificate is a list of at most *q*(*n*) such numbers, one for each step.
 4. The check is deterministic. It says no to words that are not of the form *w*#*t*. For *w*#*t*, it does this: run *N* on *w*, and in each step, read the next *d* bits of *t*, and use the rule with this number. Say yes if *N* reaches *yes*. Say no if *N* stops in any other way, if there is no rule with this number, or if the list ends too early. This needs at most a polynomial number of steps in the length of *w*#*t*, because each step uses *d* ≥ 1 letters of *t*.
 5. If some run of *N* says yes, its choices are a certificate with at most *d* × *q*(*n*) letters. And if the check says yes, there is a run that says yes.
+
 </div>
 
 <figure>
@@ -66,12 +72,16 @@ And here is a question that does not seem to fit: is there *no* group with the s
 </figure>
 
 <div class="thm" id="thm-20-3" data-status="proved" data-uses="19.13 20.1">
+
 **Theorem 20.3 (between P and EXP).** Every language in P is in NP, and every language in NP is in EXP.
+
 </div>
 <div class="proof">
+
 1. *From P to NP.* Let *L* be in P. The check ignores the certificate: let *R* be the set of all *w*#*t* with *w* ∈ *L* and *t* ∈ {0, 1}\*. If *w* ∈ *L*, the empty word is a certificate.
-2. *From NP to EXP.* Try all words *t* over {0, 1} with at most *p*(*n*) letters. These are fewer than $2^{p(n)+1}$. For each one, write *w*#*t* on a tape and run the check. This needs at most *r*(*n*) steps for each word, for a polynomial *r*, and we may assume that *r*(*n*) ≥ 1.
-3. All together, the time is at most a constant times $2^{p(n)+1}$ × *r*(*n*). Because *r*(*n*) ≤ $2^{r(n)}$, this is at most a constant times $2^{p(n)+r(n)+1}$. The exponent is a polynomial. This is the definition of EXP.
+2. *From NP to EXP.* Try all words *t* over {0, 1} with at most *p*(*n*) letters. These are fewer than $`2^{p(n)+1}`$. For each one, write *w*#*t* on a tape and run the check. This needs at most *r*(*n*) steps for each word, for a polynomial *r*, and we may assume that *r*(*n*) ≥ 1.
+3. All together, the time is at most a constant times $`2^{p(n)+1}`$ × *r*(*n*). Because *r*(*n*) ≤ $`2^{r(n)}`$, this is at most a constant times $`2^{p(n)+r(n)+1}`$. The exponent is a polynomial. This is the definition of EXP.
+
 </div>
 
 By Theorem 19.13, P and EXP are different. So at least one of these is true: P is not the same as NP, or NP is not the same as EXP. Nobody knows which. Most people expect both.
@@ -86,7 +96,7 @@ By Theorem 19.13, P and EXP are different. So at least one of these is true: P i
 
 1. The certificate has one bit for each vertex, which says whether the vertex is chosen. The check tests that exactly *k* vertices are chosen, and looks up each pair of them in the list of edges. For *v* vertices, these are at most *v*² pairs. (This problem is called CLIQUE. We need it in Chapter 21.)
 2. The certificates could be very long, and the check may use a time that is polynomial in the length of *w*#*t*. Then we get exactly the recognizable languages. By Theorem 13.9, every language of this kind is recognizable. And if a machine *M* recognizes *L*, use *s* signs 0 as a certificate for "*M* accepts *w* after at most *s* steps". The check runs *M* for *s* steps, and this is fast, because *s* is a part of the length.
-3. Yes. For the empty word, the machine knows the answer. For *n* ≥ 1, there are fewer than 2 × $2^{3 \log_2 n}$ = 2*n*³ possible certificates. Trying all of them, with a polynomial check, is a polynomial method.
+3. Yes. For the empty word, the machine knows the answer. For *n* ≥ 1, there are fewer than 2 × $`2^{3 \log_2 n}`$ = 2*n*³ possible certificates. Trying all of them, with a polynomial check, is a polynomial method.
 
 </details>
 
@@ -95,15 +105,18 @@ By Theorem 19.13, P and EXP are different. So at least one of these is true: P i
 In Chapter 14, we compared problems by translating one into another. Every computable translation was good enough. Now we want to compare the *time*, so the translation itself must be fast.
 
 <div class="thm" id="thm-20-4" data-status="definition" data-uses="14.1 19.7">
+
 **Definition 20.4 (fast translation).** Let *L* be a language over Σ, and *K* a language over Δ. We write *L* ≤ₚ *K* if there is a function *f* from Σ\* to Δ\* such that
 
 - a Turing machine (with any number of tapes) computes *f* in polynomial time, and
 - for every word *w* ∈ Σ\*: *w* is in *L* if and only if *f*(*w*) is in *K*.
+
 </div>
 
 The usual name is *polynomial-time reduction*, or *Karp reduction*, after Richard Karp.
 
 <div class="thm" id="thm-20-5" data-status="proved" data-uses="19.8 20.1 20.4">
+
 **Theorem 20.5 (using fast translations).** Let *L* ≤ₚ *K*.
 
 (a) If *K* is in P, then *L* is in P.
@@ -111,28 +124,37 @@ The usual name is *polynomial-time reduction*, or *Karp reduction*, after Richar
 (b) If *K* is in NP, then *L* is in NP.
 
 (c) If also *K* ≤ₚ *M*, then *L* ≤ₚ *M*.
+
 </div>
 <div class="proof">
-1. Let *f* be the translation. Let its machine need at most *c* × $n^k$ + *c* steps for words with *n* letters. In each step, it writes at most one letter of the result on its first tape. So *f*(*w*) has at most *n* + *c* × $n^k$ + *c* letters. This is a polynomial. (This step is easy to forget. A fast machine cannot write a long word.)
-2. *(a)* Calculate *f*(*w*), and decide with the machine for *K* whether it is in *K*. If this machine needs at most *d* × $m^l$ + *d* steps for *m* letters, put the limit of step 1 in the place of *m*. A polynomial of a polynomial is a polynomial. (Between the two runs, the machine copies *f*(*w*) to a clean tape and brings the head to its beginning. For this, it goes once over all cells that the first run can have visited. Their number is also at most a polynomial.)
+
+1. Let *f* be the translation. Let its machine need at most *c* × $`n^k`$ + *c* steps for words with *n* letters. In each step, it writes at most one letter of the result on its first tape. So *f*(*w*) has at most *n* + *c* × $`n^k`$ + *c* letters. This is a polynomial. (This step is easy to forget. A fast machine cannot write a long word.)
+2. *(a)* Calculate *f*(*w*), and decide with the machine for *K* whether it is in *K*. If this machine needs at most *d* × $`m^l`$ + *d* steps for *m* letters, put the limit of step 1 in the place of *m*. A polynomial of a polynomial is a polynomial. (Between the two runs, the machine copies *f*(*w*) to a clean tape and brings the head to its beginning. For this, it goes once over all cells that the first run can have visited. Their number is also at most a polynomial.)
 3. *(b)* Let *R* and *p* belong to *K*. A certificate for *f*(*w*) is also the certificate for *w*. The new check calculates *f*(*w*). It says yes if *t* has at most *p*(|*f*(*w*)|) letters *and* *f*(*w*)#*t* is in *R*. By step 1, *p*(|*f*(*w*)|) is at most a polynomial in *n*, because *p* never becomes smaller when its argument grows. We take this polynomial as the new limit. (The check must test the old limit. Otherwise a longer *t* could be in the game, and for longer words *t*, we know nothing about *R*.)
 4. *(c)* Use the two translations one after the other. Again by step 1, the time of the second one is a polynomial in *n*. And *w* ∈ *L* if and only if *f*(*w*) ∈ *K*, if and only if *g*(*f*(*w*)) ∈ *M*.
+
 </div>
 
 <div class="thm" id="thm-20-6" data-status="definition" data-uses="20.1 20.4">
+
 **Definition 20.6 (NP-complete).** A language *K* is **NP-hard** if *L* ≤ₚ *K* for *every* language *L* in NP. It is **NP-complete** if it is NP-hard and is itself in NP.
+
 </div>
 
 This is a strong condition. An NP-complete problem contains all the others: timetables, coloring, SUBSET-SUM, and problems that nobody has thought of yet.
 
 <div class="thm" id="thm-20-7" data-status="proved" data-uses="20.3 20.5 20.6">
+
 **Theorem 20.7 (one for all).** (a) Let *K* be NP-complete. Then *K* is in P if and only if P = NP.
 
 (b) If *K* is NP-hard and *K* ≤ₚ *M*, then *M* is NP-hard, too.
+
 </div>
 <div class="proof">
+
 1. *(a)* If P = NP, then *K* is in P, because it is in NP. For the other direction, let *K* be in P, and let *L* be any language in NP. Then *L* ≤ₚ *K*, so *L* is in P by Theorem 20.5(a). With Theorem 20.3, P = NP.
 2. *(b)* For each *L* in NP, we have *L* ≤ₚ *K* and *K* ≤ₚ *M*. So *L* ≤ₚ *M* by Theorem 20.5(c).
+
 </div>
 
 <figure>
@@ -152,7 +174,7 @@ Part (b) is a comfortable tool: as soon as we have one NP-hard problem, we get m
 
 1. Nothing about how hard *K* is. An easy problem can be translated into a hard one, or into another easy one.
 2. Bad news, because CLIQUE is NP-complete (Chapter 21). A fast method for *K* would give a fast method for all of NP.
-3. Yes. Let *L* be in NP. Write a machine $M_c$ that tries all certificates for its input, stops if it finds one, and runs forever if there is none. The translation of *w* is the pair *c*#*w*, with *w* in the code of Chapter 13. It is easy to write, because *c* is always the same. HALT is not NP-complete, because it is not in NP: by Theorem 20.3, everything in NP is decidable.
+3. Yes. Let *L* be in NP. Write a machine $`M_c`$ that tries all certificates for its input, stops if it finds one, and runs forever if there is none. The translation of *w* is the pair *c*#*w*, with *w* in the code of Chapter 13. It is easy to write, because *c* is always the same. HALT is not NP-complete, because it is not in NP: by Theorem 20.3, everything in NP is decidable.
 
 </details>
 
@@ -163,7 +185,9 @@ A **variable** is a name for a value that is true or false. A **literal** is a v
 For example, (*x* ∨ *y*) ∧ (¬*x* ∨ *y*) ∧ (¬*y* ∨ *z*) is true if *y* and *z* are true. And (*x* ∨ *y*) ∧ (¬*x* ∨ *y*) ∧ (¬*y*) cannot be true: ¬*y* makes *y* false, and then the first clause needs *x*, and the second one needs ¬*x*.
 
 <div class="thm" id="thm-20-8" data-status="definition" data-uses="">
+
 **Definition 20.8 (SAT).** A formula is **satisfiable** if one can choose true or false for each variable such that the formula is true. **SAT** is the set of all satisfiable formulas, written as words. The variables have numbers, which are written in binary.
+
 </div>
 
 SAT is in NP. The certificate gives one bit for each variable that appears in the formula, in the order of their first appearance, and the check goes through the clauses.
@@ -219,14 +243,17 @@ We use three kinds of variables:
 - *state*[*i*, *q*]: at time *i*, the state is *q*.
 
 <div class="thm" id="thm-20-9" data-status="proved" data-uses="12.1 19.8 20.1 20.2 20.4 20.6 20.8">
+
 **Theorem 20.9 (Cook and Levin).** SAT is NP-complete.
+
 </div>
 <div class="proof">
+
 *Idea.* The formula says: "There is a certificate, and this is the run of the checking machine on it, and the run ends in *yes*."
 
 1. SAT is in NP, as we have seen. Now let *L* be any language in NP, with *R* and *p* as in Definition 20.1. We must translate each word *w* into a formula that is satisfiable if and only if *w* ∈ *L*.
-2. *The machine.* As in step 1 of the proof of Theorem 20.2, we may assume that *p*(*n*) = *c*′ × $n^{k'}$ + *c*′ ≥ 1: we take a larger limit, and the check *R* itself refuses certificates that are longer than the old limit. Now fix this *R*. By Theorem 19.8, a machine *V* with *one* tape decides *R* in time *c* × $m^k$ for words with *m* ≥ 1 letters, where *c* ≥ 1 and *k* ≥ 1 are whole numbers. In the picture, every run gets the same number of rows. So if *V* stops early, we repeat its last situation: for the states *yes* and *no*, we use the rules "stay, and change nothing". (These rules belong to the picture. *V* itself stops.)
-3. *The size of the picture.* Let *w* have *n* letters, and let *P* = *p*(*n*). For each certificate *t* with at most *P* letters, the word *w*#*t* has at most *n* + 1 + *P* letters. Let *T* = *c* × (*n* + 1 + *P*)$^k$. So after *T* steps, *V* is in *yes* or in *no*. And *T* is at least *n* + 1 + *P*.
+2. *The machine.* As in step 1 of the proof of Theorem 20.2, we may assume that *p*(*n*) = *c*′ × $`n^{k'}`$ + *c*′ ≥ 1: we take a larger limit, and the check *R* itself refuses certificates that are longer than the old limit. Now fix this *R*. By Theorem 19.8, a machine *V* with *one* tape decides *R* in time *c* × $`m^k`$ for words with *m* ≥ 1 letters, where *c* ≥ 1 and *k* ≥ 1 are whole numbers. In the picture, every run gets the same number of rows. So if *V* stops early, we repeat its last situation: for the states *yes* and *no*, we use the rules "stay, and change nothing". (These rules belong to the picture. *V* itself stops.)
+3. *The size of the picture.* Let *w* have *n* letters, and let *P* = *p*(*n*). For each certificate *t* with at most *P* letters, the word *w*#*t* has at most *n* + 1 + *P* letters. Let *T* = *c* × (*n* + 1 + *P*)$`^k`$. So after *T* steps, *V* is in *yes* or in *no*. And *T* is at least *n* + 1 + *P*.
 4. The head begins on cell 0. In *T* steps, it cannot leave the cells −*T* to *T*. So the picture has the rows *i* = 0, ..., *T* and the columns *j* = −*T*, ..., *T*. The word *w*#*t* begins in cell 0. So the sign # is in cell *n* (for the empty word, this is cell 0), and the certificate begins in cell *n* + 1.
 5. *Clauses 1: each row is a situation.* For each *i* and *j*: exactly one of the variables *cell*[*i*, *j*, *s*] is true. For each *i*: exactly one of the variables *head*[*i*, *j*] is true, and exactly one of the variables *state*[*i*, *q*].
 6. *Clauses 2: the beginning.* *state*[0, *start*] and *head*[0, 0] are true. The cells 0 to *n* contain *w*#. For this, there are *n* + 1 clauses, one for each cell, and each has only one literal. The cells *n* + 1 to *n* + *P* are for the certificate. Each of them contains 0, 1, or a blank: for this, there is one clause with three literals for each of these cells. And after a blank, there are only blanks: (¬*cell*[0, *j*, \_] ∨ *cell*[0, *j* + 1, \_]) for *j* = *n* + 1, ..., *n* + *P* − 1. All other cells are blank: one clause with one literal for each.
@@ -238,6 +265,7 @@ We use three kinds of variables:
 12. We show by induction: for each *i* ≤ *T*, row *i* is the situation of this run after *i* steps. For *i* = 0, this is step 11. Let it be true for some *i* < *T*. The head is on a cell *j* with |*j*| ≤ *i* < *T*. By the clauses 3, all other cells keep their symbols. By the clauses 4 for the state, the place, and the symbol of row *i*, row *i* + 1 has the right symbol in cell *j*, the right state, and the right place of the head. (|*j* + *d*| ≤ *T*, so the clause for the head is there.) By the clauses 1, there is nothing else in row *i* + 1. So it is the next situation.
 13. By the clause 5, *V* is in *yes* after *T* steps. So *V* accepts *w*#*t*, and *w* is in *L*.
 14. *The translation is fast.* The numbers of symbols and of states of *V* do not depend on *w*. There are (*T* + 1)(2*T* + 1) cells in the picture. The clauses 1 for the cells, and the clauses 3 and 4, are at most a constant number for each cell. For the head, "exactly one" of 2*T* + 1 variables needs 1 + (2*T* + 1)*T* clauses in each row. So there are *O*(*T*³) clauses. Only the *T* + 1 long clauses for the head have more than a constant number of literals, and each has 2*T* + 1. The numbers of the variables have *O*(log *T*) digits. So the whole formula has *O*(*T*³ log *T*) signs. How does a machine write it? It calculates *P* and *T* from *n* with a fixed number of additions and multiplications. It keeps *T*, *i*, *j*, and the number of a variable in binary on work tapes, counts through all cases, and writes one clause after the other on another tape. For each sign of the formula, it needs at most a polynomial number of steps. *T* is at most a polynomial in *n*, so all this is polynomial.
+
 </div>
 
 Read step 12 once more. It is the heart of the proof. The formula has no idea what a "run" is. But each small clause forbids one kind of wrong step, and all together, they leave only one possibility for each row, if the first row is given. The only freedom is in the certificate.
@@ -280,16 +308,20 @@ If we ask for the sum 6 instead, the solver says that the formula cannot be true
 For the translations in the next chapter, it is good if the clauses are short. **3-SAT** is the set of all satisfiable formulas in which each clause has *at most three* literals.
 
 <div class="thm" id="thm-20-10" data-status="proved" data-uses="20.7 20.8 20.9">
+
 **Theorem 20.10 (three literals are enough).** 3-SAT is NP-complete.
+
 </div>
 <div class="proof">
+
 *Idea.* Cut a long clause into pieces. A new variable says: "somebody further to the right will do it".
 
 1. 3-SAT is in NP, for the same reason as SAT. We show SAT ≤ₚ 3-SAT. Then Theorem 20.7(b) and Theorem 20.9 say that it is NP-hard. (A word that is not a formula becomes the formula (*x*) ∧ (¬*x*), which is not satisfiable.)
-2. Clauses with at most three literals stay as they are. Take a clause ($l_1$ ∨ $l_2$ ∨ ... ∨ $l_k$) with *k* ≥ 4. We use *k* − 3 new variables $z_2, z_3, \ldots, z_{k-2}$, which appear nowhere else. The new clauses are: ($l_1$ ∨ $l_2$ ∨ $z_2$), then (¬$z_{i-1}$ ∨ $l_i$ ∨ $z_i$) for *i* = 3, ..., *k* − 2, and at the end (¬$z_{k-2}$ ∨ $l_{k-1}$ ∨ $l_k$).
-3. *If the old clause is true, the new variables can be chosen so that all new clauses are true.* Let $l_j$ be a true literal. Let $z_i$ be true for all *i* < *j*, and false for all *i* ≥ *j*. The clause with $l_j$ is true. Each clause to the left of it ends with a variable $z_i$ with *i* < *j*, which is true. Each clause to the right of it begins with ¬$z_{i-1}$ with *i* − 1 ≥ *j*, which is true.
-4. *If all new clauses are true, the old clause is true.* Suppose that all $l_1, \ldots, l_k$ are false. Then the first new clause makes $z_2$ true. Each clause in the middle, for *i* = 3, ..., *k* − 2, passes this on from $z_{i-1}$ to $z_i$. (For *k* = 4, there is no such clause.) So $z_{k-2}$ is true, and the last clause is false. This is a contradiction.
+2. Clauses with at most three literals stay as they are. Take a clause ($`l_1`$ ∨ $`l_2`$ ∨ ... ∨ $`l_k`$) with *k* ≥ 4. We use *k* − 3 new variables $`z_2, z_3, \ldots, z_{k-2}`$, which appear nowhere else. The new clauses are: ($`l_1`$ ∨ $`l_2`$ ∨ $`z_2`$), then (¬$`z_{i-1}`$ ∨ $`l_i`$ ∨ $`z_i`$) for *i* = 3, ..., *k* − 2, and at the end (¬$`z_{k-2}`$ ∨ $`l_{k-1}`$ ∨ $`l_k`$).
+3. *If the old clause is true, the new variables can be chosen so that all new clauses are true.* Let $`l_j`$ be a true literal. Let $`z_i`$ be true for all *i* < *j*, and false for all *i* ≥ *j*. The clause with $`l_j`$ is true. Each clause to the left of it ends with a variable $`z_i`$ with *i* < *j*, which is true. Each clause to the right of it begins with ¬$`z_{i-1}`$ with *i* − 1 ≥ *j*, which is true.
+4. *If all new clauses are true, the old clause is true.* Suppose that all $`l_1, \ldots, l_k`$ are false. Then the first new clause makes $`z_2`$ true. Each clause in the middle, for *i* = 3, ..., *k* − 2, passes this on from $`z_{i-1}`$ to $`z_i`$. (For *k* = 4, there is no such clause.) So $`z_{k-2}`$ is true, and the last clause is false. This is a contradiction.
 5. We do this for each long clause, each time with new variables. So the new formula is satisfiable if and only if the old one is. A clause with *k* literals becomes *k* − 2 clauses. So the number of literals grows at most by a constant factor. The numbers of the new variables follow after the largest old one, so they have at most as many digits as the whole old formula. All this is done in polynomial time.
+
 </div>
 
 <figure>
@@ -306,8 +338,8 @@ What about at most *two* literals? This problem is in P. A clause (*a* ∨ *b*) 
 
 <details><summary>Answers</summary>
 
-1. (*a* ∨ ¬*b* ∨ $z_2$) ∧ (¬$z_2$ ∨ *c* ∨ $z_3$) ∧ (¬$z_3$ ∨ *d* ∨ ¬*e*).
-2. The choice of $z_i$ in step 3 depends on which literal of *this* clause is true. Another clause may need the opposite choice.
+1. (*a* ∨ ¬*b* ∨ $`z_2`$) ∧ (¬$`z_2`$ ∨ *c* ∨ $`z_3`$) ∧ (¬$`z_3`$ ∨ *d* ∨ ¬*e*).
+2. The choice of $`z_i`$ in step 3 depends on which literal of *this* clause is true. Another clause may need the opposite choice.
 
 </details>
 
@@ -316,14 +348,18 @@ What about at most *two* literals? This problem is in P. A clause (*a* ∨ *b*) 
 NP is about questions with the answer yes or no. In practice, you do not want to hear "yes, there is a timetable". You want the timetable. For SAT, this makes no difference.
 
 <div class="thm" id="thm-20-11" data-status="proved" data-uses="19.8 20.8 20.9">
+
 **Theorem 20.11 (if P = NP, one can also find).** Suppose that P = NP. Let *L* be in NP, with a check *R* and a polynomial *p*. Then there is a machine that needs only polynomial time, and that writes a certificate for each word *w* ∈ *L*.
+
 </div>
 <div class="proof">
+
 *Idea.* Ask for the first bit, then for the second bit, and so on.
 
-1. *For SAT.* If P = NP, a fast machine decides SAT. Let *F* be a formula, and let $x_1, \ldots, x_v$ be the variables that appear in it. First ask whether *F* is satisfiable. If not, stop. If yes, ask whether *F* together with the clause ($x_1$) is satisfiable. If yes, keep this clause. If no, add (¬$x_1$) instead. In both cases, the new formula is satisfiable, because *F* is true for some values, and $x_1$ is true or false there.
-2. Go on with $x_2$, and so on. After these *v* questions, the value of each variable is fixed, and the formula is still satisfiable. So these values make *F* true. These are *v* questions about formulas that are only a little longer than *F*.
+1. *For SAT.* If P = NP, a fast machine decides SAT. Let *F* be a formula, and let $`x_1, \ldots, x_v`$ be the variables that appear in it. First ask whether *F* is satisfiable. If not, stop. If yes, ask whether *F* together with the clause ($`x_1`$) is satisfiable. If yes, keep this clause. If no, add (¬$`x_1`$) instead. In both cases, the new formula is satisfiable, because *F* is true for some values, and $`x_1`$ is true or false there.
+2. Go on with $`x_2`$, and so on. After these *v* questions, the value of each variable is fixed, and the formula is still satisfiable. So these values make *F* true. These are *v* questions about formulas that are only a little longer than *F*.
 3. *For L.* Translate *w* into the formula *F* of Theorem 20.9, with the check *R*. Find values for *F* as in steps 1 and 2. By step 11 of that proof, the certificate can be read from row 0. (If *w* is not in *L*, then *F* is not satisfiable, and the machine stops in step 1.)
+
 </div>
 
 This is a statement about P = NP as a whole. For a single problem, finding may be much harder than deciding. "Is *N* a product of two smaller numbers?" is in P (Theorem 19.10), but no polynomial method is known that finds the two numbers.
@@ -340,19 +376,19 @@ The Clay Mathematics Institute made this question one of its seven Millennium Pr
 
 **What do people believe?** William Gasarch asked people in the field in three polls. In the last one, taken in 2018 and published in 2019, 109 of 124 people (88 percent) said that P and NP are different [5]. The main reason is experience. Very many NP-complete problems are known, from many fields, and in more than 50 years, no polynomial method for any of them has become known. But this is a belief and not a proof.
 
-**A belief that may have fallen.** For a long time, most people in the field also believed something stronger: that for 3-SAT with *n* variables, every method needs at least $c^n$ steps on some inputs, for some constant *c* > 1. (Here and below, we leave out factors that are polynomial in the length of the formula.) This is called the *exponential time hypothesis*, and many other results were built on it. On October 26, 2026, the companies OpenAI and Anthropic each published a method, found by their AI models, that is claimed to be faster than $c^n$ for *every* *c* > 1. For both, a proof was published that is reported to pass the check of a program. When we write this (December 2026), experts are still examining the work [14], [15]. If it is right, the hypothesis is false. But three things stay as they are. The claimed methods are not polynomial. According to [15], they would be faster than the old ones only for inputs of an astronomical size. And P against NP is still open. Section 24.7 tells more of this story.
+**A belief that may have fallen.** For a long time, most people in the field also believed something stronger: that for 3-SAT with *n* variables, every method needs at least $`c^n`$ steps on some inputs, for some constant *c* > 1. (Here and below, we leave out factors that are polynomial in the length of the formula.) This is called the *exponential time hypothesis*, and many other results were built on it. On October 26, 2026, the companies OpenAI and Anthropic each published a method, found by their AI models, that is claimed to be faster than $`c^n`$ for *every* *c* > 1. For both, a proof was published that is reported to pass the check of a program. When we write this (December 2026), experts are still examining the work [14], [15]. If it is right, the hypothesis is false. But three things stay as they are. The claimed methods are not polynomial. According to [15], they would be faster than the old ones only for inputs of an astronomical size. And P against NP is still open. Section 24.7 tells more of this story.
 
 **A warning.** "NP-complete" does not mean "hopeless". It is a statement about the *worst* inputs and about *exact* solutions. Chapter 22 shows programs that solve formulas with a million variables, if the formulas come from practice.
 
 ### Check yourself
 
-1. Somebody shows a program for SAT that needs $1.3^n$ steps, where *n* is the number of variables. (More exactly: $1.3^n$ × $m^d$ steps, where *m* is the length of the formula, and *d* is a constant.) Does this show P = NP?
-2. Suppose somebody proves that SUBSET-SUM needs at least $2^{k/100}$ steps, for *k* numbers and a target with at most 2*k* digits each. What follows for P and NP?
+1. Somebody shows a program for SAT that needs $`1.3^n`$ steps, where *n* is the number of variables. (More exactly: $`1.3^n`$ × $`m^d`$ steps, where *m* is the length of the formula, and *d* is a constant.) Does this show P = NP?
+2. Suppose somebody proves that SUBSET-SUM needs at least $`2^{k/100}`$ steps, for *k* numbers and a target with at most 2*k* digits each. What follows for P and NP?
 
 <details><summary>Answers</summary>
 
-1. No, this is still exponential. But it is much better than $2^n$. For *n* = 100, $1.3^n$ is about 2.5 × 10¹¹, and $2^n$ is about 1.3 × 10³⁰. (For 3-SAT, methods with about $1.31^n$ steps are known [14]. For the newest claims, see above.)
-2. The input has a length of at most a constant times *k*², and $2^{k/100}$ is more than any polynomial in *k*². So SUBSET-SUM would not be in P. It is in NP, so P and NP would be different.
+1. No, this is still exponential. But it is much better than $`2^n`$. For *n* = 100, $`1.3^n`$ is about 2.5 × 10¹¹, and $`2^n`$ is about 1.3 × 10³⁰. (For 3-SAT, methods with about $`1.31^n`$ steps are known [14]. For the newest claims, see above.)
+2. The input has a length of at most a constant times *k*², and $`2^{k/100}`$ is more than any polynomial in *k*². So SUBSET-SUM would not be in P. It is in NP, so P and NP would be different.
 
 </details>
 
@@ -567,7 +603,7 @@ Allow 90 minutes, on paper. Questions 1(b), 4, 5, 6, 10, and 11 are well-known r
 
 1. (a) Yes. The certificate is the order of the vertices. (b) Yes. The certificate says which vertex of the second graph belongs to each vertex of the first one. The check compares all edges. (c) We do not know a short certificate. White needs a plan that answers *every* move of Black, and such a plan is usually very long. We come back to this kind of question in Chapter 25.
 2. (a) True, by definition. (b) False. For example, two different languages in P can often be translated into each other, such as {*a*} and {*b*}. (c) True, by Theorem 20.7(a). (d) False. If P ≠ NP, there are problems between P and the NP-complete ones. This is a theorem of Richard Ladner from 1975 (Chapter 21).
-3. The number *s* is written in binary. With *n* digits, it can be almost $2^n$. So *k* × (*s* + 1) is not a polynomial in the length of the input. The method is good if the numbers are small. This is the trap of Section 19.4.
+3. The number *s* is written in binary. With *n* digits, it can be almost $`2^n`$. So *k* × (*s* + 1) is not a polynomial in the length of the input. The method is good if the numbers are small. This is the trap of Section 19.4.
 4. Union: the first bit of the certificate says which language, and the rest is a certificate for this one. Intersection: the certificate consists of both certificates. (To mark the border, write each bit of the first one twice, and then 01.) *KL*: the certificate gives the place where the word is cut, and the two certificates.
 5. The certificate gives the places where the word is cut into pieces, and a certificate for each piece. There are at most *n* pieces that are not empty. So the length is at most a polynomial. The empty word is always in *L*\*.
 6. Let *K* be in P, but not empty and not the language of all words. Choose a word *y* in *K* and a word *z* that is not in *K*. Let *L* be in NP. Because P = NP, a fast machine decides *L*. The translation: calculate whether *w* is in *L*, and write *y* if yes, and *z* if no. So *K* is NP-hard, and it is in NP. The two exceptions are the empty language and the language of all words: for them, *z* or *y* does not exist.

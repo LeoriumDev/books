@@ -66,13 +66,15 @@ The loop does not know what the automaton is about. For another language, you ch
 To prove something about *all* such machines, we need to say exactly what they are.
 
 <div class="thm" id="thm-4-1" data-status="definition" data-uses="">
+
 **Definition 4.1 (deterministic finite automaton, DFA).** A DFA consists of five parts:
 
 - a finite, non-empty set *Q* of **states**;
 - an alphabet Σ (a finite, non-empty set of symbols);
 - a **transition function** δ that gives, for each state *q* and each symbol *a*, exactly one state δ(*q*, *a*);
-- a **start state** $q_0$ in *Q*;
+- a **start state** $`q_0`$ in *Q*;
 - a set *F* ⊆ *Q* of **accepting states**.
+
 </div>
 
 δ is the Greek letter delta, and Σ is a capital sigma. *Deterministic* means that there is never a choice and never a gap: for each state and each symbol, there is exactly one next state. The next chapter gives up this condition.
@@ -82,12 +84,14 @@ To prove something about *all* such machines, we need to say exactly what they a
 Next, we say where the machine is after a whole word. We define it step by step, like the value of a binary string in Chapter 3.
 
 <div class="thm" id="thm-4-2" data-status="definition" data-uses="4.1">
+
 **Definition 4.2 (acceptance, regular language).** Let *M* be a DFA. For a state *q* and a word *w*, the state δ\*(*q*, *w*) is defined by
 
 - δ\*(*q*, empty word) = *q*, and
 - δ\*(*q*, *wa*) = δ(δ\*(*q*, *w*), *a*) for a word *w* and a symbol *a*.
 
-*M* **accepts** *w* if δ\*($q_0$, *w*) is in *F*. The language of all words over Σ that *M* accepts is called *L*(*M*). We say that *M* **recognizes** *L*(*M*). A language over Σ is **regular** if some DFA with the alphabet Σ recognizes it.
+*M* **accepts** *w* if δ\*($`q_0`$, *w*) is in *F*. The language of all words over Σ that *M* accepts is called *L*(*M*). We say that *M* **recognizes** *L*(*M*). A language over Σ is **regular** if some DFA with the alphabet Σ recognizes it.
+
 </div>
 
 In C, δ is the table, and δ\* is the loop. The sequence of states on the way is called the **run** of *M* on *w*. The alphabet belongs to the machine. If a word contains a symbol that the machine does not know, the machine cannot read it.
@@ -97,9 +101,12 @@ A machine recognizes exactly one language: all the words that it accepts, and no
 The following fact is used all the time: you may stop anywhere in a word, write down the state, and go on later.
 
 <div class="thm" id="thm-4-3" data-status="proved" data-uses="4.2 3.1">
+
 **Lemma 4.3 (reading in two parts).** For every state *q* and all words *x* and *y*, δ\*(*q*, *xy*) = δ\*(δ\*(*q*, *x*), *y*).
+
 </div>
 <div class="proof">
+
 *Idea.* Induction on the length of *y*. The last symbol is read last in both cases.
 
 1. *Base.* If *y* is empty, then *xy* = *x*, and both sides are δ\*(*q*, *x*).
@@ -107,6 +114,7 @@ The following fact is used all the time: you may stop anywhere in a word, write 
 3. By definition, δ\*(*q*, *xwa*) = δ(δ\*(*q*, *xw*), *a*).
 4. By the hypothesis, this is δ(δ\*(δ\*(*q*, *x*), *w*), *a*).
 5. By definition again, now from the state δ\*(*q*, *x*), this is δ\*(δ\*(*q*, *x*), *wa*). This is the right side.
+
 </div>
 
 So the state is *everything* that the machine knows about the past. If two words *x* and *x'* lead to the same state, the machine can never tell them apart again, whatever comes afterward. Keep this sentence in mind. In Chapter 6 it shows what finite automata cannot do.
@@ -120,7 +128,7 @@ So the state is *everything* that the machine knows about the past. If two words
 <details><summary>Answers</summary>
 
 1. The states are 0, 1, 2, 1, 0, 0. It accepts. The number is 18.
-2. The table has 6 entries with 3 possibilities each: $3^6$ = 729. (With the choice of the start state and of the accepting states, there are 729 × 3 × 8 = 17,496 automata.)
+2. The table has 6 entries with 3 possibilities each: $`3^6`$ = 729. (With the choice of the start state and of the accepting states, there are 729 × 3 × 8 = 17,496 automata.)
 3. The binary numbers with the remainder 1.
 
 </details>
@@ -143,26 +151,30 @@ The arrows that go forward are easy. The others need care. In state *b* you have
 For each state, write down which words lead to it. If this list of claims is right, the automaton is right. This is the method of invariants from Chapter 3, and we state it once for all automata.
 
 <div class="thm" id="thm-4-4" data-status="proved" data-uses="4.2 3.1">
-**Theorem 4.4 (states with a meaning).** Let *M* be a DFA over Σ, and let *L* be a language over Σ. Suppose that for each state *q* there is a predicate $P_q$ on words, such that
 
-- **(start)** $P_{q_0}$ is true for the empty word;
-- **(step)** for every state *q*, every symbol *a*, and every word *w*: if $P_q(w)$ is true, then $P_r(wa)$ is true for the state *r* = δ(*q*, *a*);
-- **(end)** for every state *q* and every word *w* with $P_q(w)$: *w* is in *L* if and only if *q* is accepting.
+**Theorem 4.4 (states with a meaning).** Let *M* be a DFA over Σ, and let *L* be a language over Σ. Suppose that for each state *q* there is a predicate $`P_q`$ on words, such that
+
+- **(start)** $`P_{q_0}`$ is true for the empty word;
+- **(step)** for every state *q*, every symbol *a*, and every word *w*: if $`P_q(w)`$ is true, then $`P_r(wa)`$ is true for the state *r* = δ(*q*, *a*);
+- **(end)** for every state *q* and every word *w* with $`P_q(w)`$: *w* is in *L* if and only if *q* is accepting.
 
 Then *M* recognizes *L*.
+
 </div>
 <div class="proof">
+
 *Idea.* By induction, the predicate of the current state is always true. At the end, it gives the answer.
 
-1. We show for every word *w*: if *q* = δ\*($q_0$, *w*), then $P_q(w)$ is true. We use induction on the length of *w*.
-2. *Base.* For the empty word, the state is $q_0$, and $P_{q_0}$ is true for it by (start).
-3. *Step.* Let the claim hold for *w*, and let *a* be a symbol. Let *q* be the state after *w*. By the hypothesis, $P_q(w)$ is true. The state after *wa* is *r* = δ(*q*, *a*). By (step), $P_r(wa)$ is true.
-4. Now let *w* be any word, and let *q* be the state after *w*. By step 1, $P_q(w)$ is true. By (end), *w* is in *L* if and only if *q* is accepting, that is, if and only if *M* accepts *w*.
+1. We show for every word *w*: if *q* = δ\*($`q_0`$, *w*), then $`P_q(w)`$ is true. We use induction on the length of *w*.
+2. *Base.* For the empty word, the state is $`q_0`$, and $`P_{q_0}`$ is true for it by (start).
+3. *Step.* Let the claim hold for *w*, and let *a* be a symbol. Let *q* be the state after *w*. By the hypothesis, $`P_q(w)`$ is true. The state after *wa* is *r* = δ(*q*, *a*). By (step), $`P_r(wa)`$ is true.
+4. Now let *w* be any word, and let *q* be the state after *w*. By step 1, $`P_q(w)`$ is true. By (end), *w* is in *L* if and only if *q* is accepting, that is, if and only if *M* accepts *w*.
+
 </div>
 
 **Table 4.2** The meaning of the states of Figure 4.2.
 
-| state | $P_q(w)$ |
+| state | $`P_q(w)`$ |
 |---|---|
 | *a* | *w* does not contain 101, and *w* is empty, or is 0, or ends with 00 |
 | *b* | *w* does not contain 101, and *w* ends with 1 |
@@ -170,19 +182,23 @@ Then *M* recognizes *L*.
 | *d* | *w* contains 101 |
 
 <div class="thm" id="thm-4-5" data-status="proved" data-uses="4.4">
+
 **Lemma 4.5.** The automaton of Figure 4.2 recognizes the language of all words over {0, 1} that contain 101.
+
 </div>
 <div class="proof">
+
 *Idea.* Check the three conditions of Theorem 4.4 for Table 4.2.
 
-1. *(start)* The empty word does not contain 101, and it is empty. So $P_a$ is true for it.
-2. *(end)* The words with $P_d$ contain 101, and *d* is accepting. The words with $P_a$, $P_b$, or $P_c$ do not contain 101, and these states are not accepting.
+1. *(start)* The empty word does not contain 101, and it is empty. So $`P_a`$ is true for it.
+2. *(end)* The words with $`P_d`$ contain 101, and *d* is accepting. The words with $`P_a`$, $`P_b`$, or $`P_c`$ do not contain 101, and these states are not accepting.
 3. *(step)*, state *d*. If *w* contains 101, so do *w*0 and *w*1. Both arrows stay in *d*.
 4. *(step)*, the states *a*, *b*, and *c*. Here *w* does not contain 101. So *wa* contains 101 only if the last three symbols are 101, that is, if *w* ends with 10 and the new symbol is 1.
 5. State *a*. *w* does not end with 10, so *w*0 and *w*1 do not contain 101. *w*1 ends with 1, and we go to *b*. *w*0 is 0, or 00, or ends with 000. In each case, *w*0 is 0 or ends with 00, and we stay in *a*.
 6. State *b*. *w* ends with 1, so *w*0 and *w*1 do not contain 101. *w*0 ends with 10, and we go to *c*. *w*1 ends with 1, and we stay in *b*.
 7. State *c*. *w* ends with 10. *w*1 contains 101, and we go to *d*. *w*0 does not contain it and ends with 00, and we go to *a*.
 8. All conditions hold, and Theorem 4.4 gives the claim.
+
 </div>
 
 Such a proof is dull, and that is its strength. A few small cases replace infinitely many words. If one of the cases fails, then either the automaton has a bug, or the meaning that you wrote down is wrong or too weak. Look for a word that leads to the state but does not fit its meaning. It tells you which.
@@ -212,15 +228,19 @@ Such a proof is dull, and that is its strength. A few small cases replace infini
 A program for "not", "and", and "or" would be a good library: build two simple automata, and let the computer combine them. This section shows that it always works.
 
 <div class="thm" id="thm-4-6" data-status="proved" data-uses="4.2">
+
 **Theorem 4.6 (complement).** If a language *L* over Σ is regular, then so is its complement, the language of all words over Σ that are not in *L*.
+
 </div>
 <div class="proof">
+
 *Idea.* Exchange yes and no.
 
 1. Let *M* be a DFA that recognizes *L*. Let *M'* be the same DFA, but with the accepting states *Q* ∖ *F* in place of *F*.
 2. For every word *w*, both machines are in the same state *q* after reading *w*, because they have the same start state and the same transitions.
 3. *M'* accepts *w* if and only if *q* is not in *F*, that is, if and only if *M* does not accept *w*.
 4. So *M'* recognizes the complement of *L*.
+
 </div>
 
 This looks too simple to be worth a theorem. But step 2 uses that the machine is always in *exactly one* state, so it needs a deterministic machine. In the next chapter, the same exchange can give a wrong result.
@@ -233,17 +253,21 @@ For "and", we need both automata at the same time. Reading the word twice is not
 </figure>
 
 <div class="thm" id="thm-4-7" data-status="proved" data-uses="4.2 3.1">
+
 **Theorem 4.7 (product construction).** Let *A* and *B* be languages over Σ that are recognized by DFAs with the alphabet Σ and with *m* and *n* states. Then *A* ∩ *B*, *A* ∪ *B*, and *A* ∖ *B* are regular, and each is recognized by a DFA with *m* × *n* states.
+
 </div>
 <div class="proof">
+
 *Idea.* The state of the new machine is a pair: the state of the first machine and the state of the second.
 
-1. Let $M_A$ have the states $Q_A$, the transition function $\delta_A$, the start state $s_A$, and the accepting states $F_A$, and let $M_B$ have the states $Q_B$, the transition function $\delta_B$, the start state $s_B$, and the accepting states $F_B$.
-2. The new machine has all pairs (*p*, *q*) with *p* ∈ $Q_A$ and *q* ∈ $Q_B$ as states. These are *m* × *n*. The start state is ($s_A$, $s_B$). On the symbol *a*, it goes from (*p*, *q*) to ($\delta_A$(*p*, *a*), $\delta_B$(*q*, *a*)).
-3. *Claim:* after reading *w*, the new machine is in the state (*p*, *q*), where *p* is the state of $M_A$ after *w*, and *q* is the state of $M_B$ after *w*. We use induction on the length of *w*.
-4. For the empty word, the state is ($s_A$, $s_B$). If the claim holds for *w*, then on the next symbol *a* each part of the pair moves exactly as its machine does. So the claim holds for *wa*.
-5. Now choose the accepting pairs. For *A* ∩ *B*: all (*p*, *q*) with *p* ∈ $F_A$ and *q* ∈ $F_B$. For *A* ∪ *B*: *p* ∈ $F_A$ or *q* ∈ $F_B$. For *A* ∖ *B*: *p* ∈ $F_A$ and *q* ∉ $F_B$.
-6. By the claim, *p* ∈ $F_A$ says that *w* ∈ *A*, and *q* ∈ $F_B$ says that *w* ∈ *B*. So the new machine accepts *w* exactly if *w* is in *A* ∩ *B*, in *A* ∪ *B*, or in *A* ∖ *B*.
+1. Let $`M_A`$ have the states $`Q_A`$, the transition function $`\delta_A`$, the start state $`s_A`$, and the accepting states $`F_A`$, and let $`M_B`$ have the states $`Q_B`$, the transition function $`\delta_B`$, the start state $`s_B`$, and the accepting states $`F_B`$.
+2. The new machine has all pairs (*p*, *q*) with *p* ∈ $`Q_A`$ and *q* ∈ $`Q_B`$ as states. These are *m* × *n*. The start state is ($`s_A`$, $`s_B`$). On the symbol *a*, it goes from (*p*, *q*) to ($`\delta_A`$(*p*, *a*), $`\delta_B`$(*q*, *a*)).
+3. *Claim:* after reading *w*, the new machine is in the state (*p*, *q*), where *p* is the state of $`M_A`$ after *w*, and *q* is the state of $`M_B`$ after *w*. We use induction on the length of *w*.
+4. For the empty word, the state is ($`s_A`$, $`s_B`$). If the claim holds for *w*, then on the next symbol *a* each part of the pair moves exactly as its machine does. So the claim holds for *wa*.
+5. Now choose the accepting pairs. For *A* ∩ *B*: all (*p*, *q*) with *p* ∈ $`F_A`$ and *q* ∈ $`F_B`$. For *A* ∪ *B*: *p* ∈ $`F_A`$ or *q* ∈ $`F_B`$. For *A* ∖ *B*: *p* ∈ $`F_A`$ and *q* ∉ $`F_B`$.
+6. By the claim, *p* ∈ $`F_A`$ says that *w* ∈ *A*, and *q* ∈ $`F_B`$ says that *w* ∈ *B*. So the new machine accepts *w* exactly if *w* is in *A* ∩ *B*, in *A* ∪ *B*, or in *A* ∖ *B*.
+
 </div>
 
 We say that the class of regular languages is **closed** under complement, intersection, union, and difference: if you apply these operations to regular languages, you never leave the class.
@@ -258,18 +282,22 @@ The theorem gives *m* × *n* states. Often, some pairs are never reached from th
 </figure>
 
 <div class="thm" id="thm-4-8" data-status="proved" data-uses="4.4">
+
 **Lemma 4.8 (finite languages).** Every finite language is regular.
+
 </div>
 <div class="proof">
+
 *Idea.* Remember the whole word, as long as it can still become one of the finitely many words.
 
 1. Let *L* be finite. If *L* is empty, take a DFA with one state that is not accepting. From now on, let *L* have at least one word.
 2. A **prefix** of a word *v* is a word *x* such that *v* = *xy* for some word *y*. (So the empty word and *v* itself are prefixes of *v*.) Let *P* be the set of all prefixes of all words in *L*. It is finite, because a word of length *n* has *n* + 1 prefixes.
 3. The states are the elements of *P*, and one more state, dead. The start state is the empty word. On the symbol *a*, go from *x* to *xa* if *xa* ∈ *P*, and to dead otherwise. Dead is never left. The accepting states are the words of *L*.
-4. We use Theorem 4.4. For *x* ∈ *P*, let $P_x(w)$ be "*w* = *x*". For dead, let it be "*w* is not in *P*".
+4. We use Theorem 4.4. For *x* ∈ *P*, let $`P_x(w)`$ be "*w* = *x*". For dead, let it be "*w* is not in *P*".
 5. *(start)* holds, because the empty word is in *P* and leads to its own state.
 6. *(step)* From *w* = *x* we go to *xa* if it is in *P*, which is right, and to dead if it is not in *P*, which is right, too. If *w* is not in *P*, then *wa* is not in *P* either, because every prefix of a word in *P* is in *P*.
 7. *(end)* In state *x* the word is *x*, and it is accepted exactly if *x* ∈ *L*. In dead, the word is not in *P*, so it is not in *L*, and dead is not accepting.
+
 </div>
 
 A dictionary with 100,000 words is one automaton. To look up a word takes as many steps as the word has letters, however large the dictionary is.
@@ -278,13 +306,13 @@ A dictionary with 100,000 words is one automaton. To look up a word takes as man
 
 1. In Figure 4.3, which states must be accepting for "an even number of 0s *or* the last symbol is 1"?
 2. *A* and *B* are regular. Is the language of all words that are in exactly one of them regular?
-3. Someone proposes for *A* ∪ *B*: "Run $M_A$. If it says no at the end, run $M_B$." Why is this not a DFA?
+3. Someone proposes for *A* ∪ *B*: "Run $`M_A`$. If it says no at the end, run $`M_B`$." Why is this not a DFA?
 
 <details><summary>Answers</summary>
 
 1. *En*, *Es*, and *Os*.
 2. Yes. Use the product, and accept a pair if exactly one of its parts is accepting. Or write the language as (*A* ∖ *B*) ∪ (*B* ∖ *A*), and use Theorem 4.7 three times.
-3. At the end of the word, it has been read. $M_B$ would have to read it a second time.
+3. At the end of the word, it has been read. $`M_B`$ would have to read it a second time.
 
 </details>
 
@@ -297,9 +325,12 @@ A **one-pass program** gets its input symbol by symbol, by calling a function su
 Its **memory state** is everything on which its future depends, besides the input that is still to come. This includes the values of all its variables, everything that it has stored with `malloc`, the place in the program, and the function calls that have not returned yet. We say that a one-pass program has **finite memory** if there is a number *N* such that, for all inputs together, at most *N* different memory states occur at the moments when it asks for the next symbol.
 
 <div class="thm" id="thm-4-9" data-status="proved" data-uses="4.2 3.1">
+
 **Theorem 4.9 (finite memory means regular).** A language over an alphabet Σ is regular if and only if it is decided by a one-pass program with finite memory.
+
 </div>
 <div class="proof">
+
 *Idea.* The memory states *are* the states of the automaton.
 
 1. *First direction.* Let a DFA recognize the language. Write its table into the program, and let the loop be `while ((c = getchar()) != EOF) q = next[q][c];`. At the end, answer `accept[q]`. This program decides the language. When it asks for a symbol, it is always at the same place, and only *q* and the last symbol *c* can vary. (Give *c* some fixed value at the beginning.) So there are at most |*Q*| × (|Σ| + 1) memory states.
@@ -310,13 +341,14 @@ Its **memory state** is everything on which its future depends, besides the inpu
 6. *Accepting states.* YES is accepting, and NO is not. A memory state *m* is accepting if *P*, continued from *m* with `EOF` at each further request, stops with yes. (It does stop, because it decides *L*.)
 7. *The DFA is right.* By induction on the length of *w*, after the word *w* the DFA is in the memory state in which *P* asks for the next symbol after *w*, or, if *P* has stopped before that, in YES or NO, according to its answer. This holds for the empty word by step 5, and step 4 carries it from *w* to *wa*.
 8. So by step 6, the DFA accepts *w* if and only if *P* says yes on the input *w*, that is, if and only if *w* ∈ *L*.
+
 </div>
 
 Note what the theorem does not require. The program may have loops, functions, and a hundred variables. If the number of memory states has a limit that does not depend on the input, its language is regular.
 
 But do not forget the function calls. A function that calls itself can remember much with very few variables, because each call that has not returned yet is remembered, too. Quiz question 13 shows such a program.
 
-And note what it excludes. A program that *counts* the symbols of an input of any length does not have finite memory, because the counter takes more and more values. A real `long` has only 64 bits, of course. So a real program with a few variables of type `long` has finite memory. But one such variable alone can have $2^{64}$ values, and an automaton with so many states says nothing useful about the program. It is often better to imagine a counter without a limit, and later chapters do that.
+And note what it excludes. A program that *counts* the symbols of an input of any length does not have finite memory, because the counter takes more and more values. A real `long` has only 64 bits, of course. So a real program with a few variables of type `long` has finite memory. But one such variable alone can have $`2^{64}`$ values, and an automaton with so many states says nothing useful about the program. It is often better to imagine a counter without a limit, and later chapters do that.
 
 ### Check yourself
 
@@ -569,7 +601,7 @@ Allow 85 minutes, on paper. Questions 7, 8, and 12 are versions of standard exer
 
 11. Let *A* and *B* be regular languages over Σ. For a word *w*, let odd(*w*) be the word made of its 1st, 3rd, 5th, ... symbol, and even(*w*) the word made of its 2nd, 4th, 6th, ... symbol. For example, odd(*abcde*) = *ace* and even(*abcde*) = *bd*. Prove that the language of all *w* with odd(*w*) ∈ *A* and even(*w*) ∉ *B* is regular.
 
-12. Let *L* be a regular language over the alphabet {1} with only one symbol. (a) Prove that there are numbers *N* ≥ 0 and *p* ≥ 1 such that for every *n* ≥ *N*: $1^n$ ∈ *L* if and only if $1^{n+p}$ ∈ *L*. ($1^n$ is the word of *n* ones.) (b) Conclude that the language of all $1^n$ for which *n* is a square is not regular.
+12. Let *L* be a regular language over the alphabet {1} with only one symbol. (a) Prove that there are numbers *N* ≥ 0 and *p* ≥ 1 such that for every *n* ≥ *N*: $`1^n`$ ∈ *L* if and only if $`1^{n+p}`$ ∈ *L*. ($`1^n`$ is the word of *n* ones.) (b) Conclude that the language of all $`1^n`$ for which *n* is a square is not regular.
 
 13. The following one-pass program decides whether a word over { (, ) } is correctly nested, like ( ( ) ) ( ). It has one variable, `c`. In all runs together, only four pairs of a value of `c` and a place in the program occur at the moments when it calls `getchar`. Does it follow by Theorem 4.9 that this language is regular? Find the flaw.
 
@@ -599,23 +631,23 @@ Allow 85 minutes, on paper. Questions 7, 8, and 12 are versions of standard exer
 
 3. The words with an even number of *a*s.
 
-4. 4 × 6 = 24. All are reached: the word $0^i1^j$ with *i* < 4 and *j* < 6 leads to the pair (*i*, *j*).
+4. 4 × 6 = 24. All are reached: the word $`0^i1^j`$ with *i* < 4 and *j* < 6 leads to the pair (*i*, *j*).
 
 5. All words over its alphabet. The converse is false: there may be states that are not accepting and that no word reaches.
 
-6. For *q* = 0, 1, 2, let $P_q(w)$ be "value(*w*) has the remainder *q* when divided by 3". (start) The empty word has the value 0. (step) If value(*w*) = 3*k* + *q*, then value(*wa*) = 2(3*k* + *q*) + *a* = 6*k* + (2*q* + *a*), which has the same remainder as 2*q* + *a*. Table 4.1 contains exactly these remainders: for *q* = 0, they are 0 and 1; for *q* = 1, 2 and 0 (from 3); for *q* = 2, 1 (from 4) and 2 (from 5). (end) *w* is divisible by 3 if and only if the remainder is 0, and 0 is the only accepting state.
+6. For *q* = 0, 1, 2, let $`P_q(w)`$ be "value(*w*) has the remainder *q* when divided by 3". (start) The empty word has the value 0. (step) If value(*w*) = 3*k* + *q*, then value(*wa*) = 2(3*k* + *q*) + *a* = 6*k* + (2*q* + *a*), which has the same remainder as 2*q* + *a*. Table 4.1 contains exactly these remainders: for *q* = 0, they are 0 and 1; for *q* = 1, 2 and 0 (from 3); for *q* = 2, 1 (from 4) and 2 (from 5). (end) *w* is divisible by 3 if and only if the remainder is 0, and 0 is the only accepting state.
 
-7. Suppose two different words *x* and *y* of length 3 lead to the same state *q*. They differ at some place *i*, with *i* = 1, 2, or 3 from the left. Append *i* − 1 zeros to both. By Lemma 4.3, $x0^{i-1}$ and $y0^{i-1}$ lead to the same state, too. So both are accepted, or neither is. But the third symbol from the end of $x0^{i-1}$ is the symbol of *x* at the place *i*: behind it are the 3 − *i* other symbols of *x* and *i* − 1 zeros, together two. The same holds for *y*. So exactly one of the two words is in the language, a contradiction. So the 8 words lead to 8 different states.
+7. Suppose two different words *x* and *y* of length 3 lead to the same state *q*. They differ at some place *i*, with *i* = 1, 2, or 3 from the left. Append *i* − 1 zeros to both. By Lemma 4.3, $`x0^{i-1}`$ and $`y0^{i-1}`$ lead to the same state, too. So both are accepted, or neither is. But the third symbol from the end of $`x0^{i-1}`$ is the symbol of *x* at the place *i*: behind it are the 3 − *i* other symbols of *x* and *i* − 1 zeros, together two. The same holds for *y*. So exactly one of the two words is in the language, a contradiction. So the 8 words lead to 8 different states.
 
-8. Take a DFA for *L*, and change only the start state, to δ($q_0$, 1). By Lemma 4.3, δ\*($q_0$, 1*w*) = δ\*(δ($q_0$, 1), *w*). So the new machine accepts *w* if and only if the old one accepts 1*w*.
+8. Take a DFA for *L*, and change only the start state, to δ($`q_0`$, 1). By Lemma 4.3, δ\*($`q_0`$, 1*w*) = δ\*(δ($`q_0`$, 1), *w*). So the new machine accepts *w* if and only if the old one accepts 1*w*.
 
 9. Take a DFA for *L*, and add a dead state that is not accepting and is never left. Change every arrow that leaves a state that is not accepting, so that it goes to the dead state. As long as all states visited are accepting, the new machine moves as the old one. If a prefix of *w* is not in *L*, consider the shortest one. After it, both machines are in the same state, which is not accepting. If this prefix is *w* itself, the new machine does not accept. If more symbols follow, it goes to the dead state and does not accept. If all prefixes are in *L*, the new machine ends in the same accepting state as the old one.
 
-10. (a) The states are the pairs (*r*, *p*), where *r* ∈ {0, 1, 2} is the remainder of the value so far, and *p* ∈ {1, 2} is the weight of the next digit modulo 3. The start is (0, 1). On the digit *a*, go to ((*r* + *a* × *p*) mod 3, 2*p* mod 3). So *p* changes between 1 and 2 (2 × 2 = 4 has the remainder 1). Accept if *r* = 0. (b) The automaton of Figure 4.1 works! Let *w* be a word of length *n*. The digit at the place *i* from the left, counted from 0, has the weight $2^i$ here and the weight $2^{n-1-i}$ in the usual reading. Modulo 3, 2 is the same as −1. So the weights are $(-1)^i$ and $(-1)^{n-1-i}$. They differ for all places by the same factor, $(-1)^{n-1}$, which is 1 or −1. So one value is divisible by 3 if and only if the other one is.
+10. (a) The states are the pairs (*r*, *p*), where *r* ∈ {0, 1, 2} is the remainder of the value so far, and *p* ∈ {1, 2} is the weight of the next digit modulo 3. The start is (0, 1). On the digit *a*, go to ((*r* + *a* × *p*) mod 3, 2*p* mod 3). So *p* changes between 1 and 2 (2 × 2 = 4 has the remainder 1). Accept if *r* = 0. (b) The automaton of Figure 4.1 works! Let *w* be a word of length *n*. The digit at the place *i* from the left, counted from 0, has the weight $`2^i`$ here and the weight $`2^{n-1-i}`$ in the usual reading. Modulo 3, 2 is the same as −1. So the weights are $`(-1)^i`$ and $`(-1)^{n-1-i}`$. They differ for all places by the same factor, $`(-1)^{n-1}`$, which is 1 or −1. So one value is divisible by 3 if and only if the other one is.
 
-11. Let $M_A$ and $M_B$ be DFAs for *A* and *B*. The new machine has the states (*p*, *q*, *t*), where *p* is a state of $M_A$, *q* a state of $M_B$, and *t* ∈ {0, 1} says whose turn it is. The start is ($s_A$, $s_B$, 0). On a symbol *c*: from (*p*, *q*, 0) go to ($\delta_A$(*p*, *c*), *q*, 1), and from (*p*, *q*, 1) go to (*p*, $\delta_B$(*q*, *c*), 0). By induction, after a word *w*, *p* is the state of $M_A$ after odd(*w*), *q* is the state of $M_B$ after even(*w*), and *t* is 0 exactly if the length of *w* is even. Accept if *p* ∈ $F_A$ and *q* ∉ $F_B$, for both values of *t*.
+11. Let $`M_A`$ and $`M_B`$ be DFAs for *A* and *B*. The new machine has the states (*p*, *q*, *t*), where *p* is a state of $`M_A`$, *q* a state of $`M_B`$, and *t* ∈ {0, 1} says whose turn it is. The start is ($`s_A`$, $`s_B`$, 0). On a symbol *c*: from (*p*, *q*, 0) go to ($`\delta_A`$(*p*, *c*), *q*, 1), and from (*p*, *q*, 1) go to (*p*, $`\delta_B`$(*q*, *c*), 0). By induction, after a word *w*, *p* is the state of $`M_A`$ after odd(*w*), *q* is the state of $`M_B`$ after even(*w*), and *t* is 0 exactly if the length of *w* is even. Accept if *p* ∈ $`F_A`$ and *q* ∉ $`F_B`$, for both values of *t*.
 
-12. (a) Let a DFA for *L* have *k* states, and let $s_n$ be its state after $1^n$. Among $s_0, \ldots, s_k$ there are *k* + 1 entries but only *k* states. So by the pigeonhole principle $s_i = s_j$ for some *i* < *j* ≤ *k*. Let *N* = *i* and *p* = *j* − *i*. By induction, $s_n = s_{n+p}$ for every *n* ≥ *N*: it holds for *n* = *N*, and if $s_n = s_{n+p}$, then $s_{n+1} = \delta(s_n, 1) = \delta(s_{n+p}, 1) = s_{n+1+p}$. The same state gives the same answer. (b) Suppose the language is regular, and take *N* and *p* from part (a). Choose *n* with *n* ≥ *N* and *n* ≥ *p*, and *n* ≥ 1. Then *n*² ≥ *N*, and *n*² is a square, so *n*² + *p* must also be a square. But *n*² < *n*² + *p* < *n*² + 2*n* + 1 = (*n* + 1)², and between two consecutive squares there is no square. This is a contradiction.
+12. (a) Let a DFA for *L* have *k* states, and let $`s_n`$ be its state after $`1^n`$. Among $`s_0, \ldots, s_k`$ there are *k* + 1 entries but only *k* states. So by the pigeonhole principle $`s_i = s_j`$ for some *i* < *j* ≤ *k*. Let *N* = *i* and *p* = *j* − *i*. By induction, $`s_n = s_{n+p}`$ for every *n* ≥ *N*: it holds for *n* = *N*, and if $`s_n = s_{n+p}`$, then $`s_{n+1} = \delta(s_n, 1) = \delta(s_{n+p}, 1) = s_{n+1+p}`$. The same state gives the same answer. (b) Suppose the language is regular, and take *N* and *p* from part (a). Choose *n* with *n* ≥ *N* and *n* ≥ *p*, and *n* ≥ 1. Then *n*² ≥ *N*, and *n*² is a square, so *n*² + *p* must also be a square. But *n*² < *n*² + *p* < *n*² + 2*n* + 1 = (*n* + 1)², and between two consecutive squares there is no square. This is a contradiction.
 
 13. It does not follow. The memory state also contains the calls that have not returned yet. After *n* opening parentheses, there are *n* + 1 unfinished calls of `nested`. So the number of memory states has no limit, and the program does not have finite memory. Theorem 4.9 says nothing about this program. (Chapter 6 shows that the language is really not regular.)
 

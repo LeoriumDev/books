@@ -21,7 +21,9 @@ You need Chapters 21 and 27. For Section 34.6, it helps to know the beginning of
 In Chapter 20, we asked questions with the answers yes and no. Now we look for a *solution*, and solutions have a value. In a **minimum problem**, small values are good: the number of vertices of a cover, the length of a trip. In a **maximum problem**, large values are good: the number of clauses that are true. We write opt(*x*) for the best possible value for the input *x*. The values in this chapter are integers ≥ 0, and one can calculate the value of a given solution in polynomial time.
 
 <div class="thm" id="thm-34-1" data-status="definition" data-uses="">
+
 **Definition 34.1 (factor).** Let *c* ≥ 1. A program for a minimum problem has the **factor** *c* if it finds, for each input *x*, a solution with a value of at most *c* × opt(*x*). A program for a maximum problem has the factor *c* if it finds, for each input *x*, a solution with a value of at least opt(*x*)/*c*. In this chapter, we ask only for programs with polynomial time.
+
 </div>
 
 So the factor 1 means "always the best". The factor 2 means "at most twice as large" or "at least half as large". This is a promise for *each* input. It says nothing about the average.
@@ -36,12 +38,16 @@ Remember the cameras from Section 21.2: we choose crossings (vertices) such that
 </figure>
 
 <div class="thm" id="thm-34-2" data-status="proved" data-uses="34.1">
+
 **Theorem 34.2 (vertex cover).** This method has the factor 2 for the smallest vertex cover.
+
 </div>
 <div class="proof">
+
 1. At the end, each edge has a chosen vertex at one of its ends. So the result is a cover.
 2. Let *k* be the number of edges for which the method took both ends. When it took such an edge, neither end was chosen. So no two of these *k* edges have a common end. The result has exactly 2*k* vertices.
 3. *Every* cover, also the smallest one, needs at least one end of each of these *k* edges. The ends are all different. So opt ≥ *k*, and 2*k* ≤ 2 opt.
+
 </div>
 
 Look at step 3. We compared our result with the best one *without knowing the best one*. We only had a number *k* that is certainly not larger than opt. Nearly every proof of this kind works like this: find a simple bound for opt, and compare with the bound.
@@ -55,16 +61,20 @@ Toss a coin for each variable. A clause is false only if all its three literals 
 This is already surprising: we did not even look at the formula. And we can get rid of the coins.
 
 <div class="thm" id="thm-34-3" data-status="proved" data-uses="27.2 34.1">
+
 **Theorem 34.3 (seven eighths).** For each 3-formula with *m* clauses, there are values that make at least 7*m*/8 clauses true. A program without coins finds them in polynomial time. So MAX-3SAT has a program with the factor 8/7.
+
 </div>
 <div class="proof">
+
 *Idea.* Choose the values one after the other. At each step, take the value for which the *expected* number, with coins for the rest, is larger.
 
-1. Suppose that some variables have values already. Let *E* be the expected number of true clauses if one tosses coins for the others. *E* is easy to calculate: a clause that contains a true literal counts 1. A clause without a true literal and with *k* open variables counts $1 - 2^{-k}$. *E* is the sum over all clauses. (This is again the rule for sums of expected values.)
-2. Let *x* be the next variable, and let $E_0$ and $E_1$ be the numbers that one gets when *x* is 0 or 1. A coin for *x* chooses between these two cases. So $E = (E_0 + E_1)/2$. Therefore, the larger one of the two is at least *E*. Take it.
+1. Suppose that some variables have values already. Let *E* be the expected number of true clauses if one tosses coins for the others. *E* is easy to calculate: a clause that contains a true literal counts 1. A clause without a true literal and with *k* open variables counts $`1 - 2^{-k}`$. *E* is the sum over all clauses. (This is again the rule for sums of expected values.)
+2. Let *x* be the next variable, and let $`E_0`$ and $`E_1`$ be the numbers that one gets when *x* is 0 or 1. A coin for *x* chooses between these two cases. So $`E = (E_0 + E_1)/2`$. Therefore, the larger one of the two is at least *E*. Take it.
 3. At the beginning, *E* = 7*m*/8. It never becomes smaller. At the end, no variable is open, and *E* is the number of clauses that are true.
 4. There is one step for each variable, and each step goes through all clauses once. (All numbers are multiples of 1/8.)
 5. Because opt ≤ *m*, the result is at least 7/8 × opt.
+
 </div>
 
 This way of removing coins is called the **method of conditional expectations**. Paul Erdős and John Selfridge used the idea in 1973, for a game [27].
@@ -74,7 +84,7 @@ This way of removing coins is called the **method of conditional expectations**.
 <figcaption><b>Figure 34.2</b> The method for five clauses. We begin with 5 × 7/8 = 4.375. In each step, the average of the two numbers below is the number above. We follow the larger one. At the end, all five clauses are true.</figcaption>
 </figure>
 
-In practice, the method finds more than 7/8. Here are random formulas with 20 variables, measured with the program of the lab. ("Random" is one choice with coins, and the best value was found by trying all $2^{20}$ possibilities.)
+In practice, the method finds more than 7/8. Here are random formulas with 20 variables, measured with the program of the lab. ("Random" is one choice with coins, and the best value was found by trying all $`2^{20}`$ possibilities.)
 
 ```text
 clauses   7/8 of them   random   Part 3   best
@@ -92,7 +102,7 @@ The more clauses there are, the nearer the best value comes to 7/8. The method a
 
 1. A graph has 10 edges, and no two of them have a common end. What does the method of Theorem 34.2 find? What is the best? So can one prove a smaller factor than 2 for this method?
 2. A 3-formula has 7 clauses. Show that it is satisfiable.
-3. In step 2 of the proof of Theorem 34.3, could both $E_0$ and $E_1$ be larger than *E*?
+3. In step 2 of the proof of Theorem 34.3, could both $`E_0`$ and $`E_1`$ be larger than *E*?
 
 <details><summary>Answers</summary>
 
@@ -107,9 +117,12 @@ The more clauses there are, the nearer the best value comes to 7/8. The method a
 Now to the other side. TSP is the problem of the shortest round trip (Section 21.4). Is there a program that is never worse than, say, a thousand times the best trip?
 
 <div class="thm" id="thm-34-4" data-status="proved" data-uses="20.7 21.4 34.1">
+
 **Theorem 34.4 (no factor for TSP).** Let *c* ≥ 1 be a whole number. If TSP has a program with the factor *c* (and polynomial time), then P = NP. (Sartaj Sahni and Teofilo Gonzalez, 1976 [1])
+
 </div>
 <div class="proof">
+
 *Idea.* In the proof of Theorem 21.4(b), a missing edge got the distance 2. Now it gets an enormous distance.
 
 1. We use HAMILTON PATH for graphs without directions, with a beginning *s* and an end *t*. It is NP-complete by Theorem 21.4(a). Let the graph have *v* vertices.
@@ -117,6 +130,7 @@ Now to the other side. TSP is the problem of the shortest round trip (Section 21
 3. If there is a path from *s* to *t* that visits each vertex exactly once, then *h*, the path, and *h* again make a trip with *v* + 1 steps of length 1. So opt ≤ *B*.
 4. If there is no such path, then each trip uses at least one of the other distances. (A trip with steps of length 1 only would have *s* and *t* next to *h*, and the rest would be such a path.) So opt ≥ *cB* + 1 > *cB*.
 5. Now run the program with the factor *c* on these cities, and look at the length of its trip. In the first case, it is at most *c* × opt ≤ *cB*. In the second case, each trip is longer than *cB*. So we can decide HAMILTON PATH in polynomial time, and P = NP by Theorem 20.7.
+
 </div>
 
 <figure>
@@ -127,6 +141,7 @@ Now to the other side. TSP is the problem of the shortest round trip (Section 21
 The proof has a general form. We write it down once and use it for the rest of the chapter.
 
 <div class="thm" id="thm-34-5" data-status="proved" data-uses="20.7 34.1">
+
 **Theorem 34.5 (gap).** Let *K* be an NP-hard language, and let *c* ≥ 1 be a rational number. Suppose that a program with polynomial time makes from each word *w* an input *x* of an optimization problem and a rational number *B* > 0, such that one of these holds.
 
 (a) It is a minimum problem. If *w* ∈ *K*, then opt(*x*) ≤ *B*. If *w* ∉ *K*, then opt(*x*) > *cB*.
@@ -134,10 +149,13 @@ The proof has a general form. We write it down once and use it for the rest of t
 (b) It is a maximum problem. If *w* ∈ *K*, then opt(*x*) ≥ *B*. If *w* ∉ *K*, then opt(*x*) < *B*/*c*.
 
 If the problem has a program with the factor *c* and polynomial time, then P = NP.
+
 </div>
 <div class="proof">
+
 1. *(a)* Run the program with the factor *c* on *x*, and calculate the value *a* of its solution. If *w* ∈ *K*, then *a* ≤ *c* × opt(*x*) ≤ *cB*. If *w* ∉ *K*, then *a* ≥ opt(*x*) > *cB*. So the comparison of *a* with *cB* decides *K* in polynomial time. If an NP-hard language is in P, then each language in NP can be translated into it and decided in polynomial time. So P = NP.
 2. *(b)* If *w* ∈ *K*, then *a* ≥ opt(*x*)/*c* ≥ *B*/*c*. If *w* ∉ *K*, then *a* ≤ opt(*x*) < *B*/*c*. Compare *a* with *B*/*c*.
+
 </div>
 
 Such a translation is called a **gap translation**. Between *B* and *cB* (for a maximum problem, between *B*/*c* and *B*), there is a gap, and no input falls into it.
@@ -165,6 +183,7 @@ Look at the source, the Cook–Levin theorem. Its formula describes a complete r
 Does a fast translation into such formulas exist? The answer is yes. It was found in 1992, and it was a sensation.
 
 <div class="thm" id="thm-34-6" data-status="cited" data-uses="20.9">
+
 **Theorem 34.6 (PCP theorem, as a gap).** There are a constant *ε* > 0 and a program with polynomial time that makes from each word *w* a 3-formula with the following property. Let *m* be the number of its clauses.
 
 (a) If *w* ∈ SAT, the 3-formula is satisfiable.
@@ -172,6 +191,7 @@ Does a fast translation into such formulas exist? The answer is yes. It was foun
 (b) If *w* ∉ SAT, each choice of values makes at most (1 − *ε*)*m* clauses true.
 
 (Sanjeev Arora and Shmuel Safra [2]; Sanjeev Arora, Carsten Lund, Rajeev Motwani, Madhu Sudan, and Mario Szegedy [3]; a different proof by Irit Dinur [4])
+
 </div>
 
 <figure>
@@ -184,7 +204,9 @@ We do not prove this theorem. Its proofs are long: the first one uses polynomial
 From the theorem and Theorem 34.5(b), with *B* = *m*, we get at once: *there is a constant c > 1 such that MAX-3SAT has no program with the factor c, unless P = NP*. Which constant? The first proofs gave a tiny *ε*. Five years later, the question was settled.
 
 <div class="thm" id="thm-34-7" data-status="cited" data-uses="34.6">
+
 **Theorem 34.7 (Håstad's theorem).** For each *δ* with 0 < *δ* < 1/8, Theorem 34.6 is true with 1 − *ε* = 7/8 + *δ*. (Johan Håstad, 1997; the full paper is from 2001 [5])
+
 </div>
 
 Put this next to Theorem 34.3. A program that does not even look at the formula reaches 7/8. To guarantee 7/8 + *δ*, even for formulas that *are* satisfiable, is NP-hard, for each *δ* > 0. So the best factor is exactly 8/7, unless P = NP. There is nothing between "trivial" and "as hard as everything in NP".
@@ -223,20 +245,24 @@ Let *G* and *H* be graphs. The **product** *G* × *H* has a vertex for each pair
 </figure>
 
 <div class="thm" id="thm-34-8" data-status="proved" data-uses="34.5 34.6">
+
 **Theorem 34.8 (independent sets).** (a) *α*(*G* × *H*) = *α*(*G*) × *α*(*H*).
 
 (b) Let *c* ≥ 1. If there is a program with the factor *c* for the largest independent set, then P = NP.
+
 </div>
 <div class="proof">
+
 1. *(a), at least.* Let *A* be a largest independent set of *G*, and *B* one of *H*. Take all pairs (*a*, *b*) with *a* ∈ *A* and *b* ∈ *B*. For two of these pairs, *a* and *a*′ are not neighbors, and *b* and *b*′ are not neighbors. So the pairs are not neighbors. There are *α*(*G*) × *α*(*H*) of them.
 2. *At most.* Let *S* be an independent set of the product. Let *A* be the set of all *a* that stand in the first place of some pair of *S*. Two different vertices of *A* are not neighbors in *G*, because otherwise their pairs would be neighbors. So |*A*| ≤ *α*(*G*).
 3. Fix one *a* ∈ *A*. Let *b* and *b*′ be different, and let (*a*, *b*) and (*a*, *b*′) both be in *S*. Then *b* and *b*′ are not neighbors in *H*. So for each *a*, there are at most *α*(*H*) pairs in *S*. Together, |*S*| ≤ *α*(*G*) × *α*(*H*).
-4. *(b)* We may suppose that *c* is a whole number, because a program with the factor *c* also has each larger factor. Take *ε* from Theorem 34.6. Choose a number *k* such that $(1 - \varepsilon)^k < 1/c$. It depends only on *ε* and *c*, not on the input.
-5. From a word *w*, make the 3-formula of Theorem 34.6 with *m* clauses, then the graph *G* with 3*m* vertices, and then the product of *k* copies of *G*. It has $(3m)^k$ vertices. Because *k* is a constant, this is a polynomial, and the translation is fast. Let $B = m^k$.
-6. If *w* ∈ SAT, then *α*(*G*) = *m*, and by (a), used *k* − 1 times, the product has an independent set with $m^k = B$ vertices. If *w* ∉ SAT, the largest one has at most $((1-\varepsilon)m)^k < B/c$ vertices. This is a gap as in Theorem 34.5(b).
+4. *(b)* We may suppose that *c* is a whole number, because a program with the factor *c* also has each larger factor. Take *ε* from Theorem 34.6. Choose a number *k* such that $`(1 - \varepsilon)^k \lt 1/c`$. It depends only on *ε* and *c*, not on the input.
+5. From a word *w*, make the 3-formula of Theorem 34.6 with *m* clauses, then the graph *G* with 3*m* vertices, and then the product of *k* copies of *G*. It has $`(3m)^k`$ vertices. Because *k* is a constant, this is a polynomial, and the translation is fast. Let $`B = m^k`$.
+6. If *w* ∈ SAT, then *α*(*G*) = *m*, and by (a), used *k* − 1 times, the product has an independent set with $`m^k = B`$ vertices. If *w* ∉ SAT, the largest one has at most $`((1-\varepsilon)m)^k \lt B/c`$ vertices. This is a gap as in Theorem 34.5(b).
+
 </div>
 
-So for independent sets, *no* constant factor is possible, not even a million, unless P = NP. (With stronger tools, one can prove much more: for *n* vertices, not even the factor $n^{1-\delta}$ is possible, for each *δ* > 0. The first theorem of this strength is by Håstad, with a stronger assumption than P ≠ NP. David Zuckerman proved this form [6]. The whole trivial solution, "take one vertex", has the factor *n*.)
+So for independent sets, *no* constant factor is possible, not even a million, unless P = NP. (With stronger tools, one can prove much more: for *n* vertices, not even the factor $`n^{1-\delta}`$ is possible, for each *δ* > 0. The first theorem of this strength is by Håstad, with a stronger assumption than P ≠ NP. David Zuckerman proved this form [6]. The whole trivial solution, "take one vertex", has the factor *n*.)
 
 ### And back to covers
 
@@ -247,12 +273,16 @@ The factor does not survive the change of sides. Let a graph have 1,000 vertices
 For the cover, the gap of the graph *G* gives a small constant.
 
 <div class="thm" id="thm-34-9" data-status="proved" data-uses="34.5 34.6">
+
 **Theorem 34.9 (vertex cover, the other side).** Let *ε* be the constant of Theorem 34.6. If there is a program with a factor *c* < 1 + *ε*/2 for the smallest vertex cover, then P = NP.
+
 </div>
 <div class="proof">
+
 1. Translate a word *w* into the 3-formula and then into the graph *G* with 3*m* vertices, as above. The smallest cover has 3*m* − *α*(*G*) vertices.
 2. If *w* ∈ SAT, this is 3*m* − *m* = 2*m*. Let *B* = 2*m*.
 3. If *w* ∉ SAT, it is at least 3*m* − (1 − *ε*)*m* = (2 + *ε*)*m* = (1 + *ε*/2)*B*. Take a rational number *c*′ with *c* ≤ *c*′ < 1 + *ε*/2. The program also has the factor *c*′. Use Theorem 34.5(a) with *c*′.
+
 </div>
 
 ### Check yourself
@@ -263,7 +293,7 @@ For the cover, the gap of the graph *G* gives a small constant.
 
 <details><summary>Answers</summary>
 
-1. $0.9^6 \approx 0.531$ and $0.9^7 \approx 0.478$. So *k* = 7, and the product has $3000^7 \approx 2 \times 10^{24}$ vertices. This is polynomial, and completely useless as a program. But nobody wants to run it. It is a proof.
+1. $`0.9^6 \approx 0.531`$ and $`0.9^7 \approx 0.478`$. So *k* = 7, and the product has $`3000^7 \approx 2 \times 10^{24}`$ vertices. This is polynomial, and completely useless as a program. But nobody wants to run it. It is a proof.
 2. Four pairs, and each two of them are neighbors: (0, 0) and (0, 1) by the second place, (0, 0) and (1, 1) by both, and so on. So *α* = 1 = 1 × 1.
 3. Yes. Exchange edges and missing edges. The cliques of one graph are the independent sets of the other, with the same sizes. So the factor does not change.
 
@@ -281,12 +311,14 @@ Some details to the picture:
 - **MAX-3SAT.** 8/7 on both sides (Theorems 34.3 and 34.7).
 - **Vertex cover.** The simple method has the factor 2, and in more than 40 years, nobody has found a program with a fixed factor below 2. Factors below √2 ≈ 1.41 are impossible, unless P = NP. Subhash Khot, Dor Minzer, and Muli Safra showed in 2017 how this follows from a statement about graphs [26], and proved the statement in 2018 [7].
 - **MAX-CUT**: divide the vertices of a graph into two groups such that as many edges as possible go from one group to the other. Michel Goemans and David Williamson found a program with a factor of about 1.138 (1/0.878) in 1995. It solves a geometric problem first, and then cuts the space with a random plane [8]. Factors below 17/16 are impossible, unless P = NP [5].
-- **Metric TSP**: the direct way is never longer than a way over a third city. Then the method of Nicos Christofides from 1976, which was also found by Anatoliy Serdyukov, has the factor 3/2. In 2021, Anna Karlin, Nathan Klein, and Shayan Oveis Gharan proved that a program with coins reaches 3/2 − *ε* for some *ε* > $10^{-36}$ [9]. This is a tiny step, but it was the first one in more than 40 years. Factors below 123/122 are impossible, unless P = NP [10].
+- **Metric TSP**: the direct way is never longer than a way over a third city. Then the method of Nicos Christofides from 1976, which was also found by Anatoliy Serdyukov, has the factor 3/2. In 2021, Anna Karlin, Nathan Klein, and Shayan Oveis Gharan proved that a program with coins reaches 3/2 − *ε* for some *ε* > $`10^{-36}`$ [9]. This is a tiny step, but it was the first one in more than 40 years. Factors below 123/122 are impossible, unless P = NP [10].
 
 **The unique games conjecture.** In 2002, Subhash Khot proposed one conjecture that would close many of these open areas at once [11]. He stated it with games. We use an equivalent form with simple equations [13].
 
 <div class="thm" id="thm-34-10" data-status="conjecture" data-uses="34.5">
-**Conjecture 34.10 (unique games).** For each *δ* > 0 there is a prime *p* such that the following is NP-hard. Given is a list of equations of the form $x_i - x_j \equiv b$ (mod *p*), and we know that one of two cases holds: some choice of the variables makes at least the part 1 − *δ* of the equations true, or each choice makes at most the part *δ* true. Which case is it?
+
+**Conjecture 34.10 (unique games).** For each *δ* > 0 there is a prime *p* such that the following is NP-hard. Given is a list of equations of the form $`x_i - x_j \equiv b`$ (mod *p*), and we know that one of two cases holds: some choice of the variables makes at least the part 1 − *δ* of the equations true, or each choice makes at most the part *δ* true. Which case is it?
+
 </div>
 
 ("NP-hard" means here: there is a gap translation from SAT, as in Theorem 34.5.) If the conjecture is true, then the factor 2 for vertex cover is the best possible one [12], and so is the factor of Goemans and Williamson for MAX-CUT [13], unless P = NP.
@@ -310,6 +342,7 @@ For 24 years, the experts did not even agree on whether it is true. Then, on Oct
 A referee gets a proof with 300 pages. Can the referee open the proof at three random places, read one letter at each place, and decide? For an ordinary proof, this is hopeless: one wrong line hides among thousands of good ones. But what if the author must write the proof in a special form?
 
 <div class="thm" id="thm-34-11" data-status="definition" data-uses="">
+
 **Definition 34.11 (verifier with few questions).** A language *L* has a **verifier with few questions** if there are constants *c* and *q*, and a program *V* with polynomial time, as follows.
 
 *V* gets a word *w* of length *n*, and it tosses exactly *c* × (log *n* + 1) coins at the beginning. It may ignore some of them. (Here, log *n* means the number of binary digits of *n*.) There is also a word *π* of zeros and ones, the **proof**. *V* does not get it as an input. It may ask at most *q* questions of the form "what is the bit number *i* of *π*?". The questions may depend on *w*, on the coins, and on the answers before. (If *π* has no bit number *i*, the answer is 0.) At the end, *V* accepts or rejects.
@@ -317,6 +350,7 @@ A referee gets a proof with 300 pages. Can the referee open the proof at three r
 (a) If *w* ∈ *L*, there is a proof *π* such that *V* accepts for all lists of coins.
 
 (b) If *w* ∉ *L*, then for each word *π*, *V* accepts with a probability of at most 1/2.
+
 </div>
 
 (If you have read Chapter 32, compare this with interactive proofs. There, somebody answers who hears the questions one after the other, and could adapt a lie to them.) Here, the proof is written down first and cannot change. The price is that the author must write down the answers to *all* possible questions.
@@ -324,38 +358,46 @@ A referee gets a proof with 300 pages. Can the referee open the proof at three r
 With few questions and few coins, the verifier cannot decide more than NP.
 
 <div class="thm" id="thm-34-12" data-status="proved" data-uses="20.1 34.11">
+
 **Theorem 34.12.** If *L* has a verifier with few questions, then *L* ∈ NP.
+
 </div>
 <div class="proof">
-1. For a word of length *n* ≥ 1, there are exactly $R = 2^{c(\log n + 1)}$ lists of coins, and all have the same probability. Because $2^{\log n}$ ≤ 2*n*, *R* is at most $(4n)^c$, a polynomial. (For the empty word, a fixed table says the answer.)
-2. For one list of coins, the first question is fixed. Each answer has two possibilities, and leads to at most two second questions, and so on. So there are at most $1 + 2 + \dots + 2^{q-1} = 2^q - 1$ numbers *i* that *V* could ask for with this list. We call this number *Q*.
+
+1. For a word of length *n* ≥ 1, there are exactly $`R = 2^{c(\log n + 1)}`$ lists of coins, and all have the same probability. Because $`2^{\log n}`$ ≤ 2*n*, *R* is at most $`(4n)^c`$, a polynomial. (For the empty word, a fixed table says the answer.)
+2. For one list of coins, the first question is fixed. Each answer has two possibilities, and leads to at most two second questions, and so on. So there are at most $`1 + 2 + \dots + 2^{q-1} = 2^q - 1`$ numbers *i* that *V* could ask for with this list. We call this number *Q*.
 3. The certificate is a table with bits for at most *RQ* numbers *i*. Its length is at most a polynomial. The check runs *V* for all lists of coins, and takes the answers from the table. (A number that is missing has the bit 0. A table with two different bits for the same number is refused.) It says yes if *V* accepts each time.
 4. If *w* ∈ *L*, the bits of a good proof *π* are such a table. If *w* ∉ *L*, each table describes a word *π*, and *V* rejects for at least half of the lists.
+
 </div>
 
 The surprise is the other direction: *every* language in NP has such a verifier. A constant number of bits is enough, for proofs of any length. And this is the same theorem as the one about gaps.
 
 <div class="thm" id="thm-34-13" data-status="proved" data-uses="20.9 20.10 34.11 34.12">
+
 **Theorem 34.13 (two faces).** These two statements are equivalent.
 
 (a) *Gap.* There is a constant *ε* > 0 and a fast translation of SAT into 3-formulas as in Theorem 34.6.
 
 (b) *Proof.* Each language in NP has a verifier with few questions.
+
 </div>
 <div class="proof">
+
 *Idea.* From (a) to (b): the proof is the list of values for the variables, and the verifier looks at one random clause. From (b) to (a): each list of coins becomes a few clauses that say "with these coins, the verifier accepts".
 
 1. *From (a) to (b).* Let *L* be in NP. The verifier translates *w* first into a formula and then into the 3-formula of (a), with *m* clauses. This needs no coins. The proof *π* gives one bit for each variable.
-2. Let *k* be the number of binary digits of *m*, so $m \le 2^k \le 2m$. The verifier tosses *k* coins. They give a number *i* from 0 to $2^k - 1$. It takes the clause with the number *i* mod *m*. (We number the clauses 0, ..., *m* − 1.) Each clause is chosen with a probability of at least $2^{-k} \ge 1/(2m)$. The verifier asks for the three bits, and accepts if the clause is true.
+2. Let *k* be the number of binary digits of *m*, so $`m \le 2^k \le 2m`$. The verifier tosses *k* coins. They give a number *i* from 0 to $`2^k - 1`$. It takes the clause with the number *i* mod *m*. (We number the clauses 0, ..., *m* − 1.) Each clause is chosen with a probability of at least $`2^{-k} \ge 1/(2m)`$. The verifier asks for the three bits, and accepts if the clause is true.
 3. If *w* ∈ *L*, the 3-formula is satisfiable. With such values as *π*, the verifier accepts always.
-4. If *w* ∉ *L*, then for each *π*, at least *εm* clauses are false. So the verifier rejects with a probability of at least *εm*/(2*m*) = *ε*/2. Repeat this *t* times with new coins, and accept if each round accepts. The probability of accepting is at most $(1 - \varepsilon/2)^t$. Choose the constant *t* such that this is at most 1/2.
+4. If *w* ∉ *L*, then for each *π*, at least *εm* clauses are false. So the verifier rejects with a probability of at least *εm*/(2*m*) = *ε*/2. Repeat this *t* times with new coins, and accept if each round accepts. The probability of accepting is at most $`(1 - \varepsilon/2)^t`$. Choose the constant *t* such that this is at most 1/2.
 5. There are 3*t* questions and *tk* coins. Because *m* is at most a polynomial in *n*, *k* is at most a constant times log *n* + 1. Toss some more coins and ignore them, until the number has the form of Definition 34.11.
-6. *From (b) to (a).* Take the verifier *V* for SAT. We may suppose that it asks at least one question for each list of coins. (Otherwise, let it ask for one bit and ignore the answer.) Let *w* be a word of length *n* ≥ 1. We go through all *R* lists of coins, as in the proof of Theorem 34.12. For each bit number *i* that *V* could ask for with some list, there is a variable $x_i$. (*x*ᵢ = 1 means: this bit of *π* is 1.) The numbers *i* can be very large. So we give the variables new numbers, from 1 on.
-7. Fix one list of coins. Whether *V* accepts depends on at most *Q* of these variables. Go through all their values, at most $2^Q$ combinations, and run *V*. For each combination for which *V* rejects, write one clause with at least one literal that says "not exactly this combination". (To forbid *x* = 1, *y* = 0, *z* = 1, write ¬*x* ∨ *y* ∨ ¬*z*.) So all clauses of this list of coins are true if and only if *V* accepts.
+6. *From (b) to (a).* Take the verifier *V* for SAT. We may suppose that it asks at least one question for each list of coins. (Otherwise, let it ask for one bit and ignore the answer.) Let *w* be a word of length *n* ≥ 1. We go through all *R* lists of coins, as in the proof of Theorem 34.12. For each bit number *i* that *V* could ask for with some list, there is a variable $`x_i`$. (*x*ᵢ = 1 means: this bit of *π* is 1.) The numbers *i* can be very large. So we give the variables new numbers, from 1 on.
+7. Fix one list of coins. Whether *V* accepts depends on at most *Q* of these variables. Go through all their values, at most $`2^Q`$ combinations, and run *V*. For each combination for which *V* rejects, write one clause with at least one literal that says "not exactly this combination". (To forbid *x* = 1, *y* = 0, *z* = 1, write ¬*x* ∨ *y* ∨ ¬*z*.) So all clauses of this list of coins are true if and only if *V* accepts.
 8. *Exactly three literals.* Cut a clause with more than three literals into a chain with new variables, as in Theorem 20.10. Fill up a shorter one with one or two new variables, in all sign patterns: *x* ∨ *y* becomes (*x* ∨ *y* ∨ *u*) ∧ (*x* ∨ *y* ∨ ¬*u*). In both cases: if the old clause is true, one can choose the new variables such that all new clauses are true. If it is false, at least one new clause is false, for each choice. One old clause gives at most 4*Q* new ones.
-9. So each list of coins gives at most $M = 4Q \times 2^Q$ clauses. This is a constant. The whole 3-formula has *m* ≤ *RM* clauses, and it can be written in polynomial time. (If there is no clause at all, *V* always accepts, so *w* ∈ SAT. Then write one fixed clause. The empty word is translated with a fixed table: a satisfiable 3-formula if it is in SAT, and otherwise the one with all eight sign patterns of three variables. There, each choice makes 1 of 8 clauses false, and *ε* will be smaller than 1/8.)
+9. So each list of coins gives at most $`M = 4Q \times 2^Q`$ clauses. This is a constant. The whole 3-formula has *m* ≤ *RM* clauses, and it can be written in polynomial time. (If there is no clause at all, *V* always accepts, so *w* ∈ SAT. Then write one fixed clause. The empty word is translated with a fixed table: a satisfiable 3-formula if it is in SAT, and otherwise the one with all eight sign patterns of three variables. There, each choice makes 1 of 8 clauses false, and *ε* will be smaller than 1/8.)
 10. If *w* ∈ SAT, take the values from a good proof *π*. All clauses can be made true.
-11. If *w* ∉ SAT, take any values for all variables. The values of the $x_i$ describe a word *π*. For at least *R*/2 lists of coins, *V* rejects *π*, and so at least one clause of this list is false. Together, at least *R*/2 ≥ *m*/(2*M*) clauses are false. So (a) is true with *ε* = 1/(2*M*).
+11. If *w* ∉ SAT, take any values for all variables. The values of the $`x_i`$ describe a word *π*. For at least *R*/2 lists of coins, *V* rejects *π*, and so at least one clause of this list is false. Together, at least *R*/2 ≥ *m*/(2*M*) clauses are false. So (a) is true with *ε* = 1/(2*M*).
+
 </div>
 
 <figure>
@@ -375,7 +417,7 @@ Think about what this says. Take any proof of a mathematical theorem, written so
 
 <details><summary>Answers</summary>
 
-1. We need $0.99^t$ ≤ 1/2. $0.99^{68} \approx 0.505$ and $0.99^{69} \approx 0.4998$. So 69 rounds, with 207 questions.
+1. We need $`0.99^t`$ ≤ 1/2. $`0.99^{68} \approx 0.505`$ and $`0.99^{69} \approx 0.4998`$. So 69 rounds, with 207 questions.
 2. At most 8 combinations, so at most 8 clauses with exactly three literals for each list. (If two of the places are equal, fill up.) At least one of them is false for half of the lists. So *ε* = 1/16.
 3. Then the PCP theorem would be easy: the verifier reads the whole certificate and needs no coins. The interesting part is that a *constant* number is enough.
 
@@ -530,15 +572,15 @@ Allow 2 hours, on paper. Questions 1, 2, 4, 5, 8, and 9 are standard exercises i
 1. The factor is not kept. A cover that is twice as large as the best can leave nearly nothing: with 1,000 vertices and a smallest cover of 500, a cover with 998 vertices is allowed, and only two vertices are left instead of 500.
 2. Toss a coin for each vertex. An edge has its ends in different groups with the probability 1/2, so the expected number is *e*/2. Without coins: choose the group of one vertex after the other. Take the group in which it has more edges to vertices that are already in the *other* group. (This is the choice with the larger expected number: an edge with an open end counts 1/2 in both cases.) Because opt ≤ *e*, the factor is 2.
 3. (a) True: 8/7 ≈ 1.143 is smaller than 1.2. (b) Unknown: it is true if and only if P = NP. (If P ≠ NP, Theorem 34.7 excludes it, because 1.1 < 8/7.) (c) True: with P = NP, one can find the best value by asking "are *k* clauses possible?", and then fix one variable after the other. (d) False. For some NP-hard problems, one can come as near to 1 as one likes, for example for the best filling of one bag (KNAPSACK, Oscar Ibarra and Chul Kim, 1975 [23]). It is usually stated as a maximum problem. A minimum problem of this kind is scheduling on two machines.
-4. A clause is false with the probability $2^{-k}$. So $1 - 2^{-k}$ of the clauses, by the method of Theorem 34.3. This is at least 0.99 for *k* ≥ 7, because $2^{-7} \approx 0.0078$.
+4. A clause is false with the probability $`2^{-k}`$. So $`1 - 2^{-k}`$ of the clauses, by the method of Theorem 34.3. This is at least 0.99 for *k* ≥ 7, because $`2^{-7} \approx 0.0078`$.
 5. A clause with one literal is true with the probability 1/2, and longer ones with more. So at least 1/2 of the clauses. The formula (*x*) ∧ (¬*x*) shows that no better promise is possible.
 6. If there is a path, opt = *v* + 1. If not, opt ≥ *v* + 2. So only for *c* < (*v* + 2)/(*v* + 1), which comes as near to 1 as you like. No fixed factor *c* > 1 is excluded.
 7. At the beginning, 4 × 7/8 = 3.5. For *x* = 1: three clauses are true, and the third one has two open variables: 3 + 3/4 = 3.75. For *x* = 0: the third one is true, and three have two open variables: 1 + 9/4 = 3.25. Take *x* = 1. Then *y* = 1 gives 4, and *y* = 0 gives 3 + 1/2 = 3.5. Take *y* = 1. All four clauses are true, for each *z*.
 8. Let the numbers have the sum 2*s*. (If the sum is odd, the answer is no. If one number is larger than *s*, too.) Use boxes of size *s*. If there is a partition, two boxes are enough. If not, one needs at least three. So with *B* = 2, there is a gap for each *c* < 3/2, because 3 > 2*c*.
 9. Exactly the languages in P. Without questions, the proof does not matter. The program can go through all lists of coins, because there are only polynomially many: if it accepts for all of them, *w* ∈ *L*, and otherwise not. And a language in P needs neither coins nor questions.
 10. For each list of coins, write clauses with at most two literals that forbid the combinations for which the verifier rejects, as in step 7 of Theorem 34.13. There are polynomially many clauses. All of them can be true together if and only if some proof is accepted for all lists of coins, and this is so if and only if *w* ∈ *L*. So *L* is translated into 2-SAT, which is in P (Quiz 20, question 10).
-11. Repeat the verifier ten times with new coins, and accept if it accepts each time: $2^{-10} = 1/1024$. This needs 10*q* questions and ten times as many coins.
-12. $(15/16)^{10} \approx 0.524$ and $(15/16)^{11} \approx 0.492$, so *k* = 11. For 1/1000: $(15/16)^{107} \approx 0.001002$ and $(15/16)^{108} \approx 0.00094$, so *k* = 108.
+11. Repeat the verifier ten times with new coins, and accept if it accepts each time: $`2^{-10} = 1/1024`$. This needs 10*q* questions and ten times as many coins.
+12. $`(15/16)^{10} \approx 0.524`$ and $`(15/16)^{11} \approx 0.492`$, so *k* = 11. For 1/1000: $`(15/16)^{107} \approx 0.001002`$ and $`(15/16)^{108} \approx 0.00094`$, so *k* = 108.
 
 If you missed question 2, 4, 5, or 7, reread Section 34.1; for 3, 6, and 8, 34.2 and 34.3; for 1 and 12, 34.4; and for 9, 10, and 11, 34.6.
 

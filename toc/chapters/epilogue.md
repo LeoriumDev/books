@@ -48,14 +48,14 @@ For a proof that P = NP, there is a shorter test: ask for the program, and for i
 
 ## E.3 The world can still surprise us
 
-It would be wrong to think that only small steps happen. In February 2025, Ryan Williams published a theorem that surprised the experts [2]. Each machine with several tapes that needs *t* steps can be replaced by a machine that uses only about $\sqrt{t \log t}$ cells. The best result before was from 1975, and it was about *t* / log *t* cells [3].
+It would be wrong to think that only small steps happen. In February 2025, Ryan Williams published a theorem that surprised the experts [2]. Each machine with several tapes that needs *t* steps can be replaced by a machine that uses only about $`\sqrt{t \log t}`$ cells. The best result before was from 1975, and it was about *t* / log *t* cells [3].
 
 <figure>
 <img src="../figures/figE-2.svg" width="680" alt="Bars on a scale with powers of ten: for a time of 10 to the 6, 9, and 12, the bound t divided by log t against the bound square root of t log t.">
 <figcaption><b>Figure E.2</b> The two bounds for three running times. Each small distance on the axis is a multiplication. For 10¹² steps, the new bound is about 4,000 times smaller. The constant factors are left out, so the numbers show only how the bounds grow.</figcaption>
 </figure>
 
-What does it say? Memory can be used again, and time cannot. A long computation *can* be done in little memory, if one is ready to calculate the same things again and again. The new machine is much slower than the old one, so nobody will use it to save memory. But it says something about our map: it gives problems that can be solved with *n* cells, and that need nearly *n*² steps on a machine with several tapes. If somebody finds a way to repeat the method inside itself, so that $\sqrt{t}$ becomes $t^{\varepsilon}$ for every *ε* > 0, then P ≠ PSPACE follows.
+What does it say? Memory can be used again, and time cannot. A long computation *can* be done in little memory, if one is ready to calculate the same things again and again. The new machine is much slower than the old one, so nobody will use it to save memory. But it says something about our map: it gives problems that can be solved with *n* cells, and that need nearly *n*² steps on a machine with several tapes. If somebody finds a way to repeat the method inside itself, so that $`\sqrt{t}`$ becomes $`t^{\varepsilon}`$ for every *ε* > 0, then P ≠ PSPACE follows.
 
 The method came from another surprise, one year earlier. Take a tree in which each inner node applies a small function to the results of its children. The usual way to evaluate it keeps one result for each level. James Cook and Ian Mertz found a way that needs much less, because it uses memory that is *already full of other data* [4]: it adds results on top of the data, and later takes them away.
 
@@ -66,7 +66,7 @@ This book was written at the end of 2026. In this year, companies published many
 What should you do with such news? The tools are in this book.
 
 - **A proof that a machine has checked is strong evidence, but for what?** It is evidence for the *formal* statement. Somebody must still read this statement, and compare it with the sentence in the newspaper. Are the definitions right? Was an axiom added? (Section 2.7)
-- **Look at the constants.** The new method for 3-SAT, if it is right, is faster than $c^n$ only for inputs of a size that no computer can store, as far as we know in December 2026. It would change what we *believe*, not what we can *solve*.
+- **Look at the constants.** The new method for 3-SAT, if it is right, is faster than $`c^n`$ only for inputs of a size that no computer can store, as far as we know in December 2026. It would change what we *believe*, not what we can *solve*.
 - **Separate three words.** *Proved* means: there is a proof, and people have checked it. *Believed* means: many people tried to refute it. *Announced* means: somebody says so. The exponential time hypothesis was believed by many for more than 25 years, and hundreds of papers stand on it. Their theorems are still right. But they say "if", and one should read this word.
 
 It may be that some questions in the table above will be closed when you read this. Then take the table as an exercise: which other lines fall with it? Appendix B.3 helps.

@@ -24,9 +24,11 @@ A finite automaton has a finite memory and reads its input once. A pushdown auto
 </figure>
 
 <div class="thm" id="thm-12-1" data-status="definition" data-uses="">
+
 **Definition 12.1 (Turing machine).** A **Turing machine** has a finite set *Q* of states with three different special ones, *start*, *yes*, and *no*; an input alphabet Σ; and a finite tape alphabet Γ. It contains Σ, the blank \_, which is not in Σ, and perhaps more symbols. For each state *q* except *yes* and *no*, and each symbol *s* ∈ Γ, there is exactly one **rule** *q*, *s* → *t*, *r*, *D* with a state *t*, a symbol *r* ∈ Γ, and a direction *D*, which is L, R, or S.
 
 A **situation** consists of the state, the content of the tape, and the place of the head. At the beginning, the word *w* ∈ Σ\* stands on the tape, all other cells are blank, the state is *start*, and the head is on the first character of *w* (or on some cell, if *w* is empty). In one **step**, the machine uses the rule for its state *q* and the symbol *s* under its head: it writes *r* in the place of *s*, moves the head one cell to the left (L) or to the right (R) or not at all (S), and goes to the state *t*. In *yes* and in *no*, it stops.
+
 </div>
 
 Here is a machine that adds 1 to a binary number. It goes to the right end. Then it goes back to the left and does what you do on paper: 1 plus 1 is 0, carry 1.
@@ -53,7 +55,9 @@ By the definition, there must be a rule for each state and each symbol. To keep 
 A finite automaton always gives an answer. A Turing machine has a third possibility. It can run forever.
 
 <div class="thm" id="thm-12-2" data-status="definition" data-uses="12.1">
+
 **Definition 12.2 (accept, recognize, decide, compute).** A Turing machine **accepts** *w* if it stops in *yes*, and it **rejects** *w* if it stops in *no*. It **recognizes** the language of all words that it accepts. It **decides** this language if it also stops on every word. It **computes** a function *f* from words to words if for each input *w* it stops in *yes*, and then the tape contains exactly the word *f*(*w*), and otherwise blanks. A language is **decidable** if some Turing machine decides it, and **recognizable** if some Turing machine recognizes it.
+
 </div>
 
 So a machine that recognizes a language may answer "no" or never answer, if the word does not belong to it. Whoever waits cannot tell the difference between "never" and "not yet". Chapter 13 shows that this difference is real: some languages are recognizable, but not decidable.
@@ -72,7 +76,7 @@ So a machine that recognizes a language may answer "no" or never answer, if the 
 
 ## 12.2 Programming with a tape
 
-By Theorem 10.6, the language of all $a^nb^nc^n$ is not context-free. For a Turing machine, it is no problem. In each round, the machine crosses off one *a*, one *b*, and one *c*. It writes X, Y, and Z instead, so that it can see later what was there.
+By Theorem 10.6, the language of all $`a^nb^nc^n`$ is not context-free. For a Turing machine, it is no problem. In each round, the machine crosses off one *a*, one *b*, and one *c*. It writes X, Y, and Z instead, so that it can see later what was there.
 
 ```text
 start  a X R  find-b
@@ -100,7 +104,7 @@ check  _ _ S  yes
 <figcaption><b>Figure 12.3</b> The tape for <i>aabbcc</i> at the beginning of each round, and at the end. The thick frame is the head.</figcaption>
 </figure>
 
-Why is this right? At the beginning of each round, the tape contains $X^ia^{n-i}Y^ib^{n-i}Z^ic^{n-i}$, if the input was $a^nb^nc^n$, and the head is on the cell after the last X. When no *a* is left, the state *check* makes sure that only Y and Z are left. If the input is a different word, some state finds a symbol for which it has no rule, for example an *a* after a *b*, or a *c* that is left over at the end.
+Why is this right? At the beginning of each round, the tape contains $`X^ia^{n-i}Y^ib^{n-i}Z^ic^{n-i}`$, if the input was $`a^nb^nc^n`$, and the head is on the cell after the last X. When no *a* is left, the state *check* makes sure that only Y and Z are left. If the input is a different word, some state finds a symbol for which it has no rule, for example an *a* after a *b*, or a *c* that is left over at the end.
 
 This machine has 17 rules, and five states besides *yes* and *no*. For larger tasks, nobody wants to read such lists. So we describe machines in words: "go to the right end", "cross off", "compare the two parts". This is allowed as long as it is clear how to turn each phrase into rules. These building blocks are enough for nearly everything in this book:
 
@@ -126,11 +130,11 @@ What it cannot do is remember "the number of the cell where I was" in its state.
 
 ## 12.3 More tapes
 
-The machine for $a^nb^nc^n$ walks a lot. How many steps does it need? In each round, it goes over 2*n* cells and back. The exact number is 4*n*² + 3*n* + 1 for *n* ≥ 1 (question 2).
+The machine for $`a^nb^nc^n`$ walks a lot. How many steps does it need? In each round, it goes over 2*n* cells and back. The exact number is 4*n*² + 3*n* + 1 for *n* ≥ 1 (question 2).
 
 With *two* tapes, the task is much easier. Let each tape have its own head. In each step, the machine sees one symbol on each tape, and it can write on both and move both heads. It copies the *a* to the second tape, goes back on the second tape while it reads the *b*, and goes forward again while it reads the *c*.
 
-**Table 12.1** The number of steps for $a^nb^nc^n$, counted by a program.
+**Table 12.1** The number of steps for $`a^nb^nc^n`$, counted by a program.
 
 | *n* | one tape | two tapes |
 |---|---|---|
@@ -141,21 +145,27 @@ With *two* tapes, the task is much easier. Let each tape have its own head. In e
 Is the machine with two tapes stronger? It is faster. But it cannot solve more problems.
 
 <div class="thm" id="thm-12-3" data-status="definition" data-uses="12.1 12.2">
+
 **Definition 12.3 (several tapes).** A Turing machine with *k* ≥ 1 tapes has one head for each tape. A rule depends on the state and on the *k* symbols under the heads. It gives the new state, *k* new symbols, and *k* directions. At the beginning, the input is on the first tape, and all other tapes are blank. All other terms are as before. If the machine computes a function, the result is on the first tape.
+
 </div>
 
 <div class="thm" id="thm-12-4" data-status="proved" data-uses="12.3">
+
 **Theorem 12.4 (one tape is enough).** For each machine *M* with *k* tapes there is a machine *M'* with one tape that stops for exactly the same words and gives the same answers. There is a constant *c* that depends only on *M* such that: if *M* stops after *T* steps for a word with *n* characters, then *M'* stops after at most *c* × (*n* + *T* + 1)² steps.
+
 </div>
 <div class="proof">
+
 *Idea.* One cell stores one symbol of each tape. The heads become marks. For each step, walk over everything once.
 
-1. *The tape.* Besides the symbols of *M*, the machine *M'* uses new symbols. Each of them consists of *k* symbols of *M* and *k* marks "a head is here", which are on or off. These are finitely many: $(2|Γ|)^k$. We call a cell with a new symbol *used*. The used cells are always next to each other, without a gap. Cell number *i* of the tape stores what is in the cells number *i* of all *k* tapes.
+1. *The tape.* Besides the symbols of *M*, the machine *M'* uses new symbols. Each of them consists of *k* symbols of *M* and *k* marks "a head is here", which are on or off. These are finitely many: $`(2|Γ|)^k`$. We call a cell with a new symbol *used*. The used cells are always next to each other, without a gap. Cell number *i* of the tape stores what is in the cells number *i* of all *k* tapes.
 2. *Preparation.* *M'* goes over the input once and replaces each character *a* by (*a*, \_, ..., \_). In the first cell, it also sets all marks. (If the input is empty, it writes the symbol with *k* blanks and all marks.)
 3. *One step of M, first walk.* *M'* goes from the right end of the used cells to the left end. When it finds a mark, it remembers the symbol there in its state. There are only finitely many possibilities for *k* symbols. At the left end, it knows all *k* symbols and the state of *M*, so it knows the rule.
 4. *Second walk.* *M'* goes back to the right end. When it finds the mark of a tape that it has not treated yet, it writes the new symbol of this tape, takes the mark away, goes to the neighbor cell in the direction of the rule, sets the mark there, and comes back. (For S, the mark stays.) If the neighbor cell was not used, it first writes the symbol with *k* blanks. It remembers in its state which tapes are done.
 5. If *M* stops, *M'* stops with the same answer. (If a result is wanted, *M'* first goes over the tape once more and replaces each new symbol by the symbol of the first tape.)
 6. *Time.* In *T* steps, no head of *M* goes farther than *T* cells from its first place. So there are at most *n* + 2*T* + 1 used cells. Each walk needs at most as many steps as there are used cells, and a few more: at most 2 for each tape, and 2 at the ends. The number of walks is at most 2*T* + 2. So the total is at most a constant times (*n* + *T* + 1)².
+
 </div>
 
 <figure>
@@ -182,24 +192,30 @@ If *M* reads its whole input, then *T* ≥ *n*, and the bound says: from *T* to 
 We can give a Turing machine the power to guess, as in Chapters 5 and 10.
 
 <div class="thm" id="thm-12-5" data-status="definition" data-uses="12.2 12.3">
+
 **Definition 12.5 (nondeterministic Turing machine).** In a **nondeterministic** Turing machine, there may be several rules for the same state and the same symbols, or none. A **run** uses one of the possible rules in each step. If there is none, it stops as in *no*, and this does not count as a step. The machine **accepts** *w* if *some* run stops in *yes*. It **recognizes** the language of the words that it accepts. It **decides** this language if, in addition, *every* run on *every* word stops.
+
 </div>
 
 For finite automata, guessing adds nothing new. For pushdown automata, it does (Section 11.6). Here it is again as with finite automata.
 
 <div class="thm" id="thm-12-6" data-status="proved" data-uses="12.3 12.4 12.5">
-**Theorem 12.6 (guessing can be replaced by searching).** Let *N* be a nondeterministic Turing machine with at most *b* ≥ 2 rules for each case. There is a deterministic machine *D* that recognizes the same language. If all runs of *N* on *w* stop, then *D* stops on *w*, too. If they all stop after at most *t* ≥ 1 steps, then *D* tries out fewer than 2$b^t$ lists of choices.
+
+**Theorem 12.6 (guessing can be replaced by searching).** Let *N* be a nondeterministic Turing machine with at most *b* ≥ 2 rules for each case. There is a deterministic machine *D* that recognizes the same language. If all runs of *N* on *w* stop, then *D* stops on *w*, too. If they all stop after at most *t* ≥ 1 steps, then *D* tries out fewer than 2$`b^t`$ lists of choices.
+
 </div>
 <div class="proof">
+
 *Idea.* A run is fixed by the list of its choices. Try all lists, short ones first.
 
 1. Number the possible rules in each case: 1, 2, ..., up to at most *b*. A list of *m* numbers from 1 to *b* describes the first *m* steps of a run. If a number does not exist in some case, or if the run stops before the list is finished, we say that the list *ends early*. If the whole list was carried out and there is no rule for the last situation, this counts as *no*.
-2. *The machine D.* It has the tapes of *N* and two more: one keeps the input, and one contains the current list. For *m* = 1, 2, 3, ..., it goes through all $b^m$ lists with length *m*. For each list, it cleans the tapes of *N*, copies the input, and follows the list. (To find everything that must be cleaned, *D* writes a second kind of blank wherever *N* writes a blank. So the visited cells of each tape have no gap.) If this run comes to *yes*, *D* stops in *yes*. If all lists of the same length *m* end early or come to *no*, *D* stops in *no*.
+2. *The machine D.* It has the tapes of *N* and two more: one keeps the input, and one contains the current list. For *m* = 1, 2, 3, ..., it goes through all $`b^m`$ lists with length *m*. For each list, it cleans the tapes of *N*, copies the input, and follows the list. (To find everything that must be cleaned, *D* writes a second kind of blank wherever *N* writes a blank. So the visited cells of each tape have no gap.) If this run comes to *yes*, *D* stops in *yes*. If all lists of the same length *m* end early or come to *no*, *D* stops in *no*.
 3. *It says yes only when it should.* If *D* stops in *yes*, it has found a run of *N* that accepts.
 4. *It finds each accepting run.* Suppose that *N* has an accepting run with *m* steps, *m* ≥ 1. (Because *start* is not *yes*, each accepting run has a step.) For each smaller length, the beginning of this run is a list that does not end early and does not come to *no*. So *D* does not stop in *no* before. Each list needs only finitely many steps. So *D* comes to the length *m* and stops in *yes*, there or before.
 5. *It stops if all runs stop.* Suppose that all runs of *N* on *w* stop, but *D* does not. Then for each *m*, there is a run with at least *m* steps. Look at the tree of all runs. Its root is the first situation, and below each situation, there are the at most *b* next ones. The tree has infinitely many nodes. So below at least one of the at most *b* children of the root, there are infinitely many. Go there. Again, below one of its children there are infinitely many, and so on. In this way, we get a run that never stops. This contradicts the assumption.
-6. *The number of lists.* If all runs stop after at most *t* steps, *D* stops at the latest at the length *t*. It has tried at most $b + b^2 + \ldots + b^t$ lists. For *b* ≥ 2, this is less than 2$b^t$. (The sum of the smaller powers is less than the last one, by the formula for such sums.)
+6. *The number of lists.* If all runs stop after at most *t* steps, *D* stops at the latest at the length *t*. It has tried at most $`b + b^2 + \ldots + b^t`$ lists. For *b* ≥ 2, this is less than 2$`b^t`$. (The sum of the smaller powers is less than the last one, by the formula for such sums.)
 7. By Theorem 12.4, one can replace the several tapes by one.
+
 </div>
 
 <figure>
@@ -209,7 +225,7 @@ For finite automata, guessing adds nothing new. For pushdown automata, it does (
 
 There is a mistake that one likes to make here: follow the first choice as far as possible, and then go back and try the next one. In Figure 12.5, this search would go down on the left side forever, and it would never find the run 212.
 
-So guessing makes no new language recognizable. But look at the price: from *t* steps to about $b^t$ runs. For *b* = 2 and *t* = 100, there is no hope. Is there always a way whose time is only a polynomial in *t*? No one knows. This is the question of P and NP, and Chapter 20 is about it.
+So guessing makes no new language recognizable. But look at the price: from *t* steps to about $`b^t`$ runs. For *b* = 2 and *t* = 100, there is no hope. Is there always a way whose time is only a polynomial in *t*? No one knows. This is the question of P and NP, and Chapter 20 is about it.
 
 ### Check yourself
 
@@ -228,6 +244,7 @@ So guessing makes no new language recognizable. But look at the price: from *t* 
 A real computer does not walk along a tape. It has registers and a memory with addresses, and it can add numbers in one instruction. We now define a simple machine of this kind. The only thing in which it is stronger than a real one: its numbers can be as large as you like, and its memory has no end.
 
 <div class="thm" id="thm-12-7" data-status="definition" data-uses="">
+
 **Definition 12.7 (RAM).** A **RAM program** (for *random access machine*) is a finite list of numbered instructions. It uses finitely many registers and the memory cells *M*[0], *M*[1], *M*[2], ... Each of them contains a whole number ≥ 0, at first 0. The instructions are, for registers *X*, *Y*, *Z*, a constant *c* ≥ 0, and a line *l*:
 
 *X* = *c*; *X* = *Y*; *X* = *Y* + *Z*; *X* = *Y* − *Z* (or 0, if this would be negative); *X* = *M*[*Y*]; *M*[*X*] = *Y*; *if X = 0 go to l*; *stop with yes*; *stop with no*.
@@ -235,18 +252,22 @@ A real computer does not walk along a tape. It has registers and a memory with a
 Each *l* is a line of the program, and the last instruction is a stop.
 
 The input is a word *w* with *n* characters. The characters have the numbers 1, 2, 3, ... At the beginning, a register *N* contains *n*, and *M*[1], ..., *M*[*n*] contain the numbers of the characters of *w*.
+
 </div>
 
 You can see that the C programs of this book are not far away. A `while` loop is a test and a jump. An array is a part of the memory. A function call puts registers and a line number into a part of the memory that is used as a stack.
 
 <div class="thm" id="thm-12-8" data-status="proved" data-uses="12.4 12.7">
+
 **Theorem 12.8 (RAM programs and Turing machines).** For every RAM program there is a Turing machine that stops for the same words and gives the same answers. And for every Turing machine there is such a RAM program.
+
 </div>
 <div class="proof">
+
 *Idea.* Write the memory as a list of pairs "address:value". Something new is added at the right end. When searching from the right, one finds the newest value first.
 
 1. *From RAM to Turing machine.* We use several tapes: one for the input, one for the memory, one for each register, and a few for calculations. All numbers are written in binary, without zeros at the left end. The line of the program is in the state.
-2. The memory tape contains a list #*a*:*v*#*a*:*v*#...#, where *a* is an address and *v* is a value. An address that is not in the list has the value 0. In the preparation, the machine goes over the input and writes 1:$v_1$#2:$v_2$#... It has a counter on a work tape, to which it adds 1 for each character. At the end, this counter is *n*, and it is copied to the tape of the register *N*.
+2. The memory tape contains a list #*a*:*v*#*a*:*v*#...#, where *a* is an address and *v* is a value. An address that is not in the list has the value 0. In the preparation, the machine goes over the input and writes 1:$`v_1`$#2:$`v_2`$#... It has a counter on a work tape, to which it adds 1 for each character. At the end, this counter is *n*, and it is copied to the tape of the register *N*.
 3. *X* = *c* and *X* = *Y*: write or copy to the tape of *X*. *X* = *Y* + *Z* and *X* = *Y* − *Z*: calculate from right to left with a carry, as on paper. If the subtraction needs a carry at the left end, the result is 0. Then remove the zeros at the left end. (Otherwise 100 − 011 would give 001, and step 5 would not find the address 1.) *if X = 0 go to l*: look whether the tape of *X* contains a 1.
 4. *M*[*X*] = *Y*: go to the right end of the memory tape and add the pair with the address *X* and the value *Y*. Old pairs with the same address stay.
 5. *X* = *M*[*Y*]: go to the right end of the memory tape. Go from pair to pair to the left, and compare each address with the tape of *Y*. At the first pair with the same address, copy its value to *X*. This is the newest one, so it is the right one. If there is none, *X* becomes 0.
@@ -254,6 +275,7 @@ You can see that the C programs of this book are not far away. A `while` loop is
 7. *From Turing machine to RAM.* Let the machine have one tape. The blank gets the number 0, and the other symbols of Γ get numbers from 1 on, first those of Σ. We number the cells of the tape: the first character of the input is in cell 0, and cells on the left have negative numbers. A register *H* contains the distance of the head from cell 0. A register *P* contains 0 if the head is on cell *H* ≥ 0, and 1 if it is on cell −*H* < 0. The symbol of this cell is in *M*[2*H* + *P*]. So all cells have different addresses.
 8. *Preparation.* For *i* = *n*, *n* − 1, ..., 1: read *X* = *M*[*i*], set *M*[*i*] to 0, and then set *M*[2*i* − 2] to *X*. Nothing that is still needed is overwritten, because 2*i* − 2 ≥ *i* for *i* ≥ 2, and for *i* = 1 nothing else is left. And no written symbol is set to 0 later, because at the time of *i*, all written addresses are at least 2(*i* + 1) − 2 = 2*i* > *i*.
 9. *The steps.* For each state *q*, the program has a block of lines. It calculates *H* + *H* + *P*, reads the symbol *s*, and compares it with each number of a symbol. (*s* = *c* if both *s* − *c* and *c* − *s* are 0.) For each case, there are lines that write the new symbol, change *H* and *P*, and jump to the block of the next state. (To jump always, test a register that is always 0.) To move right: if *P* = 0, add 1 to *H*. If *P* = 1, subtract 1 from *H*, and if *H* is 0 now, set *P* = 0. To move left: if *P* = 1, add 1 to *H*. If *P* = 0 and *H* = 0, set *H* = 1 and *P* = 1. If *P* = 0 and *H* > 0, subtract 1 from *H*. The blocks for *yes* and *no* stop the program.
+
 </div>
 
 <figure>
@@ -282,15 +304,19 @@ We have made the machine stronger, and nothing changed. Now let us make it weake
 With one stack, there are things that a machine cannot do (Theorem 10.6). With *two* stacks, it can do everything. The proofs of this section are classical. Versions of them are in textbooks such as [13] and [15], and the idea with the prime numbers is due to Marvin Minsky [4].
 
 <div class="thm" id="thm-12-9" data-status="proved" data-uses="12.2 10.1">
+
 **Theorem 12.9 (two stacks).** For each Turing machine *M* with one tape there is a deterministic machine with a finite control and two stacks that reads its input once, like a pushdown automaton with an end sign, and gives the same answers.
+
 </div>
 <div class="proof">
+
 *Idea.* Cut the tape at the head. What is on the left is one stack, and what is on the right is the other one.
 
 1. The left stack contains the symbols left of the head, with the nearest one on top. The right stack contains the symbol under the head on top, and below it the symbols on its right. At the bottom of each stack, there is a special sign. When the machine finds it, it acts as if a blank were there, and it leaves the sign in place. So both stacks are always finite, but they stand for a tape without an end.
 2. *Beginning.* The machine puts the input on the left stack, character by character. At the end sign, it takes all characters from the left stack and puts them on the right one. Now the first character of the input is on top of the right stack.
 3. *A step.* The machine takes the symbol *s* from the right stack and finds the rule *q*, *s* → *t*, *r*, *D* of *M*. If the head stays, it puts *r* on the right stack. If the head moves to the right, it puts *r* on the left stack. If it moves to the left, it puts *r* on the right stack, takes a symbol from the left stack, and puts it on the right one.
 4. After each step, the stacks again describe the tape as in step 1. So by induction, the machine does the same as *M*. When *M* stops, it stops with the same answer.
+
 </div>
 
 Can we go on? A stack is a list of symbols. But a list of digits is a number. Let the blank be the digit 0, and give the other symbols of Γ the digits 1, 2, ..., *b* − 1, where *b* = |Γ|. Then a stack is a number in base *b*, with the top symbol as its last digit. The endless blanks below are leading zeros, and these change nothing.
@@ -303,20 +329,24 @@ Can we go on? A stack is a list of symbols. But a list of digits is a number. Le
 To put a symbol with the digit *d* on the stack means: multiply by *b* and add *d*. To take a symbol means: divide by *b*, and the remainder is the symbol. And for this, one needs almost nothing.
 
 <div class="thm" id="thm-12-10" data-status="proved" data-uses="12.2 12.9">
+
 **Theorem 12.10 (two counters).** A *counter program* has a fixed number of counters, which contain whole numbers ≥ 0. Its instructions are: "add 1 to a counter, and go to line *l*"; "if a counter is 0, go to line *l*, otherwise subtract 1 and go to line *l'*"; and the two stops *yes* and *no*.
 
-For each Turing machine *M* with one tape there is a counter program with only two counters such that for every input *w*: if the program begins with $3^{R(w)}$ in the first counter and 0 in the second one, it stops with *yes*, stops with *no*, or runs forever, just as *M* does on *w*. Here *R*(*w*) is the number whose digits in base *b* = |Γ| are the characters of *w*, with the first character as the last digit.
+For each Turing machine *M* with one tape there is a counter program with only two counters such that for every input *w*: if the program begins with $`3^{R(w)}`$ in the first counter and 0 in the second one, it stops with *yes*, stops with *no*, or runs forever, just as *M* does on *w*. Here *R*(*w*) is the number whose digits in base *b* = |Γ| are the characters of *w*, with the first character as the last digit.
+
 </div>
 <div class="proof">
-*Idea.* First two stacks become two numbers *L* and *R*, with a third counter as a helper. Then the three numbers become one number, $2^L3^R5^C$.
+
+*Idea.* First two stacks become two numbers *L* and *R*, with a third counter as a helper. Then the three numbers become one number, $`2^L3^R5^C`$.
 
 1. *Two numbers.* Let *L* be the number for the symbols on the left of the head, where the nearest one is the last digit. Let *R* be the number for the symbol under the head, which is the last digit, and those on its right. At the beginning, *L* = 0 and *R* = *R*(*w*).
 2. *A step of M.* Divide *R* by *b*. The remainder is the digit of the symbol *s* under the head, and it is remembered in the line of the program. Let *q*, *s* → *t*, *r*, *D* be the rule. If the head stays: multiply *R* by *b* and add the digit of *r*. If it moves to the right: do this with *L* instead. If it moves to the left: do it with *R*, then divide *L* by *b*, multiply *R* by *b*, and add the remainder. This is what the proof of Theorem 12.9 does with stacks.
 3. *Three counters.* We store *L*, *R*, and a helper *C*, which is 0 between two operations. To multiply *L* by *b*: as long as *L* is not 0, subtract 1 from *L*, and then add 1 to *C* *b* times. Then move *C* back to *L* in the same way, one by one. To add a digit *d*, add 1 *d* times. To divide *L* by *b*: subtract 1 from *L* *b* times, and then add 1 to *C*. Repeat this. At some time, *L* is 0 after only *r* < *b* of the *b* subtractions. Then *r* is the remainder, and the program knows it, because it depends on the line where it is. *C* is the result. Move it back to *L*.
-4. *Two counters.* We store $N = 2^L 3^R 5^C$ in the first counter. The second one is 0 between two operations. We must replace the two kinds of instructions. "Add 1 to *L*" means: multiply *N* by 2. This works as in step 3, now with the second counter as the helper. For *R* and *C*, multiply by 3 and by 5.
+4. *Two counters.* We store $`N = 2^L 3^R 5^C`$ in the first counter. The second one is 0 between two operations. We must replace the two kinds of instructions. "Add 1 to *L*" means: multiply *N* by 2. This works as in step 3, now with the second counter as the helper. For *R* and *C*, multiply by 3 and by 5.
 5. "If *L* is 0, go to *l*, otherwise subtract 1 and go to *l'*": divide *N* by 2 as in step 3. If the remainder is 0, *N*/2 is the new number: go to *l'*. If it is 1, then *L* = 0. Bring *N* back to its old value: multiply the result by 2 and add the remainder. Then go to *l*. For *R* and *C*, use 3 and 5.
-6. *Why does the remainder show whether the counter is 0?* If *L* > 0, then *N* is divisible by 2. If *L* = 0, then $N = 3^R5^C$ is a product of odd numbers, so it is odd. For 3: the remainders of 2 and 5 are 2 and 2. A product of two numbers with remainders 1 or 2 has again a remainder 1 or 2, because 1 × 1 = 1, 1 × 2 = 2, and 2 × 2 = 4 = 3 + 1. So $2^L5^C$ is not divisible by 3. For 5: the product of any two of the numbers 1, 2, 3, 4 is 1, 2, 3, 4, 6, 8, 9, 12, or 16. None of these is divisible by 5. So $2^L3^R$ is not, either.
-7. At the beginning, *L* = 0, *R* = *R*(*w*), and *C* = 0, so *N* = $3^{R(w)}$. By induction, the counters always describe the tape of *M* between two simulated steps. Each simulated step takes only finitely many instructions. So the program stops exactly if *M* stops, with the same answer.
+6. *Why does the remainder show whether the counter is 0?* If *L* > 0, then *N* is divisible by 2. If *L* = 0, then $`N = 3^R5^C`$ is a product of odd numbers, so it is odd. For 3: the remainders of 2 and 5 are 2 and 2. A product of two numbers with remainders 1 or 2 has again a remainder 1 or 2, because 1 × 1 = 1, 1 × 2 = 2, and 2 × 2 = 4 = 3 + 1. So $`2^L5^C`$ is not divisible by 3. For 5: the product of any two of the numbers 1, 2, 3, 4 is 1, 2, 3, 4, 6, 8, 9, 12, or 16. None of these is divisible by 5. So $`2^L3^R`$ is not, either.
+7. At the beginning, *L* = 0, *R* = *R*(*w*), and *C* = 0, so *N* = $`3^{R(w)}`$. By induction, the counters always describe the tape of *M* between two simulated steps. Each simulated step takes only finitely many instructions. So the program stops exactly if *M* stops, with the same answer.
+
 </div>
 
 **Table 12.2** One number for three counters. The counters are 3, 1, and 2 at the beginning.
@@ -330,7 +360,7 @@ For each Turing machine *M* with one tape there is a counter program with only t
 
 This is no way to build a computer. For a tape with 10 symbols in base 3, *R* can be more than 50,000, and *N* is then a number with more than 20,000 digits. The program counts up to it one by one. But the theorem says something about the *limits* of programs. A question such as "does this little program with two counters ever stop?" is as hard as the same question for every program in the world. We will use such translations in Chapter 14.
 
-One detail is important. The input must be given in the form $3^{R(w)}$. A program with two counters that begins with the plain number *n* in the first counter cannot even calculate $2^n$. Rich Schroeppel proved this in the early 1970s [8]. (We do not prove it here.)
+One detail is important. The input must be given in the form $`3^{R(w)}`$. A program with two counters that begins with the plain number *n* in the first counter cannot even calculate $`2^n`$. Rich Schroeppel proved this in the early 1970s [8]. (We do not prove it here.)
 
 With *one* counter, the power is gone. A counter is a stack with only one kind of symbol, so the machine is a pushdown automaton, and a program can decide whether it stops (question 9).
 
@@ -424,7 +454,7 @@ sh run.sh
 
 **Part 2. A simulator (60 minutes).** Write `run`. The tape has no end in either direction. A machine in the test walks 300,000 cells to the left. So your array must grow, or it must be large enough.
 
-**Part 3. Two machines (45 minutes).** Write the rules for a machine that adds 1, and for a machine that decides $a^nb^nc^n$. Try to do it without looking at the text above.
+**Part 3. Two machines (45 minutes).** Write the rules for a machine that adds 1, and for a machine that decides $`a^nb^nc^n`$. Try to do it without looking at the text above.
 
 **Part 4. Two tapes on one tape (90 minutes).** Write `one_tape`. It simulates any machine with two tapes, but it may use only one tape, with the functions `look`, `put`, and `go`. A cell can store a number up to 65,535. That is enough for two symbols and two marks. The rule is important: do not store positions in variables. The test counts the moves of the head.
 
@@ -578,7 +608,7 @@ Allow 90 minutes, on paper. Questions 4, 5, 6, and 11 are well-known exercises. 
 
 1. Write down all situations of the machine in Figure 12.2 for the input 11.
 
-2. Prove that the machine in Section 12.2 needs exactly 4*n*² + 3*n* + 1 steps for $a^nb^nc^n$ with *n* ≥ 1.
+2. Prove that the machine in Section 12.2 needs exactly 4*n*² + 3*n* + 1 steps for $`a^nb^nc^n`$ with *n* ≥ 1.
 
 3. Give the rules of a machine that subtracts 1 from a binary number that is greater than 0. (It may leave zeros at the left end of the result.)
 
@@ -590,7 +620,7 @@ Allow 90 minutes, on paper. Questions 4, 5, 6, and 11 are well-known exercises. 
 
 7. *Find the mistake.* "To simulate a nondeterministic machine, follow the first possible choice in each step. If the run stops in *no*, go back to the last place with an open choice. The machine stops and says yes when some run says yes. So it recognizes the same language, and it needs no list of choices of growing length."
 
-8. Prove that each machine with one tape that decides the palindromes over {0, 1} needs at least *c* × *m*² steps for some word with 3*m* characters, for some constant *c* > 0 and every large *m*. *Hint:* take the words $x0^mx'$, where *x* has *m* characters and *x'* is *x* backward. For each border between two cells in the middle part, write down the list of the states in which the head crosses it.
+8. Prove that each machine with one tape that decides the palindromes over {0, 1} needs at least *c* × *m*² steps for some word with 3*m* characters, for some constant *c* > 0 and every large *m*. *Hint:* take the words $`x0^mx'`$, where *x* has *m* characters and *x'* is *x* backward. For each border between two cells in the middle part, write down the list of the states in which the head crosses it.
 
 9. Prove that a program can decide for each counter program with only *one* counter, and each first value of the counter, whether it stops. *Hint:* Theorem 10.10.
 
@@ -616,15 +646,15 @@ Allow 90 minutes, on paper. Questions 4, 5, 6, and 11 are well-known exercises. 
 
 7. If some run never stops, the search follows it forever. It never comes to the other choices, and one of these may lead to *yes*. In Figure 12.5, this happens on the left side. There is a second mistake: to go back, the machine must remember all open choices, and this is again a list that grows.
 
-8. Let the machine have *q* states, and let it need at most *T* steps for each of the words $x0^mx'$. Look at *m* borders: the one on the right of each 0. For a word and a border, the *list* contains the states of the machine just after each step that crosses this border. Each step crosses at most one border. So the *m* lists of one word have together at most *T* entries, and one of them has at most *T*/*m* entries. There are at most $(q+1)^{T/m}$ lists with at most *T*/*m* entries (fill up with a new sign). Suppose that $m(q+1)^{T/m} < 2^m$. Then by the pigeonhole principle, there are two different words *x* and *y* with the same border number *j* and the same list. Now run the machine on $x0^my'$. On the left of the border, everything looks as in the run for *x*, and on the right as in the run for *y*. Each time the head crosses the border, it is in the same state as in both runs. So by induction on the crossings, the machine does the same on the left as for *x*, and on the right as for *y*. The run ends on the side that is given by the number of crossings, which is the same for both. There it says *yes*, as in both runs. But $x0^my'$ is not a palindrome. This is a contradiction. So $m(q+1)^{T/m} \geq 2^m$. This gives *T* ≥ *m*(*m* − log₂ *m*) / log₂(*q* + 1). For large *m*, log₂ *m* ≤ *m*/2. So *T* ≥ *c* × *m*² with *c* = 1 / (2 log₂(*q* + 1)).
+8. Let the machine have *q* states, and let it need at most *T* steps for each of the words $`x0^mx'`$. Look at *m* borders: the one on the right of each 0. For a word and a border, the *list* contains the states of the machine just after each step that crosses this border. Each step crosses at most one border. So the *m* lists of one word have together at most *T* entries, and one of them has at most *T*/*m* entries. There are at most $`(q+1)^{T/m}`$ lists with at most *T*/*m* entries (fill up with a new sign). Suppose that $`m(q+1)^{T/m} \lt 2^m`$. Then by the pigeonhole principle, there are two different words *x* and *y* with the same border number *j* and the same list. Now run the machine on $`x0^my'`$. On the left of the border, everything looks as in the run for *x*, and on the right as in the run for *y*. Each time the head crosses the border, it is in the same state as in both runs. So by induction on the crossings, the machine does the same on the left as for *x*, and on the right as for *y*. The run ends on the side that is given by the number of crossings, which is the same for both. There it says *yes*, as in both runs. But $`x0^my'`$ is not a palindrome. This is a contradiction. So $`m(q+1)^{T/m} \geq 2^m`$. This gives *T* ≥ *m*(*m* − log₂ *m*) / log₂(*q* + 1). For large *m*, log₂ *m* ≤ *m*/2. So *T* ≥ *c* × *m*² with *c* = 1 / (2 log₂(*q* + 1)).
 
-9. The counter is a stack: a sign \$ at the bottom, and one symbol *A* for each 1. Adding puts an *A*. "If it is 0" means that \$ is on top: take it and put it back. Subtracting takes an *A*. For the first value *m*, add *m* + 1 states at the beginning that put \$ and *m* symbols *A*. The program is deterministic. So it stops if and only if the state for one of the two stops can be reached. By Theorem 10.10(a), a program can decide this.
+9. The counter is a stack: a sign <span>$</span> at the bottom, and one symbol *A* for each 1. Adding puts an *A*. "If it is 0" means that <span>$</span> is on top: take it and put it back. Subtracting takes an *A*. For the first value *m*, add *m* + 1 states at the beginning that put <span>$</span> and *m* symbols *A*. The program is deterministic. So it stops if and only if the state for one of the two stops can be reached. By Theorem 10.10(a), a program can decide this.
 
 10. Call the counters *X* and *Y*. Line 0: if *X* = 0 go to 3, otherwise subtract 1 and go to 1. Line 1: if *X* = 0 go to 5, otherwise subtract 1 and go to 2. Line 2: add 1 to *Y*, go to 0. Line 3: if *Y* = 0 go to 7, otherwise subtract 1 and go to 4. Line 4: add 1 to *X*, go to 3. Lines 5 and 6 are the same as 3 and 4, but at the end they go to 8. Line 7: *yes*. Line 8: *no*. For *n* = 10: five rounds with 3 instructions, one test, five rounds with 2, one test, and the stop: 15 + 1 + 10 + 1 + 1 = 28.
 
 11. (a) |*Q*| states, *n* places, and |Γ|ⁿ contents of the tape: |*Q*| × *n* × |Γ|ⁿ. (b) Simulate *M* and count the steps. If *M* has not stopped after so many steps, some situation has appeared twice, by the pigeonhole principle. The next steps depend only on the situation. So *M* repeats itself forever, and it never accepts. Then the answer is no.
 
-12. The first two sentences are true, and the halting problem for a machine with a fixed finite memory is decidable, by counting situations as in question 11. But this is useless: a memory with 1 gigabyte has more than $2^{8000000000}$ situations. No one can wait for this. And the DFA would be a different one for each size of the memory. A model with unlimited memory describes the *program*, not the box in which it runs. Its theorems tell us what programs can do that work for all sizes of inputs. It is a simplification, as every model, and it is a good one for this question.
+12. The first two sentences are true, and the halting problem for a machine with a fixed finite memory is decidable, by counting situations as in question 11. But this is useless: a memory with 1 gigabyte has more than $`2^{8000000000}`$ situations. No one can wait for this. And the DFA would be a different one for each size of the memory. A model with unlimited memory describes the *program*, not the box in which it runs. Its theorems tell us what programs can do that work for all sizes of inputs. It is a simplification, as every model, and it is a good one for this question.
 
 If you missed question 1 or 3, reread Section 12.1; for 2, 12.2; for 4, 5, 6, and 11, 12.1 to 12.3; for 7, 12.4; for 8, 12.3; for 9 and 10, 12.6; and for 12, 12.7.
 

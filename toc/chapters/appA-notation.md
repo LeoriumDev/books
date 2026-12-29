@@ -22,18 +22,18 @@ This appendix has two tables. The first one says what a sign means and where it 
 | Ω(*f*), Θ(*f*) | at least a constant times *f*, for large *n*; both *O*(*f*) and Ω(*f*) | Section 3.5 |
 | log *n* | the logarithm to the base 2, if nothing else is said. For ln, the base is *e* = 2.718... | Section 3.5 (log), here (ln) |
 | ⌊*x*⌋, ⌈*x*⌉ | the largest whole number that is at most *x*; the smallest one that is at least *x* | here |
-| $M_c$, *c*#*w* | the machine with the code *c*; a code and an input | Section 13.1 |
+| $`M_c`$, *c*#*w* | the machine with the code *c*; a code and an input | Section 13.1 |
 | *K* ≤ *L* | reduction: a machine translates questions about *K* into questions about *L* | Section 14.1 |
 | *K* ≤ₚ *L*, *K* ≤ₗ *L* | the translation needs polynomial time; it needs logarithmic space | Sections 20.2, 25.5 |
 | TIME(*f*), SPACE(*f*) | what can be decided with a constant times *f*(*n*) steps, or cells | Sections 19.1, 25.1 |
-| $\Sigma_k^P$, $\Pi_k^P$ | the levels of the polynomial hierarchy | Section 26.1 |
-| $\mathrm{NP}^A$ | NP with help: questions about *A* are answered in one step | Section 26.3 |
+| $`\Sigma_k^P`$, $`\Pi_k^P`$ | the levels of the polynomial hierarchy | Section 26.1 |
+| $`\mathrm{NP}^A`$ | NP with help: questions about *A* are answered in one step | Section 26.3 |
 | P(*A*), E(*X*), Var(*X*) | probability, expected value, variance | Sections 27.1, 27.2 |
 | gcd(*a*, *b*) | the greatest common divisor | Section 27.3 |
 | *a* ≡ *b* (mod *m*) | *a* and *b* have the same remainder | Section 27.3 |
-| $\mathbb{Z}_m$, $\mathbb{Z}_m^\ast$, $\mathbb{F}_p$ | the numbers 0 to *m* − 1; those with an inverse; the same as a field, if *p* is a prime | Sections 27.3, 27.6 |
-| *a* · *x* | the sum of the products $a_i x_i$ | Section 27.5 |
-| *x* ⊕ *y* | exclusive or, bit by bit. This is + in $\mathbb{F}_2$ | Section 28.5 |
+| $`\mathbb{Z}_m`$, $`\mathbb{Z}_m^\ast`$, $`\mathbb{F}_p`$ | the numbers 0 to *m* − 1; those with an inverse; the same as a field, if *p* is a prime | Sections 27.3, 27.6 |
+| *a* · *x* | the sum of the products $`a_i x_i`$ | Section 27.5 |
+| *x* ⊕ *y* | exclusive or, bit by bit. This is + in $`\mathbb{F}_2`$ | Section 28.5 |
 | \|*x*⟩ | the state of a quantum machine that is surely in *x* | Section 41.1 |
 
 ## A.2 Tools
@@ -49,7 +49,7 @@ This appendix has two tables. The first one says what a sign means and where it 
 | Countable, not countable, diagonal | Theorems 3.14, 3.15 | the halting problem (Theorem 13.4) |
 | Union bound, cases, independence | Theorem 27.2 | amplification (Chapter 28) |
 | Markov and Chebyshev | Theorem 27.3 | samples that are only pairwise independent (Theorem 27.4) |
-| Hoeffding's bound | Theorem 27.5 | errors of $2^{-100}$ from about 1,250 runs (Section 27.2) |
+| Hoeffding's bound | Theorem 27.5 | errors of $`2^{-100}`$ from about 1,250 runs (Section 27.2) |
 | Greatest common divisor, inverses | Theorems 27.6, 27.7 | keys (Chapter 38) |
 | Fields, polynomials with few roots | Definition 27.8, Theorem 27.9 | IP = PSPACE (Theorem 33.5) |
 | Linear equations, random vectors | Theorems 27.10, 27.11 | a hidden bit (Chapter 37), few coins (Chapter 40) |

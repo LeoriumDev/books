@@ -83,7 +83,7 @@ An **alphabet** is a finite set of symbols that is not empty. Examples are {0, 1
 
 There is exactly one string of length 0. It has no symbols at all, like `""` in C. Because one cannot see it, it gets a name: ε, the Greek letter epsilon. It is called the **empty string**.
 
-How many strings are there over {0, 1}? For each position there are 2 choices, so there are 2 × 2 × 2 = 8 strings of length 3, and $2^n$ of length *n*. Up to length 3 there are 1 + 2 + 4 + 8 = 15. Every string is finite, but there is no longest one.
+How many strings are there over {0, 1}? For each position there are 2 choices, so there are 2 × 2 × 2 = 8 strings of length 3, and $`2^n`$ of length *n*. Up to length 3 there are 1 + 2 + 4 + 8 = 15. Every string is finite, but there is no longest one.
 
 A **language** is a set of strings. It may have three strings, or none, or infinitely many. The word sounds as if it had to do with speaking. Here it has not: any set of strings counts.
 
@@ -136,15 +136,19 @@ For (10, 1), this gives 1100 01 1, and for (1, 01) it gives 11 01 01.
 </figure>
 
 <div class="thm" id="thm-1-1" data-status="proved" data-uses="">
+
 **Lemma 1.1 (pairs).** Let the code of a pair (*x*, *y*) of binary strings be the string made of *x* with each symbol doubled, then 01, then *y*. Different pairs have different codes.
+
 </div>
 <div class="proof">
+
 *Idea.* We give a method that gets *x* and *y* back from the code. If two different pairs had the same code, the method would have to return both of them.
 
 1. Read the code from the left in blocks of two symbols. The first blocks come from *x*. Each of them is 00 or 11, because its two symbols are equal.
 2. The next block is 01, the separator. Its two symbols are different. So it is the *first* block with different symbols.
 3. Therefore this method works: read blocks as long as their symbols are equal, and note one symbol of each. When a block with different symbols comes, stop. The noted symbols are *x*, and everything behind this block is *y*.
 4. The method uses nothing but the code. For one code it returns one pair. So two different pairs cannot have the same code.
+
 </div>
 
 A **lemma** is a statement that is proved because it helps later. A **theorem** is one that we want for its own sake. The sign ∎ marks the end of a proof.
@@ -187,15 +191,19 @@ And it does not ask that we *know* the program. This leads to a surprise. Take t
 So "decidable" says something about programs, not about our knowledge. The same holds for every single yes-or-no question. It has a constant answer, and a program that prints this constant is right. Only problems with infinitely many instances can be hard in the sense of this book:
 
 <div class="thm" id="thm-1-2" data-status="proved" data-uses="">
+
 **Theorem 1.2 (finite languages).** Every finite language is decidable.
+
 </div>
 <div class="proof">
+
 *Idea.* Put the whole language into the program as a table.
 
-1. Let the language contain the *k* strings $w_1, \ldots, w_k$ and no others.
+1. Let the language contain the *k* strings $`w_1, \ldots, w_k`$ and no others.
 2. Write a program with an array of these *k* strings. This is possible because *k* is finite and each string is finite, so the text of the program is finite.
 3. The program compares its input *w* with each entry. If one is equal, it answers yes. Otherwise it answers no.
 4. It stops after at most *k* comparisons, and each comparison ends, because strings are finite. The answer is yes exactly if *w* is one of the *k* strings. So the program decides the language.
+
 </div>
 
 ### What we mean by "a C program"
@@ -276,9 +284,12 @@ Now let *t* be the complete text of `trouble`, including the text of `halts` wit
 </figure>
 
 <div class="thm" id="thm-1-3" data-status="proved" data-uses="">
+
 **Theorem 1.3 (halting).** There is no C function `halts` that always returns and that, for every program text *p* and every input *x*, returns 1 if *p* halts on *x* and 0 if *p* does not halt on *x*. The halting problem is undecidable.
+
 </div>
 <div class="proof">
+
 *Idea.* Suppose the function exists. Then `trouble` exists, too, and on its own text it both halts and does not halt. That cannot be, so the supposition was wrong.
 
 1. Suppose that there is such a function `halts`. We will derive a contradiction, that is, two statements that cannot both be true.
@@ -288,6 +299,7 @@ Now let *t* be the complete text of `trouble`, including the text of `halts` wit
 5. *Case 2: the result is 0.* Then `trouble` skips the loop and returns. So the program with the text *t* halts on the input *t*. But the result 0 means that it does not halt. This is a contradiction, too.
 6. There is no third case. So the supposition of step 1 is false: there is no such function `halts`.
 7. If a program decided the halting problem, we could turn it into such a function. So no program decides it.
+
 </div>
 
 Read the proof a second time and check which properties of `halts` it uses. There are three: it is written in C, so that its text can become a part of `trouble`; it always returns; and it is always right. The proof does not ask how `halts` works, how long it takes, or how long its text is. That is why it covers all functions at once, also those that nobody has thought of.
@@ -330,20 +342,24 @@ The states are 0, 1, 2, 5, 10, 5, 10, and so on. When 5 comes for the second tim
 This works for each machine with a finite memory. Call everything that determines the future of a machine its **configuration**: the contents of the whole memory and the place in the program.
 
 <div class="thm" id="thm-1-4" data-status="proved" data-uses="">
+
 **Theorem 1.4 (finite memory).** Suppose a machine has at most *N* configurations, gets no input while it runs, and its next configuration depends only on the present one. If it has not halted after *N* steps, it never halts.
+
 </div>
 <div class="proof">
+
 *Idea.* More visits than configurations means that one configuration came twice.
 
 1. Suppose the machine has not halted after *N* steps. Together with the start, it has visited *N* + 1 configurations.
 2. There are only *N* different ones. So at least one configuration was visited twice: after *i* steps and again after *j* steps, with *i* < *j* ≤ *N*.
 3. The next configuration depends only on the present one. So what follows step *j* is the same as what followed step *i*. In particular, *j* − *i* steps after step *j*, the same configuration comes again.
 4. So the machine repeats the steps from *i* to *j* forever. It did not halt during these steps the first time, so it never halts.
+
 </div>
 
 So for a real computer, halting *is* decidable, if nothing comes in from outside: no keyboard, no network, no clock. A larger machine watches it and counts to *N*. The first part of the answer is therefore: no, strictly speaking, the theorem does not apply.
 
-The second part is the number *N*. A memory of 16 gigabytes has $2^{37}$ bits. It can be filled in $2^{2^{37}}$ ways. This number has more than 41 billion digits. A machine that did one step per nanosecond since the beginning of the universe would have made a number of steps with 27 digits. So the decision method exists, and it is worthless. A real computer is far closer to the ideal machine with unlimited memory than to a machine whose circles one can wait for.
+The second part is the number *N*. A memory of 16 gigabytes has $`2^{37}`$ bits. It can be filled in $`2^{2^{37}}`$ ways. This number has more than 41 billion digits. A machine that did one step per nanosecond since the beginning of the universe would have made a number of steps with 27 digits. So the decision method exists, and it is worthless. A real computer is far closer to the ideal machine with unlimited memory than to a machine whose circles one can wait for.
 
 That is why theory uses unlimited memory. It is a simplification, as when a physicist ignores the resistance of the air, and it gives the right picture.
 
@@ -354,7 +370,7 @@ That is why theory uses unlimited memory. It is a simplification, as when a phys
 
 <details><summary>Answers</summary>
 
-1. $N = 8 \times 2^{20}$ = 8,388,608 configurations. After so many steps.
+1. $`N = 8 \times 2^{20}`$ = 8,388,608 configurations. After so many steps.
 2. With input, the next configuration depends also on what arrives from outside. The machine could come to the same configuration twice and then continue in a different way, because another key was pressed.
 
 </details>
@@ -379,9 +395,12 @@ How can *q* do what another program does? With an **interpreter**: a program tha
 </figure>
 
 <div class="thm" id="thm-1-5" data-status="proved" data-uses="1.3">
+
 **Theorem 1.5 (hello).** No C function that always returns can tell, for every program *q* and every input, whether *q* prints the word "hello" at some time.
+
 </div>
 <div class="proof">
+
 *Idea.* Such a function would give us a correct `halts`, and Theorem 1.3 says that there is none.
 
 1. Suppose that `prints_hello` is such a function. Let *p* be a program text and *x* an input.
@@ -390,6 +409,7 @@ How can *q* do what another program does? With an **interpreter**: a program tha
 4. If *p* halts on *x*, then the interpretation ends, and *q* prints "hello". If *p* does not halt on *x*, then *q* interprets *p* forever, and it prints nothing at all, because the output of *p* is thrown away.
 5. So *q* prints "hello" exactly if *p* halts on *x*. Return the result of `prints_hello` for *q* and the empty input. (*q* does not look at its own input.) This is a function that always returns and is right for all *p* and *x*, so it is the function `halts` of Theorem 1.3.
 6. By Theorem 1.3, that function does not exist. So the supposition of step 1 is false.
+
 </div>
 
 Notice what step 3 does *not* do. It does not run *p*. We only write the text of a program that would run it. If our method ran *p*, it could wait forever.
@@ -414,16 +434,16 @@ In the same way, one can show that no program decides whether two programs alway
 
 No program can decide halting. But most problems that you meet at work are decidable, and still computers fail at some of them. The reason is time.
 
-Suppose a computer does a billion steps per second. One program needs $n^2$ steps for an input of size *n*, and another one needs $2^n$, for example because it tries all subsets of *n* things.
+Suppose a computer does a billion steps per second. One program needs $`n^2`$ steps for an input of size *n*, and another one needs $`2^n`$, for example because it tries all subsets of *n* things.
 
 <figure>
 <img src="../figures/fig01-8.svg" width="680" alt="Time for problems of size n at a billion steps a second. With n squared steps, size 100 takes 10 microseconds. With 2 to the n steps, size 30 takes 1.1 seconds, size 60 takes 36.5 years, and size 100 takes 40 thousand billion years.">
 <figcaption><b>Figure 1.8</b> Times at a billion steps per second. Each mark on the scale is far away from the next one: the scale counts zeros, not seconds.</figcaption>
 </figure>
 
-For *n* = 30, the second program needs 1.1 seconds. For *n* = 60, it needs 36.5 years, and for *n* = 100 about 40 trillion years. A computer that is a thousand times as fast helps little. It can handle *n* larger by 10 in the same time, because $2^{10}$ is about a thousand.
+For *n* = 30, the second program needs 1.1 seconds. For *n* = 60, it needs 36.5 years, and for *n* = 100 about 40 trillion years. A computer that is a thousand times as fast helps little. It can handle *n* larger by 10 in the same time, because $`2^{10}`$ is about a thousand.
 
-A time that grows like $2^n$ is called **exponential**. A time that grows like $n^2$ or another fixed power of *n* is much better for large *n*. For now, we call a method *fast* if its time grows no faster than some fixed power of the input size.
+A time that grows like $`2^n`$ is called **exponential**. A time that grows like $`n^2`$ or another fixed power of *n* is much better for large *n*. For now, we call a method *fast* if its time grows no faster than some fixed power of the input size.
 
 So this book looks at three kinds of limits.
 
@@ -432,7 +452,7 @@ So this book looks at three kinds of limits.
 | limit | example | what is known |
 |---|---|---|
 | **impossible** | Does a given program halt on a given input? | proved: no program decides it (Theorem 1.3) |
-| **possible, but provably slow** | Can the player to move force a win in this position of chess, on a board with *n* × *n* squares? | proved, for a natural extension of the rules: every method needs, on some positions, a time that grows faster than $n^2$, $n^3$, or any other fixed power of *n* [7] |
+| **possible, but provably slow** | Can the player to move force a win in this position of chess, on a board with *n* × *n* squares? | proved, for a natural extension of the rules: every method needs, on some positions, a time that grows faster than $`n^2`$, $`n^3`$, or any other fixed power of *n* [7] |
 | **possible, but perhaps slow** | Given a list of numbers and a target, can some of the numbers be added to exactly the target? | if the numbers may be long, every known method needs exponential time on some inputs. Nobody can prove that a fast one does not exist |
 
 The third row is the most important in practice. It contains many problems, from planning and packing to the design of chips. Thousands of them, the one in the table included, are connected: a fast method for one of these would give a fast method for all of these. Whether it exists is the most famous open question of computer science.
@@ -441,11 +461,11 @@ You will also see that limits have a good side. If a problem is hard for everybo
 
 ### Check yourself
 
-1. A program needs $2^n$ steps and handles *n* = 40 within a day. You buy a computer that is 1,000,000 times as fast. Which *n* does it handle in a day?
+1. A program needs $`2^n`$ steps and handles *n* = 40 within a day. You buy a computer that is 1,000,000 times as fast. Which *n* does it handle in a day?
 
 <details><summary>Answer</summary>
 
-1. About 60, because a million is about $2^{20}$.
+1. About 60, because a million is about $`2^{20}`$.
 
 </details>
 
@@ -536,7 +556,7 @@ int halts_small(uint16_t (*step)(uint16_t), uint16_t start, uint16_t stop) {
 }
 ```
 
-The predictions are 256, 15, 128 (each of the 7 strings is in the language or not, so $2^7$), 4096 (4 × $2^{10}$), and 10 (2 × 3 + 2 + 2).
+The predictions are 256, 15, 128 (each of the 7 strings is in the language or not, so $`2^7`$), 4096 (4 × $`2^{10}`$), and 10 (2 × 3 + 2 + 2).
 
 (a) It can recognize these five texts and give the right answers. But the test puts your `trouble.c` below the sixth checker, too, and this is a new text. The sixth checker is wrong on it. (b) Both machines that count around reach their goal only at the very end. A loop that is one step too short says "runs forever". (c) Keep one bit for each state and set it when the state is visited. When a state comes whose bit is already set, return 0 at once. That needs memory in place of time.
 
@@ -572,13 +592,13 @@ Allow 60 minutes, on paper.
 
 1. The alphabet is {a, b}. The language is the set of all strings over it that read the same in both directions: ε, a, b, aa, bb, aba, bab, and so on. Yes: abba and a. No: ab.
 
-2. $2^{11} - 1$ = 2047. There are 3 strings of length at most 1 (ε, 0, 1), so there are $2^3$ = 8 languages, including the empty one.
+2. $`2^{11} - 1`$ = 2047. There are 3 strings of length at most 1 (ε, 0, 1), so there are $`2^3`$ = 8 languages, including the empty one.
 
 3. (a) 00 11 11 01 10, so 0011110110. (b) 00 11 11 01 01, so *x* = 011 and *y* = 01. (c) For example, the triple (0, 1, 1): the inner pair (1, 1) has the code 11011, and (0, 11011) has the code 000111011. This is also the code of the list with the two parts 0 and 11011.
 
 4. All four. (a) The language is finite, so Theorem 1.2 applies. Direct tests also work. (b) It is one of two finite languages, although we do not know which. (c) A program can search the text for the word. (d) Run *p* on *x* for at most 1,000 steps, and then answer. This always ends.
 
-5. 3 bytes are 24 bits, so *N* = 100 × $2^{24}$ = 1,677,721,600 configurations. At a million steps per second, that is about 1,678 seconds, or 28 minutes.
+5. 3 bytes are 24 bits, so *N* = 100 × $`2^{24}`$ = 1,677,721,600 configurations. At a million steps per second, that is about 1,678 seconds, or 28 minutes.
 
 6. No. In case 1, `trouble` now halts, and `halts` said that it halts. So there is no contradiction. The proof needs a program that does the *opposite* of the prediction.
 

@@ -31,14 +31,18 @@ The way out: the text has a gap, and the program fills the gap with the text.
 Such a program is called a **quine**, after the philosopher Willard Van Orman Quine, who wrote about sentences that talk about themselves. Every general programming language has quines. The reason is a small tool that you know from Chapter 13: one can build an input into a program.
 
 <div class="thm" id="thm-17-1" data-status="proved" data-uses="13.1 13.10">
-**Theorem 17.1 (building in an input).** There is a computable function *join* with this property: for all words *p* and *u* over the eight signs and every input *w*, the machine of *join*(*p*, *u*) does on *w* the same as $M_p$ does on *u*#*w*.
+
+**Theorem 17.1 (building in an input).** There is a computable function *join* with this property: for all words *p* and *u* over the eight signs and every input *w*, the machine of *join*(*p*, *u*) does on *w* the same as $`M_p`$ does on *u*#*w*.
+
 </div>
 <div class="proof">
+
 *Idea.* First write *u*# in front of the input. Then be *p*.
 
 1. The new machine begins with its head on the first letter of *w*. It goes one cell to the left, writes #, goes to the left, writes the last letter of *u*, and so on, until it has written the first letter of *u*. This needs one state for each letter, one for the sign #, and the start state.
-2. Now the tape contains *u*#*w*, and the head is on the first letter, just as at the beginning of a run of $M_p$. The machine goes on with the rules of *p*. The old start state gets a new number, as in the proof of Theorem 13.10.
-3. A Turing machine can write down these rules, if it gets *p* and *u*. (If *p* is not a code, $M_p$ has no rules. Then the new machine writes *u*# and says no.)
+2. Now the tape contains *u*#*w*, and the head is on the first letter, just as at the beginning of a run of $`M_p`$. The machine goes on with the rules of *p*. The old start state gets a new number, as in the proof of Theorem 13.10.
+3. A Turing machine can write down these rules, if it gets *p* and *u*. (If *p* is not a code, $`M_p`$ has no rules. Then the new machine writes *u*# and says no.)
+
 </div>
 
 "Does the same" means: it accepts, or rejects, or runs forever, or stops with the same result on the tape.
@@ -62,9 +66,12 @@ In Python, *join* is one line. If a program is a text that defines a function `m
 A quine only prints its text. But if a program can get its own text, it can also do other things with it: count its letters, run it, or change it. The following theorem says: you may begin any program with the line "let *r* be my own text".
 
 <div class="thm" id="thm-17-2" data-status="proved" data-uses="13.2 17.1">
+
 **Theorem 17.2 (recursion theorem; Kleene, 1938 [1]).** For every program *t*, there is a program *r* such that for every input *w*, *r* does on *w* the same as *t* does on *r*#*w*. And one can calculate *r* from *t*.
+
 </div>
 <div class="proof">
+
 *Idea.* Do with a program what the quine does with its text: use it twice.
 
 1. Let *d* be the following program. Its input has the form *x*#*w*, and it splits it at the first sign #. It calculates *y* = *join*(*x*, *x*). Then it does what *t* does on *y*#*w*.
@@ -72,6 +79,7 @@ A quine only prints its text. But if a program can get its own text, it can also
 3. By Theorem 17.1, *r* does on *w* the same as *d* does on *d*#*w*.
 4. In this run, *x* is *d*. So *y* = *join*(*d*, *d*), and this is *r*. So *d* does on *d*#*w* what *t* does on *r*#*w*.
 5. Each step (from *t* to *d*, and from *d* to *join*(*d*, *d*)) is a calculation with texts.
+
 </div>
 
 <figure>
@@ -84,6 +92,7 @@ If *t* ignores *w* and prints *r*, we get a quine. Our file `code/ch17/selfref.p
 So from now on, we may write programs that use their own text. Here are three proofs that become very short.
 
 <div class="thm" id="thm-17-3" data-status="proved" data-uses="13.4 13.8 17.2">
+
 **Theorem 17.3 (three uses).**
 
 (a) HALT is undecidable.
@@ -91,8 +100,10 @@ So from now on, we may write programs that use their own text. Here are three pr
 (b) (Rogers.) For every computable function *f* from words to words, there is a program *r* such that *r* and *f*(*r*) do the same on every input.
 
 (c) Call a program *shortest* if no shorter program does the same on every input. No program can list an infinite set of shortest programs. So the set of all shortest programs is not recognizable.
+
 </div>
 <div class="proof">
+
 *Idea.* The program looks at itself, and then does the opposite of what was said about it.
 
 1. *(a)* Suppose that a program *h* decides HALT. Let *r* be this program: "On the input *w*: ask *h* whether I (*r*) stop on *w*. If *h* says yes, run forever. If it says no, stop." Then *h* is wrong about *r*. Contradiction.
@@ -100,6 +111,7 @@ So from now on, we may write programs that use their own text. Here are three pr
 3. *(c)* Suppose that a program lists an infinite set of shortest programs. Let *r* be this program: "On the input *w*: start the list, and wait until it contains a program *c* that is longer than I am. Then run *c* on *w*." There are only finitely many programs up to a given length, and the list is infinite. So such a *c* comes at some time.
 4. Now *r* does the same as *c* on every input, but it is shorter. So *c* is not shortest. Contradiction.
 5. The set of all shortest programs is infinite, because there are infinitely many different behaviors, and for each there is a shortest program. If it were recognizable, some program would list it, by Theorem 13.8.
+
 </div>
 
 Part (b) sounds impossible. Take the function *f* that adds a harmful line to each program. There is a program for which this changes nothing: for example, one that never reaches the line. Part (b) says: no change of texts that a program can carry out changes the behavior of *all* programs.
@@ -143,12 +155,14 @@ How can one defend oneself? In 2005, David Wheeler described a check with a seco
 By Theorem 13.10, every checker for "does it stop?" has gaps. Where do they begin? Let us take the smallest machines.
 
 <div class="thm" id="thm-17-4" data-status="definition" data-uses="12.1">
+
 **Definition 17.4 (small machines and *S*(*n*)).** A **small machine** with *n* states has the symbols 0 and 1, where 0 is also the blank. For each state and each symbol, it has a rule (write 0 or 1, go one cell to the left or right, go to one of the *n* states), or no rule. It begins in the first state, A, on a tape that contains only 0. If it needs a rule that it does not have, it stops. This last moment also counts as one step.
 
 *S*(*n*) is the largest number of steps of all small machines with *n* states that stop.
+
 </div>
 
-There are only finitely many small machines with *n* states: for each of the 2*n* cases, there are 4*n* rules and "no rule", so $(4n+1)^{2n}$ in total. At least one of them stops: the one without rules. So *S*(*n*) is a well-defined number. Tibor Radó invented this in 1962 and named it the *busy beaver* problem [5] (a good overview is [11]): a beaver is an animal that works all the time.
+There are only finitely many small machines with *n* states: for each of the 2*n* cases, there are 4*n* rules and "no rule", so $`(4n+1)^{2n}`$ in total. At least one of them stops: the one without rules. So *S*(*n*) is a well-defined number. Tibor Radó invented this in 1962 and named it the *busy beaver* problem [5] (a good overview is [11]): a beaver is an animal that works all the time.
 
 <figure>
 <img src="../figures/fig17-4.svg" width="680" alt="All steps of the best machines with two and three states. They stop after 6 and 21 steps.">
@@ -158,16 +172,20 @@ There are only finitely many small machines with *n* states: for each of the 2*n
 Why is *S* interesting? Suppose you know the number *S*(*n*). Then you can decide for every small machine with *n* states whether it stops: run it for *S*(*n*) steps. If it has not stopped by then, it never will. So if *S* were computable, we could decide halting for all small machines. (And the other way around: with a program that decides halting, one could calculate *S*(*n*): sort out the machines that run forever, and run the others.) The next theorem shows directly that *S* is not computable, and even more.
 
 <div class="thm" id="thm-17-5" data-status="proved" data-uses="12.4 17.4">
+
 **Theorem 17.5 (faster than everything; Radó).** Let *f* be a computable function from numbers to numbers that has a value for every *n*. Then there is a number *N* such that *S*(*n*) > *f*(*n*) for all *n* ≥ *N*.
+
 </div>
 <div class="proof">
+
 *Idea.* A machine with few states can write a large number *n*, calculate *f*(*n*), and then count to it.
 
 1. Let *F* be a machine with one tape (Theorem 12.4) that begins with *n* in binary, calculates *f*(*n*) in binary, then counts it down to 0 on this tape, and stops. Each count needs at least one step. So *F* makes at least *f*(*n*) steps.
 2. *Two symbols are enough.* Write each symbol of *F* as a group of *k* bits, the blank as *k* zeros. A machine with the symbols 0 and 1 can work on such groups: it reads a group bit by bit, remembers it in its state, goes back, writes the new group, and goes to the neighbor group. (Where *F* stops, the small machine has a missing rule. Where the head of *F* stays, it goes one group away and comes back.) Let *m* be its number of states. It depends on *f*, but not on *n*.
-3. For each *n* ≥ 1, let $P_n$ be the small machine that first writes the number *n*, with groups of bits, and then works as in step 2. The number *n* has at most $\log_2 n + 1$ binary digits, so there are at most $k(\log_2 n + 1)$ bits to write. One state for each bit is enough, if it writes them from right to left, and perhaps a few more to put the head in the right place. So $P_n$ has at most $k(\log_2 n + 1) + m + c$ states, for a constant *c*.
+3. For each *n* ≥ 1, let $`P_n`$ be the small machine that first writes the number *n*, with groups of bits, and then works as in step 2. The number *n* has at most $`\log_2 n + 1`$ binary digits, so there are at most $`k(\log_2 n + 1)`$ bits to write. One state for each bit is enough, if it writes them from right to left, and perhaps a few more to put the head in the right place. So $`P_n`$ has at most $`k(\log_2 n + 1) + m + c`$ states, for a constant *c*.
 4. If *n* is large enough, this is less than *n*. We add states that are never used, until there are exactly *n*.
-5. $P_n$ stops, after more than *f*(*n*) steps (it also needed steps for writing). So *S*(*n*) > *f*(*n*).
+5. $`P_n`$ stops, after more than *f*(*n*) steps (it also needed steps for writing). So *S*(*n*) > *f*(*n*).
+
 </div>
 
 So in the end, *S* grows faster than 2ⁿ, faster than Ackermann's function (Chapter 16), and faster than anything that a program can calculate. Even an upper bound for *S*(*n*) is not computable.
@@ -177,6 +195,7 @@ So in the end, *S* grows faster than 2ⁿ, faster than Ackermann's function (Cha
 If a machine stops, one sees it by running it. If it does not stop, one needs a proof. Here are two kinds of proofs that a program can find.
 
 <div class="thm" id="thm-17-6" data-status="proved" data-uses="4.1 17.4">
+
 **Theorem 17.6 (two proofs for "runs forever").** Take a small machine.
 
 (a) *Repetition.* Suppose that it has made at least *e* steps, and that *b* < *e*. If the state, the place of the head, and the tape are the same at the moments *b* and *e*, the machine runs forever. It also runs forever if all of the following is true:
@@ -194,8 +213,10 @@ If a machine stops, one sees it by running it. If it does not stop, one needs a 
 3. The same is true for rules to the left, with the two sides exchanged.
 
 Then the machine runs forever.
+
 </div>
 <div class="proof">
+
 *Idea.* (a) What a machine cannot see does not change its steps. (b) The set *G* contains all situations that ever come, and none of them is a stop.
 
 1. *(a), first case.* A machine has no choice. So after the moment *e*, it makes the same steps as after *b*, again and again.
@@ -207,6 +228,7 @@ Then the machine runs forever.
 7. *One step to the right.* By condition 2, there is a rule. The left part gets one new cell, the one with *x*. The automaton was in *l* before it, so the pair for this cell is (*l*, *x*), and it is in *L*. For the other cells on the left, nothing changes. The new state of the first automaton is *l*′.
 8. The nearest cell on the right, with the symbol *y*, comes under the head. Let *r*′ be the state of the second automaton before it read this cell. Then the pair (*r*′, *y*) is in *R*, and with *y*, the automaton went from *r*′ to *r*. So the new situation (*t*, *y*, *l*′, *r*′) is in *G* by condition 2. For the remaining cells on the right, nothing changes.
 9. A step to the left is the same with the sides exchanged. So at each moment, the situation is in *G*, and there is a rule. The machine never stops.
+
 </div>
 
 <figure>
@@ -228,9 +250,12 @@ If you know Chapter 8, you have seen this idea there: a set that contains the st
 ### The first three values
 
 <div class="thm" id="thm-17-7" data-status="proved" data-uses="17.4 17.6">
+
 **Theorem 17.7.** *S*(1) = 1, *S*(2) = 6, and *S*(3) = 21.
+
 </div>
 <div class="proof">
+
 *Idea.* Go through all machines, but choose a rule only when it is needed. (The cases are checked by a program.)
 
 1. Begin with the machine that has no rule. In general, take a machine with some missing rules, and run it. If it comes to a missing rule, it stops, and we write down its number of steps. Then we choose this rule in all possible ways, and do the same with each new machine.
@@ -239,6 +264,7 @@ If you know Chapter 8, you have seen this idea there: a set that contains the st
 4. A machine with all 2*n* rules never stops, so it need not be looked at.
 5. If a machine does not stop within 400 steps, the program must find a proof as in Theorem 17.6. We do not go on from there, because more rules would never be used.
 6. Table 17.1 shows the result. For each machine that did not stop, a proof was found: with method (a), with windows of one or two cells, or with automata of two or three states. The longest runs that end have 1, 6, and 21 steps.
+
 </div>
 
 <figure>
@@ -260,7 +286,9 @@ Is a proof by a program a proof? You must trust the program. For this reason, we
 In the last line, 667 machines are left. So this program does *not* prove that *S*(4) = 107. It only shows *S*(4) ≥ 107. The rest needs more kinds of proofs.
 
 <div class="thm" id="thm-17-8" data-status="cited" data-uses="17.4">
+
 **Theorem 17.8 (the next two values).** *S*(4) = 107 (Allen Brady [6]). *S*(5) = 47,176,870 (the bbchallenge group [7]).
+
 </div>
 
 Shen Lin and Tibor Radó proved the value for three states in 1965 [8]. Brady published the one for four states in 1983. The machine with 47,176,870 steps was found by Heiner Marxen and Jürgen Buntrock in 1989, and for more than 30 years, nobody knew whether it was the best one. The proof came in 2024 from a group of volunteers on the internet, most of them without a university position. It goes through 181,385,789 machines in a tree like ours. About 95 percent of the machines that run forever fall to a repetition as in Theorem 17.6 (a). Most of the other methods are of the kind of (b), an idea that goes back to Marxen and Buntrock. Some machines needed proofs of their own. Everything was checked by the proof assistant Coq, which is now named Rocq. So one need not trust the authors' programs, only this checker.
@@ -307,7 +335,9 @@ Which of these two strings with 20 bits is random: 01010101010101010101 or 01101
 Around 1964, three people had the same idea independently: Ray Solomonoff [14], Andrey Kolmogorov [15], and Gregory Chaitin [16]. Measure a string by its shortest description. A description is a program, together with its input.
 
 <div class="thm" id="thm-17-9" data-status="definition" data-uses="12.2">
-**Definition 17.9 (description).** A **description language** is a Turing machine *V* that gets words over {0, 1} and, when it stops, leaves a word over {0, 1} as its result. If *V* stops for *d* with the result *x*, then *d* **describes** *x*. We write $C_V(x)$ for the length of the shortest word that describes *x*. (If there is none, $C_V(x) = \infty$.)
+
+**Definition 17.9 (description).** A **description language** is a Turing machine *V* that gets words over {0, 1} and, when it stops, leaves a word over {0, 1} as its result. If *V* stops for *d* with the result *x*, then *d* **describes** *x*. We write $`C_V(x)`$ for the length of the shortest word that describes *x*. (If there is none, $`C_V(x) = \infty`$.)
+
 </div>
 
 You know such languages. The program that unpacks zip files is one: the packed file describes the original one. In the lab, you use a tiny one, in which `(01)9` stands for nine copies of 01. (It has more signs than 0 and 1, but signs can be written in bits.)
@@ -320,34 +350,42 @@ You know such languages. The program that unpacks zip files is one: the packed f
 But which language should one take? It does not matter much.
 
 <div class="thm" id="thm-17-10" data-status="proved" data-uses="13.2 17.9">
-**Theorem 17.10 (one language is enough).** There is a description language *V* such that for every description language *W*, there is a constant *c* with $C_V(x) \le C_W(x) + c$ for all *x*.
+
+**Theorem 17.10 (one language is enough).** There is a description language *V* such that for every description language *W*, there is a constant *c* with $`C_V(x) \le C_W(x) + c`$ for all *x*.
+
 </div>
 <div class="proof">
+
 *Idea.* First say which language you use, then give the description in this language.
 
 1. We number all words over the eight signs: first the empty word, then those of length 1, and so on. So each program has a number.
 2. *V* works like this: it reads the 1s at the beginning of its input up to the first 0. If there are *i* of them, and *d* is the rest, then *V* runs the program with the number *i* on *d*, like the universal machine. If there is no 0, or if the result is not a word over {0, 1}, *V* runs forever.
-3. Let *W* be a description language, and *i* its number. If *d* describes *x* in *W*, then $1^i 0 d$ describes *x* in *V*. So $C_V(x) \le C_W(x) + i + 1$.
+3. Let *W* be a description language, and *i* its number. If *d* describes *x* in *W*, then $`1^i 0 d`$ describes *x* in *V*. So $`C_V(x) \le C_W(x) + i + 1`$.
+
 </div>
 
-The constant *c* depends on *W*, but not on *x*. For long strings, it hardly matters. From now on, we choose one such language *V* and write *C*(*x*) for $C_V(x)$. This is the **Kolmogorov complexity** of *x*. With another choice, all values change by at most a constant.
+The constant *c* depends on *W*, but not on *x*. For long strings, it hardly matters. From now on, we choose one such language *V* and write *C*(*x*) for $`C_V(x)`$. This is the **Kolmogorov complexity** of *x*. With another choice, all values change by at most a constant.
 
 <div class="thm" id="thm-17-11" data-status="proved" data-uses="3.12 17.9 17.10">
+
 **Theorem 17.11 (upper and lower bounds).**
 
 (a) There is a constant *c* with *C*(*x*) ≤ |*x*| + *c* for all *x*. (Here |*x*| is the length.)
 
 (b) For every computable function *f* there is a constant *c* with *C*(*f*(*x*)) ≤ *C*(*x*) + *c* for all *x* for which *f*(*x*) exists.
 
-(c) Let 0 ≤ *k* ≤ *n*. Of the $2^n$ words with *n* bits, fewer than $2^{n-k}$ have a complexity below *n* − *k*. This is less than 1 in $2^k$. In particular, for every *n* there is a word *x* with *n* bits and *C*(*x*) ≥ *n*.
+(c) Let 0 ≤ *k* ≤ *n*. Of the $`2^n`$ words with *n* bits, fewer than $`2^{n-k}`$ have a complexity below *n* − *k*. This is less than 1 in $`2^k`$. In particular, for every *n* there is a word *x* with *n* bits and *C*(*x*) ≥ *n*.
+
 </div>
 <div class="proof">
+
 *Idea.* (c) There are too few short descriptions.
 
-1. *(a)* Take the language *W* in which each word describes itself. Then $C_W(x) = |x|$. Use Theorem 17.10.
-2. *(b)* Let *W* be the language that first does what *V* does, and then applies *f*. If *d* describes *x* in *V*, it describes *f*(*x*) in *W*. So $C_W(f(x)) \le C(x)$. Use Theorem 17.10.
-3. *(c)* There are $2^{n-k} - 1$ words with fewer than *n* − *k* bits (see Theorem 3.12). Each describes at most one word. So at most $2^{n-k} - 1$ of the $2^n$ words with *n* bits have a complexity below *n* − *k*.
+1. *(a)* Take the language *W* in which each word describes itself. Then $`C_W(x) = |x|`$. Use Theorem 17.10.
+2. *(b)* Let *W* be the language that first does what *V* does, and then applies *f*. If *d* describes *x* in *V*, it describes *f*(*x*) in *W*. So $`C_W(f(x)) \le C(x)`$. Use Theorem 17.10.
+3. *(c)* There are $`2^{n-k} - 1`$ words with fewer than *n* − *k* bits (see Theorem 3.12). Each describes at most one word. So at most $`2^{n-k} - 1`$ of the $`2^n`$ words with *n* bits have a complexity below *n* − *k*.
 4. For *k* = 0: fewer than all.
+
 </div>
 
 A word with *C*(*x*) ≥ |*x*| is called **incompressible**. By (c), if you throw a coin 1,000 times, then with a probability of more than 1 − 1/1,024 (more than 99.9 percent), no description with fewer than 990 bits exists for the result, in our language. So a random string is almost surely nearly incompressible, by *every* method, also by those that nobody has found yet.
@@ -355,15 +393,19 @@ A word with *C*(*x*) ≥ |*x*| is called **incompressible**. By (c), if you thro
 ### Nobody can compute it
 
 <div class="thm" id="thm-17-12" data-status="proved" data-uses="13.8 17.10 17.11">
+
 **Theorem 17.12 (*C* is not computable).** No program calculates *C*(*x*) for every *x*. But a program can list all pairs (*x*, *k*) with *C*(*x*) ≤ *k*.
+
 </div>
 <div class="proof">
+
 *Idea.* "The first word that cannot be described with fewer than a thousand bits." This was a description with far fewer than a thousand bits.
 
 1. Suppose that a program calculates *C*. Let *W* be the following language. It reads its input as a number *n* in binary. Then it goes through all words, the short ones first, and calculates *C* for each, until it finds a word *x* with *C*(*x*) ≥ *n*. This is its result. By Theorem 17.11 (c), there is such a word.
-2. So this *x* has a description in *W* with at most $\log_2 n + 1$ bits. By Theorem 17.10, *C*(*x*) ≤ $\log_2 n + 1 + c$, for a constant *c* that does not depend on *n*.
-3. But *C*(*x*) ≥ *n*. For large *n*, *n* is greater than $\log_2 n + 1 + c$. Contradiction.
+2. So this *x* has a description in *W* with at most $`\log_2 n + 1`$ bits. By Theorem 17.10, *C*(*x*) ≤ $`\log_2 n + 1 + c`$, for a constant *c* that does not depend on *n*.
+3. But *C*(*x*) ≥ *n*. For large *n*, *n* is greater than $`\log_2 n + 1 + c`$. Contradiction.
 4. *The list.* Run *V* on all words *d* at the same time, as in Theorem 13.8. When *V* stops for *d* with the result *x*, write down (*x*, *k*) for all *k* ≥ |*d*|, one after the other in between the other work.
+
 </div>
 
 The sentence in the idea is the *Berry paradox*. Bertrand Russell published it in the first years of the 20th century, and named it after G. G. Berry, a librarian. In plain language, it is a riddle. Here it becomes a proof: the word "described" now has an exact meaning.
@@ -380,14 +422,18 @@ So a compression program can always be improved for some files. The second part 
 Now we use the same idea for *proofs*. What is a system for proofs? In the end, it is a program that can list all statements that have a proof in the system. Take only the statements of the form "*C*(*x*) ≥ *k*".
 
 <div class="thm" id="thm-17-13" data-status="proved" data-uses="17.10 17.11">
+
 **Theorem 17.13 (Chaitin, 1974 [21]).** Let *P* be a program that lists statements of the form "*C*(*x*) ≥ *k*", with words *x* and numbers *k*. Suppose that all statements in the list are true. Then there is a number *K* such that the list contains no statement "*C*(*x*) ≥ *k*" with *k* ≥ *K*.
+
 </div>
 <div class="proof">
+
 *Idea.* "The first word for which *P* proves that it needs a thousand bits" is again too short.
 
 1. Suppose that there is no such *K*. Then for each *n*, the list contains a statement "*C*(*x*) ≥ *k*" with *k* ≥ *n*.
 2. Let *W* be the language that reads a number *n* in binary, starts *P*, and waits for the first statement "*C*(*x*) ≥ *k*" with *k* ≥ *n*. Its result is this *x*.
-3. The statement is true, so *C*(*x*) ≥ *n*. But by Theorem 17.10, *C*(*x*) ≤ $\log_2 n + 1 + c$ for a constant *c*. For large *n*, this is a contradiction.
+3. The statement is true, so *C*(*x*) ≥ *n*. But by Theorem 17.10, *C*(*x*) ≤ $`\log_2 n + 1 + c`$ for a constant *c*. For large *n*, this is a contradiction.
+
 </div>
 
 Think about what this says. Choose any system of axioms for mathematics that a program can list and that proves only true statements. It has a number *K*. Now throw a coin *K* + 20 times. With a probability of more than 99.9999 percent, the result *x* has a complexity of at least *K*. So the statement "*C*(*x*) ≥ *K*" is true, and the system cannot prove it. True statements without a proof are not rare. You can produce them with a coin. In Chapter 18, we come back to this with the famous theorem of Kurt Gödel.
@@ -397,16 +443,20 @@ Think about what this says. Choose any system of axioms for mathematics that a p
 Incompressible strings are also a tool for proofs about quite different things. The pattern: if something were too simple, one could describe a random string with it, too briefly.
 
 <div class="thm" id="thm-17-14" data-status="proved" data-uses="17.10 17.11">
+
 **Theorem 17.14.** There are infinitely many prime numbers.
+
 </div>
 <div class="proof">
+
 *Idea.* With only finitely many primes, each number would have a very short description: the list of its exponents.
 
-1. Suppose there are only *k* primes, $p_1$ to $p_k$. Let *x* be a word with *m* bits and *C*(*x*) ≥ *m*, and let *N* be the number with the binary digits 1*x*. So $2^m \le N < 2^{m+1}$.
-2. Each number is a product of primes, so $N = p_1^{e_1} \cdots p_k^{e_k}$. Each $e_i$ is at most *m*, because $2^{e_i} \le N < 2^{m+1}$.
-3. Write each $e_i$ as a binary number with exactly $b = \lceil \log_2 (m+1) \rceil$ digits, and all of them one after the other. This is a word with *kb* bits.
+1. Suppose there are only *k* primes, $`p_1`$ to $`p_k`$. Let *x* be a word with *m* bits and *C*(*x*) ≥ *m*, and let *N* be the number with the binary digits 1*x*. So $`2^m \le N \lt 2^{m+1}`$.
+2. Each number is a product of primes, so $`N = p_1^{e_1} \cdots p_k^{e_k}`$. Each $`e_i`$ is at most *m*, because $`2^{e_i} \le N \lt 2^{m+1}`$.
+3. Write each $`e_i`$ as a binary number with exactly $`b = \lceil \log_2 (m+1) \rceil`$ digits, and all of them one after the other. This is a word with *kb* bits.
 4. A program that knows the *k* primes can get *x* from this word: it divides the length by *k*, cuts the word into the *k* exponents, multiplies, and takes away the first digit 1.
-5. So *C*(*x*) ≤ *k* · $\lceil \log_2 (m+1) \rceil$ + *c*, where *k* and *c* do not depend on *m*. For large *m*, this is less than *m*. Contradiction.
+5. So *C*(*x*) ≤ *k* · $`\lceil \log_2 (m+1) \rceil`$ + *c*, where *k* and *c* do not depend on *m*. For large *m*, this is less than *m*. Contradiction.
+
 </div>
 
 There are shorter proofs of this very old theorem. But this one also tells us something about *how many* primes there are: among the numbers up to *N*, there must be at least about log *N* / log log *N*. (The truth is much more, about *N* / ln *N*.)

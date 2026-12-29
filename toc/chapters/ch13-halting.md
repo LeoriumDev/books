@@ -1,6 +1,6 @@
 # Chapter 13. The universal machine and the halting problem
 
-A Turing machine is made for one task. The machine for adding 1 cannot recognize $a^nb^nc^n$. For another task, you need another machine. Your computer is different: it is one machine, and it does whatever its program says.
+A Turing machine is made for one task. The machine for adding 1 cannot recognize $`a^nb^nc^n`$. For another task, you need another machine. Your computer is different: it is one machine, and it does whatever its program says.
 
 Turing saw in 1936 how this is possible. A machine can be written down as a text. And a text can be the input of a machine. So he built *one* machine that reads the text of any other machine and does what that one would do. This idea makes interpreters and software possible at all. But it has a second side. If machines can read texts of machines, then they can be asked questions about themselves. And then one can show: for some kinds of questions, no machine is right in every case.
 
@@ -19,17 +19,19 @@ You need Chapters 1, 2, 3, and 12.
 We want to give machines to machines. So we need a way to write any machine as a word over one fixed alphabet. The names of the states and symbols do not matter. Let us number them.
 
 <div class="thm" id="thm-13-1" data-status="definition" data-uses="12.1">
+
 **Definition 13.1 (code).** Take a Turing machine with one tape. We number its states: *start* is 0, *yes* is 1, *no* is 2, and the others get 3, 4, 5, ... We number its symbols: the blank is 0, the letters of the input alphabet are 1, 2, 3, ..., and then come the other symbols. All numbers are written in binary, without zeros at the front. (Zero itself is written 0.) We write the rule *q*, *s* → *t*, *r*, *D* as
 
 *q*,*s*:*t*,*r*,*D*;
 
 A **code** of the machine consists of its rules, one after the other, in any order. It is a word over the eight signs 0, 1, comma, colon, semicolon, L, R, S.
 
-Now let *c* be any word over these eight signs. If it is a code, let $M_c$ be its machine. If it is not (because it does not have this form, or has two rules for the same case, or a rule for *yes* or *no*), let $M_c$ be the machine without rules. As before, a missing rule means: go to *no*.
+Now let *c* be any word over these eight signs. If it is a code, let $`M_c`$ be its machine. If it is not (because it does not have this form, or has two rules for the same case, or a rule for *yes* or *no*), let $`M_c`$ be the machine without rules. As before, a missing rule means: go to *no*.
 
 An input is written as the list of the numbers of its letters, with commas. For any word *c* over the eight signs and any input *w*, the word *c*#*w* is the code of the **pair**.
 
 The code does not say which symbols are input letters. We agree that every number greater than 0 may appear in an input. If no rule mentions it, a rule is missing, and the machine goes to *no* when it sees it.
+
 </div>
 
 <figure>
@@ -44,33 +46,37 @@ There is one more thing to notice. A code is a word, so it can be an input itsel
 ### Check yourself
 
 1. What does the machine with the code `0,0:1,0,S;` do with the empty word? And with any other word?
-2. Is `0,1:0,1,R;0,1:1,1,S;` the code of a machine as in the first part of the definition? What is $M_c$?
+2. Is `0,1:0,1,R;0,1:1,1,S;` the code of a machine as in the first part of the definition? What is $`M_c`$?
 
 <details><summary>Answers</summary>
 
 1. On the empty word, the head sees the blank, number 0, and the machine goes to *yes* in one step. On any other word, there is no rule, so it goes to *no*.
-2. It has two rules for the same case. So it is not a code, and $M_c$ is the machine without rules, which always says no.
+2. It has two rules for the same case. So it is not a code, and $`M_c`$ is the machine without rules, which always says no.
 
 </details>
 
 ## 13.2 One machine for all
 
 <div class="thm" id="thm-13-2" data-status="proved" data-uses="12.2 12.3 12.4 13.1">
-**Theorem 13.2 (universal machine).** There is a Turing machine *U* with several tapes that does the following for every pair *c*#*w*. If $M_c$ accepts *w*, then *U* accepts. If $M_c$ rejects *w*, then *U* rejects. If $M_c$ runs forever on *w*, so does *U*.
 
-For each code *c* and each finite alphabet Σ, there is a constant *C* such that: if $M_c$ stops after *T* steps on a word *w* ∈ Σ\* with *n* letters, then *U* stops after at most *C* × (*n* + *T* + 1) steps.
+**Theorem 13.2 (universal machine).** There is a Turing machine *U* with several tapes that does the following for every pair *c*#*w*. If $`M_c`$ accepts *w*, then *U* accepts. If $`M_c`$ rejects *w*, then *U* rejects. If $`M_c`$ runs forever on *w*, so does *U*.
+
+For each code *c* and each finite alphabet Σ, there is a constant *C* such that: if $`M_c`$ stops after *T* steps on a word *w* ∈ Σ\* with *n* letters, then *U* stops after at most *C* × (*n* + *T* + 1) steps.
+
 </div>
 <div class="proof">
-*Idea.* Keep the code on one tape, the state on a second one, and the tape of $M_c$ on a third one. For each step, look for the right rule in the code.
 
-1. *Check.* *U* says no if the input does not have the form *c*#*w*, where *w* is a list of numbers greater than 0. Then it checks whether *c* is a code: each rule must have the right form, and for each two rules, it compares their cases. If something is wrong, it says no, as $M_c$ does.
-2. *Fields.* The numbers of the symbols have different lengths. So *U* finds the longest number that appears in *c* or *w*. Let it have *k* digits. The third tape is divided into fields with *k* digits each. One field stores one symbol of $M_c$, with zeros at the front if the number is shorter. So a field with *k* zeros is a blank. *U* writes *w* in this form. If *w* is empty, it writes one field with *k* zeros. It also writes *k* marks on a fourth tape. With them, it can measure a field, although *k* is not limited. It writes 0, the start state, on the second tape.
-3. *One step.* The head of the third tape stands on the first digit of the field where the head of $M_c$ is. *U* goes through the code from left to right. For each rule *q*,*s*:*t*,*r*,*D*; it compares *q* with the second tape and *s* with the field, without the zeros at the front. (A field with only zeros counts as 0.)
+*Idea.* Keep the code on one tape, the state on a second one, and the tape of $`M_c`$ on a third one. For each step, look for the right rule in the code.
+
+1. *Check.* *U* says no if the input does not have the form *c*#*w*, where *w* is a list of numbers greater than 0. Then it checks whether *c* is a code: each rule must have the right form, and for each two rules, it compares their cases. If something is wrong, it says no, as $`M_c`$ does.
+2. *Fields.* The numbers of the symbols have different lengths. So *U* finds the longest number that appears in *c* or *w*. Let it have *k* digits. The third tape is divided into fields with *k* digits each. One field stores one symbol of $`M_c`$, with zeros at the front if the number is shorter. So a field with *k* zeros is a blank. *U* writes *w* in this form. If *w* is empty, it writes one field with *k* zeros. It also writes *k* marks on a fourth tape. With them, it can measure a field, although *k* is not limited. It writes 0, the start state, on the second tape.
+3. *One step.* The head of the third tape stands on the first digit of the field where the head of $`M_c`$ is. *U* goes through the code from left to right. For each rule *q*,*s*:*t*,*r*,*D*; it compares *q* with the second tape and *s* with the field, without the zeros at the front. (A field with only zeros counts as 0.)
 4. If both are equal, *U* writes *t* on the second tape and *r* into the field, with zeros at the front. Then it moves the head on the third tape by one field to the left or right, or not at all, as *D* says. If this field was never used, its cells are blank, and *U* writes *k* zeros first.
 5. If *U* comes to # without finding a rule, the state becomes 2, that is, *no*.
 6. After each step, *U* looks at the second tape. If the state is 1, it stops in *yes*. If it is 2, it stops in *no*.
-7. By induction on the number of steps, the second and the third tape always describe the situation of $M_c$. So *U* gives the same answer, or runs forever, too.
-8. *Time.* Let *c* and Σ be fixed. Then *k* has a fixed upper bound. The preparation goes over *w* a fixed number of times, and it writes *k* digits for each letter. This takes at most a constant times (*n* + 1) steps. For each step of $M_c$, *U* reads the code once, and for each rule it compares at most a fixed number of digits. This is a constant number of steps, because *c* is fixed.
+7. By induction on the number of steps, the second and the third tape always describe the situation of $`M_c`$. So *U* gives the same answer, or runs forever, too.
+8. *Time.* Let *c* and Σ be fixed. Then *k* has a fixed upper bound. The preparation goes over *w* a fixed number of times, and it writes *k* digits for each letter. This takes at most a constant times (*n* + 1) steps. For each step of $`M_c`$, *U* reads the code once, and for each rule it compares at most a fixed number of digits. This is a constant number of steps, because *c* is fixed.
+
 </div>
 
 <figure>
@@ -84,12 +90,12 @@ You know such machines. An interpreter for Python is a program that reads the te
 
 ### Check yourself
 
-1. Why can *U* not simply store the state of $M_c$ in its own state?
-2. $M_c$ runs forever on *w*. Could we improve *U* so that it notices this and says so?
+1. Why can *U* not simply store the state of $`M_c`$ in its own state?
+2. $`M_c`$ runs forever on *w*. Could we improve *U* so that it notices this and says so?
 
 <details><summary>Answers</summary>
 
-1. *U* has a fixed number of states, and $M_c$ may have more. So *U* must write the number of the state on a tape.
+1. *U* has a fixed number of states, and $`M_c`$ may have more. So *U* must write the number of the state on a tape.
 2. Sometimes, for example if the same situation comes twice. The next section shows that no improvement works in every case.
 
 </details>
@@ -98,7 +104,7 @@ You know such machines. An interpreter for Python is a program that reads the te
 
 In Section 1.4, we proved the halting problem undecidable, for C programs. Now we can do it without any language. We use the same trick as Cantor did (Theorem 3.15): a table, and its diagonal.
 
-Write all machines $M_c$ below each other, and all words *c* in the head of the table. In each field, write whether $M_c$ accepts this word. Look at the diagonal: there, each machine gets its own code.
+Write all machines $`M_c`$ below each other, and all words *c* in the head of the table. In each field, write whether $`M_c`$ accepts this word. Look at the diagonal: there, each machine gets its own code.
 
 <figure>
 <img src="../figures/fig13-3.svg" width="680" alt="A table with five machines as rows and their five codes as columns. The diagonal says yes, no, yes, yes, no. The last row is the opposite: no, yes, no, no, yes.">
@@ -106,28 +112,36 @@ Write all machines $M_c$ below each other, and all words *c* in the head of the 
 </figure>
 
 <div class="thm" id="thm-13-3" data-status="proved" data-uses="12.4 13.1">
-**Theorem 13.3 (the diagonal).** Let DIAG be the set of all words *c* over the eight signs such that $M_c$ does *not* accept *c*. No Turing machine recognizes DIAG.
+
+**Theorem 13.3 (the diagonal).** Let DIAG be the set of all words *c* over the eight signs such that $`M_c`$ does *not* accept *c*. No Turing machine recognizes DIAG.
+
 </div>
 <div class="proof">
+
 *Idea.* A machine for DIAG would be one of the rows. But DIAG differs from each row on the diagonal.
 
-1. Suppose that a machine recognizes DIAG. By Theorem 12.4, we may assume that it has one tape. We number the eight letters of its input alphabet as we agreed, from 1 to 8. Let *d* be its code. So the machine is $M_d$.
-2. Is *d* in DIAG? Suppose it is. Then $M_d$ accepts *d*, because $M_d$ recognizes DIAG. But then *d* is not in DIAG, by the definition of DIAG.
-3. Suppose *d* is not in DIAG. Then $M_d$ does not accept *d*. But then *d* is in DIAG, by the definition.
+1. Suppose that a machine recognizes DIAG. By Theorem 12.4, we may assume that it has one tape. We number the eight letters of its input alphabet as we agreed, from 1 to 8. Let *d* be its code. So the machine is $`M_d`$.
+2. Is *d* in DIAG? Suppose it is. Then $`M_d`$ accepts *d*, because $`M_d`$ recognizes DIAG. But then *d* is not in DIAG, by the definition of DIAG.
+3. Suppose *d* is not in DIAG. Then $`M_d`$ does not accept *d*. But then *d* is in DIAG, by the definition.
 4. Both cases are impossible. So no machine recognizes DIAG.
+
 </div>
 
 DIAG looks artificial. But two questions that everyone would like to answer are at least as hard.
 
 <div class="thm" id="thm-13-4" data-status="proved" data-uses="12.4 13.1 13.2 13.3">
-**Theorem 13.4 (acceptance and halting).** Let ACCEPT be the set of all pairs *c*#*w* such that $M_c$ accepts *w*. Let HALT be the set of all pairs *c*#*w* such that $M_c$ stops on *w*. Both are recognizable, and both are undecidable.
+
+**Theorem 13.4 (acceptance and halting).** Let ACCEPT be the set of all pairs *c*#*w* such that $`M_c`$ accepts *w*. Let HALT be the set of all pairs *c*#*w* such that $`M_c`$ stops on *w*. Both are recognizable, and both are undecidable.
+
 </div>
 <div class="proof">
+
 *Idea.* Whoever could decide one of them could decide DIAG.
 
-1. *Recognizable.* The universal machine recognizes ACCEPT. Change *U* so that it says yes whenever the machine $M_c$ stops, in *yes* or in *no*. If *c* is not a code, $M_c$ has no rules and stops at once, so the changed machine says yes. It says no only if the input is not a pair. This machine recognizes HALT.
-2. *ACCEPT is undecidable.* Suppose that a machine *A* decides it. Build a new machine: for the input *c*, write *c*#, and behind it the numbers of the signs of *c*. Run *A* on this. Say yes if *A* says no, and no if *A* says yes. This always stops. It says yes if and only if $M_c$ does not accept *c*. So it decides DIAG, against Theorem 13.3.
+1. *Recognizable.* The universal machine recognizes ACCEPT. Change *U* so that it says yes whenever the machine $`M_c`$ stops, in *yes* or in *no*. If *c* is not a code, $`M_c`$ has no rules and stops at once, so the changed machine says yes. It says no only if the input is not a pair. This machine recognizes HALT.
+2. *ACCEPT is undecidable.* Suppose that a machine *A* decides it. Build a new machine: for the input *c*, write *c*#, and behind it the numbers of the signs of *c*. Run *A* on this. Say yes if *A* says no, and no if *A* says yes. This always stops. It says yes if and only if $`M_c`$ does not accept *c*. So it decides DIAG, against Theorem 13.3.
 3. *HALT is undecidable.* Suppose that a machine *H* decides it. Then this machine decides ACCEPT: for the input *c*#*w*, run *H*. If it says no, say no: a machine that does not stop does not accept. If it says yes, run *U* on *c*#*w*. This stops, and we give its answer. This contradicts step 2.
+
 </div>
 
 What have we gained over Chapter 1? There, one could still hope for a better language. Now, by Chapter 12, the theorem holds for RAM programs and for machines with many tapes or with guesses, too. If the Church-Turing thesis is right, it holds for every method that one can carry out step by step.
@@ -151,9 +165,12 @@ What have we gained over Chapter 1? There, one could still hope for a better lan
 A machine that recognizes a language gives half an answer: it finds every "yes", but it may be silent for "no". What if we also have a machine that finds every "no"?
 
 <div class="thm" id="thm-13-5" data-status="proved" data-uses="12.2 12.3 12.4">
+
 **Theorem 13.5 (both sides).** A language *L* is decidable if and only if both *L* and its complement are recognizable.
+
 </div>
 <div class="proof">
+
 *Idea.* Run both machines at the same time. One of them will answer.
 
 1. Suppose *L* is decidable. The machine that decides *L* also recognizes it. Exchange *yes* and *no*: the new machine decides the complement, because the old one always stops. So the complement is recognizable, too.
@@ -161,6 +178,7 @@ A machine that recognizes a language gives half an answer: it finds every "yes",
 3. If *A* comes to *yes*, the new machine says yes. If *B* comes to *yes*, it says no.
 4. Each word is in *L* or in its complement. So *A* or *B* accepts it, after finitely many steps. So the new machine always stops. Its answer is right, because *A* accepts only words of *L*, and *B* accepts only words of the complement.
 5. By Theorem 12.4, one tape is enough.
+
 </div>
 
 It is important that we take turns. If we ran *A* first and *B* afterward, we would never come to *B* when *A* runs forever.
@@ -173,15 +191,19 @@ It is important that we take turns. If we ran *A* first and *B* afterward, we wo
 So we can say something about languages that no machine even recognizes. The complement of HALT is one of them. For HALT is recognizable. If its complement were recognizable, too, then HALT would be decidable, by Theorem 13.5. But it is not. In words: we can find out that a program *stops*, by waiting. But no method finds all programs that run *forever* without also naming some that stop.
 
 <div class="thm" id="thm-13-6" data-status="proved" data-uses="12.4 13.4 13.5">
+
 **Theorem 13.6 (combining).** (a) If *K* and *L* are decidable, so are *K* ∪ *L*, *K* ∩ *L*, and the complement of *L*. (b) If *K* and *L* are recognizable, so are *K* ∪ *L* and *K* ∩ *L*. But the complement of a recognizable language may be not recognizable.
+
 </div>
 <div class="proof">
+
 *Idea.* Run one machine after the other where this is safe, and take turns where it is not.
 
 1. *(a)* Save a copy of the input. Run both machines, one after the other. Both stop. Then combine the answers with "or" or "and". For the complement, exchange *yes* and *no*.
 2. *(b), intersection.* Run the machine for *K*, and if it says yes, run the one for *L* on a saved copy of the input. A word in both is accepted by both. For other words, we never come to a second yes.
 3. *(b), union.* Take turns, as in the proof of Theorem 13.5, and say yes if one of the machines says yes. If both have stopped in *no*, say no.
 4. *(b), complement.* HALT is recognizable (Theorem 13.4). Its complement is not, as we have just seen.
+
 </div>
 
 <figure>
@@ -206,20 +228,26 @@ So we can say something about languages that no machine even recognizes. The com
 There is another way to look at recognizable languages. Imagine a machine without input that prints words, one after the other, perhaps without end.
 
 <div class="thm" id="thm-13-7" data-status="definition" data-uses="12.3">
+
 **Definition 13.7 (enumerator).** An **enumerator** is a Turing machine with several tapes that begins with empty tapes. One of its tapes is for the output: the machine only writes there, from left to right, and it puts the sign # behind each word. The words that are followed by # at some time form the language that it **enumerates**. A word may appear more than once, and the machine may run forever.
+
 </div>
 
 <div class="thm" id="thm-13-8" data-status="proved" data-uses="3.14 12.2 12.4 13.7">
+
 **Theorem 13.8 (recognizing and listing).** A language is recognizable if and only if some enumerator enumerates it.
+
 </div>
 <div class="proof">
+
 *Idea.* To recognize a word, wait until it appears in the list. To make the list, run the recognizer on more and more words, for more and more steps.
 
 1. *From a list to a recognizer.* Let *E* enumerate *L*. For the input *w*, a machine runs *E* on its other tapes. Each time *E* finishes a word, the machine compares it with *w*. If they are equal, it says yes. If *E* stops, it says no. If *w* is in *L*, it will appear. If not, it never appears, and the machine never says yes.
-2. *From a recognizer to a list.* Let *M* recognize *L*. Put all words over Σ in the order of Theorem 3.14: short ones first, and words of the same length by the alphabet. Call them $w_1, w_2, w_3, \ldots$
-3. The enumerator works in rounds. In round *n* = 1, 2, 3, ..., it runs *M* on each of the words $w_1, \ldots, w_n$, from the beginning, for *n* steps. If *M* accepts one of them within these *n* steps, it prints this word.
+2. *From a recognizer to a list.* Let *M* recognize *L*. Put all words over Σ in the order of Theorem 3.14: short ones first, and words of the same length by the alphabet. Call them $`w_1, w_2, w_3, \ldots`$
+3. The enumerator works in rounds. In round *n* = 1, 2, 3, ..., it runs *M* on each of the words $`w_1, \ldots, w_n`$, from the beginning, for *n* steps. If *M* accepts one of them within these *n* steps, it prints this word.
 4. Each round is finite, because it has *n* words and *n* steps for each. So each round begins at some time.
-5. It prints only words of *L*. And if $w_i$ is in *L*, then *M* accepts it after some number *s* of steps. In round *n* = max(*i*, *s*), the word $w_i$ is printed.
+5. It prints only words of *L*. And if $`w_i`$ is in *L*, then *M* accepts it after some number *s* of steps. In round *n* = max(*i*, *s*), the word $`w_i`$ is printed.
+
 </div>
 
 <figure>
@@ -232,26 +260,30 @@ This technique is called **dovetailing**: many endless jobs share one worker, an
 There is a third description, and you will meet its little sister, the class NP, in Chapter 20.
 
 <div class="thm" id="thm-13-9" data-status="proved" data-uses="12.2 12.4">
+
 **Theorem 13.9 (evidence).** A language *L* over Σ is recognizable if and only if there is a decidable language *R* with this property: a word *w* ∈ Σ\* is in *L* if and only if there is a word *t* over {0, 1} such that *w*#*t* is in *R*. (The sign # is not in Σ.)
+
 </div>
 <div class="proof">
+
 *Idea.* The evidence is the number of steps after which the machine accepts.
 
 1. Suppose *M* recognizes *L*. Let *R* contain all words *w*#*t* such that *t* is a binary number and *M* accepts *w* after at most *t* steps. *R* is decidable: run *M* for *t* steps, and then stop. And *w* is in *L* if and only if some *t* is large enough.
 2. Now suppose *R* is decidable. For the input *w*, a machine goes through all words *t* over {0, 1}, short ones first, and checks whether *w*#*t* is in *R*. Each check stops. If it finds a *t*, it says yes. If there is one, it will be found.
+
 </div>
 
 So a language is recognizable if each of its words has *evidence* that a machine can check. (Textbooks such as [11] have this theorem as an exercise.) For "this program stops", the evidence is the number of steps. For "this statement has a proof", it is the proof. For "this program never stops", there cannot be such evidence in all cases, whatever you choose as evidence.
 
 ### Check yourself
 
-1. In step 3 of Theorem 13.8, what goes wrong if we run *M* on $w_1$ until it stops, then on $w_2$, and so on?
+1. In step 3 of Theorem 13.8, what goes wrong if we run *M* on $`w_1`$ until it stops, then on $`w_2`$, and so on?
 2. The enumerator prints some words very often. How could you avoid this?
 
 <details><summary>Answers</summary>
 
-1. If *M* runs forever on $w_1$, we never come to $w_2$.
-2. Keep a list of the words that were printed, and look there first. Or print $w_i$ only in the first round in which it is found: when *i* = *n*, or when *M* accepts in exactly step *n*.
+1. If *M* runs forever on $`w_1`$, we never come to $`w_2`$.
+2. Keep a list of the words that were printed, and look there first. Or print $`w_i`$ only in the first round in which it is found: when *i* = *n*, or when *M* accepts in exactly step *n*.
 
 </details>
 
@@ -260,15 +292,19 @@ So a language is recognizable if each of its words has *evidence* that a machine
 People still want tools that check programs. What can such a tool promise? It must be allowed to say "I do not know".
 
 <div class="thm" id="thm-13-10" data-status="proved" data-uses="12.2 13.1 13.4">
-**Theorem 13.10 (every checker has gaps).** Let a Turing machine *A* stop for every input. For each code *c*, it says "stops", "runs forever", or "unknown". Suppose it is never wrong about what $M_c$ does on the *empty* word. Then it says "unknown" for infinitely many codes *c*.
+
+**Theorem 13.10 (every checker has gaps).** Let a Turing machine *A* stop for every input. For each code *c*, it says "stops", "runs forever", or "unknown". Suppose it is never wrong about what $`M_c`$ does on the *empty* word. Then it says "unknown" for infinitely many codes *c*.
+
 </div>
 <div class="proof">
+
 *Idea.* First, move the input into the machine. Second, finitely many gaps could be filled by a table.
 
-1. *From a pair to a code.* Let *c*#*w* be a pair, *w* with *n* letters. We build a new code *c*′. Its machine begins with an empty tape. It writes the letters of *w* from right to left, with *n* new states. Then its head is on the first letter, and it goes on as $M_c$ does. For this, the old start state gets a new number, because 0 is now the start of the new machine. (If *c* is not a code, let *c*′ be the empty word. Otherwise, if *w* is empty, let *c*′ = *c*.) A Turing machine can do this rewriting.
-2. So the machine of *c*′ stops on the empty word if and only if $M_c$ stops on *w*.
+1. *From a pair to a code.* Let *c*#*w* be a pair, *w* with *n* letters. We build a new code *c*′. Its machine begins with an empty tape. It writes the letters of *w* from right to left, with *n* new states. Then its head is on the first letter, and it goes on as $`M_c`$ does. For this, the old start state gets a new number, because 0 is now the start of the new machine. (If *c* is not a code, let *c*′ be the empty word. Otherwise, if *w* is empty, let *c*′ = *c*.) A Turing machine can do this rewriting.
+2. So the machine of *c*′ stops on the empty word if and only if $`M_c`$ stops on *w*.
 3. Suppose that *A* says "unknown" for only finitely many codes. For each of them, there is a correct answer. We do not know how to find it, but it exists. So there is a finite table with these codes and their correct answers.
 4. Then this machine decides HALT: for *c*#*w*, calculate *c*′. If *c*′ is in the table, give the answer of the table. Otherwise, run *A* on *c*′, and give its answer. It always stops, and it is always right. This contradicts Theorem 13.4.
+
 </div>
 
 So you can improve a checker as often as you like. There will always be infinitely many cases left. But "infinitely many" does not mean "most", and it does not mean "the ones that you care about". In the lab, you write a checker for very small machines with two simple rules:
@@ -502,28 +538,28 @@ Allow 90 minutes, on paper. Questions 5, 6, 7, 9, and 10 are well-known exercise
 
 1. A machine has the code `0,1:11,1,R;0,10:0,10,R;11,1:0,1,R;11,10:11,10,R;11,0:1,0,S;`. Which words over the letters 1 and 2 does it accept? What does it do with 1,2,1,1, and after how many steps does it stop?
 2. How many words with exactly 10 signs are codes, in the sense of the first part of Definition 13.1? How many of their machines run forever on the empty word? Is there a shorter code whose machine runs forever on the empty word?
-3. *Find the mistake.* "It is decidable whether $M_c$ accepts *w* within *t* steps, if *t* is given. So ACCEPT is decidable: try *t* = 1, 2, 3, and so on."
+3. *Find the mistake.* "It is decidable whether $`M_c`$ accepts *w* within *t* steps, if *t* is given. So ACCEPT is decidable: try *t* = 1, 2, 3, and so on."
 4. *Find the mistake.* "To recognize *K* ∪ *L*, run the machine for *K*. If it says no, run the machine for *L*." Give a language *L* and a machine for *K* = {*a*} for which this method is wrong.
 5. An enumerator prints the words of an infinite language *L*, and each new word is longer than the one before, or has the same length and comes later in the alphabet. Prove that *L* is decidable. What about finite languages?
 6. Prove that every infinite recognizable language contains an infinite decidable language.
 7. Let *N* be the set of all words 0*x* with *x* in HALT and all words 1*x* with *x* not in HALT, where *x* is a word over the nine signs. Prove that neither *N* nor its complement is recognizable.
-8. Prove: it is decidable, for given *c*, *w*, and *t* ≥ 1, whether the head of $M_c$ visits more than *t* different cells when it runs on *w*. (A run may go on forever.)
+8. Prove: it is decidable, for given *c*, *w*, and *t* ≥ 1, whether the head of $`M_c`$ visits more than *t* different cells when it runs on *w*. (A run may go on forever.)
 9. A **decider** is a code whose machine stops on every word. Prove that no enumerator prints only deciders and, for each decidable language over the eight signs, at least one decider for it.
 10. A machine *M* recognizes a language that is not decidable. Prove that *M* runs forever on infinitely many words.
-11. Suppose there were a Turing machine that computes a function *g* with this property: if a machine $M_c$ stops on the empty word, then it stops after at most *g*(*n*) steps, where *n* is the length of *c*. Prove that this is impossible.
+11. Suppose there were a Turing machine that computes a function *g* with this property: if a machine $`M_c`$ stops on the empty word, then it stops after at most *g*(*n*) steps, where *n* is the length of *c*. Prove that this is impossible.
 12. *Find the mistake.* "HALT is undecidable. So there is a pair *c*#*w* for which no program can give the right answer."
 
 <details><summary>Answers</summary>
 
 1. State 0 means "an even number of 1 so far", and state 3 (that is 11) means "odd". At the blank, state 3 goes to *yes*. State 0 has no rule for the blank, so it goes to *no*. So it accepts the words with an odd number of the letter 1. The word 1,2,1,1 has three of them. The machine goes over four letters and then makes one more step: *yes* after 5 steps.
 2. One rule needs at least 10 signs: four numbers, one direction, and five signs between them. So a word with 10 signs is one rule with four numbers from {0, 1}. The first number cannot be 1, because there are no rules for *yes*. So there are 1 × 2 × 2 × 2 × 3 = 24 codes. To run forever on the empty word, the rule must be for the case 0,0, and it must stay in state 0. If it writes 0, the machine runs forever for L, R, and S. If it writes 1, it runs forever for L and R, but for S, it then sees 1, and there is no rule. So there are 5 machines. A shorter code can only be the empty word, and its machine always stops.
-3. The first sentence is true. But the method in the second one does not stop if $M_c$ never accepts *w*. So it recognizes ACCEPT, but it does not decide it.
+3. The first sentence is true. But the method in the second one does not stop if $`M_c`$ never accepts *w*. So it recognizes ACCEPT, but it does not decide it.
 4. The machine for *K* may run forever on words that are not in *K*. Then the machine for *L* is never started. For example, let the machine for {*a*} say yes for *a* and run forever on all other words, and let *L* = {*b*}. Then *b* is in *K* ∪ *L*, but the method never answers.
 5. For the input *w*, wait until the enumerator prints *w* or a word that comes later in this order. Because *L* is infinite and there are only finitely many words before *w*, this happens at some time. If it was *w*, say yes. If it was a later word, *w* will never come, so say no. A finite language is always decidable (Theorem 1.2), but by another machine. The method above could wait forever after the last word.
 6. Take an enumerator for the language. Build a new one: it prints the first word that it gets, and afterward it prints a word only if it is longer than all words that it has printed. Because the language is infinite, it contains words of any length, so there is always a next one. The new list is infinite, and its words become longer and longer. By question 5, its language is decidable. It is a part of the old one.
 7. Suppose *N* is recognizable. Then the complement of HALT is recognizable, too: for the input *x*, run the machine for *N* on 1*x*. But this is not the case (Section 13.4). Now suppose the complement of *N* is recognizable. The word 0*x* is in the complement of *N* if and only if *x* is not in HALT. So again the complement of HALT would be recognizable.
-8. Let *Q* contain 0, 1, 2, and all states in *c*. Let Γ contain 0 and all symbols in *c* or in *w*. Run $M_c$ on *w*, and count the visited cells. If there are more than *t*, say yes. If it stops, say no. The visited cells always lie next to each other. As long as there are at most *t* of them, a situation is given by the state, the place of the head among these cells, and their content. The other cells have not been changed. Look at the first *m* steps, and let *v* ≤ *t* be the number of cells visited so far. Then all situations so far are among |*Q*| × *v* × $|\Gamma|^v$ possible ones. If *m* is at least |*Q*| × *t* × $|\Gamma|^t$ and there are still at most *t* visited cells, then some situation has come twice, by the pigeonhole principle. Then the machine repeats itself forever and never visits another cell. So say no.
-9. Suppose there is such an enumerator, and let $d_1, d_2, d_3, \ldots$ be its list. (It is infinite, because there are infinitely many decidable languages.) Put the words over the eight signs in the usual order $w_1, w_2, \ldots$ Let *K* contain $w_i$ if and only if the machine of $d_i$ does *not* accept $w_i$. *K* is decidable: for the input *w*, find its number *i*, wait for the *i*-th word of the list, and run its machine on *w*. It stops, because it is a decider. Give the opposite answer. So some $d_i$ in the list decides *K*. But it is wrong for $w_i$, a contradiction. (This is the diagonal again. So the set of all deciders is not recognizable.)
+8. Let *Q* contain 0, 1, 2, and all states in *c*. Let Γ contain 0 and all symbols in *c* or in *w*. Run $`M_c`$ on *w*, and count the visited cells. If there are more than *t*, say yes. If it stops, say no. The visited cells always lie next to each other. As long as there are at most *t* of them, a situation is given by the state, the place of the head among these cells, and their content. The other cells have not been changed. Look at the first *m* steps, and let *v* ≤ *t* be the number of cells visited so far. Then all situations so far are among |*Q*| × *v* × $`|\Gamma|^v`$ possible ones. If *m* is at least |*Q*| × *t* × $`|\Gamma|^t`$ and there are still at most *t* visited cells, then some situation has come twice, by the pigeonhole principle. Then the machine repeats itself forever and never visits another cell. So say no.
+9. Suppose there is such an enumerator, and let $`d_1, d_2, d_3, \ldots`$ be its list. (It is infinite, because there are infinitely many decidable languages.) Put the words over the eight signs in the usual order $`w_1, w_2, \ldots`$ Let *K* contain $`w_i`$ if and only if the machine of $`d_i`$ does *not* accept $`w_i`$. *K* is decidable: for the input *w*, find its number *i*, wait for the *i*-th word of the list, and run its machine on *w*. It stops, because it is a decider. Give the opposite answer. So some $`d_i`$ in the list decides *K*. But it is wrong for $`w_i`$, a contradiction. (This is the diagonal again. So the set of all deciders is not recognizable.)
 10. Suppose *M* runs forever on only finitely many words. Put them into a table. A new machine first looks into the table. If the word is there, it says no. Otherwise, it runs *M*, which stops. So the new machine decides the language, a contradiction.
 11. With *g*, we could decide HALT: for *c*#*w*, calculate *c*′ as in the proof of Theorem 13.10. Calculate *g* for the length of *c*′, and run the machine of *c*′ on the empty word for so many steps. If it has not stopped by then, it never stops. So we always get the right answer, and this contradicts Theorem 13.4. So no function that a machine can compute is an upper bound for the longest runs.
 12. For each single pair, one of two very short programs is right: the one that always says "yes", or the one that always says "no". We may not know which one, but it exists. "Undecidable" means that no single program is right for *all* pairs.

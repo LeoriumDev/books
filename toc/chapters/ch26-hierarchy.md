@@ -2,7 +2,7 @@
 
 You have written a formula with 400 signs. Is there a shorter one that always gives the same result?
 
-Is this question in NP? Let us try. A friend gives you a formula with 200 signs. You can read it quickly. But how do you check that it gives the same result for *all* values? For 60 variables, there are $2^{60}$ possibilities. So the shorter formula alone is no certificate. The question has two parts, and they are different: *there is* a formula such that *for all* values, something is true.
+Is this question in NP? Let us try. A friend gives you a formula with 200 signs. You can read it quickly. But how do you check that it gives the same result for *all* values? For 60 variables, there are $`2^{60}`$ possibilities. So the shorter formula alone is no certificate. The question has two parts, and they are different: *there is* a formula such that *for all* values, something is true.
 
 This chapter is about questions with "there is" and "for all" one after the other. They form a tower between NP and PSPACE. We will see that the tower stands or falls as a whole, that tools solve such questions with two solvers that talk to each other, and that the tower has a simple description as a kind of machine. At the end, these ideas answer a question that is still open since Chapter 20: why can we not prove P ≠ NP in the same way as we proved that the halting problem is undecidable?
 
@@ -21,24 +21,26 @@ You need Chapters 14, 20, 22, and 25.
 In the definition of NP, there is one certificate. Now there are several, and they are chosen in turn: the first one by a friend, who wants the answer "yes", the second one by an enemy, who wants "no", and so on.
 
 <div class="thm" id="thm-26-1" data-status="definition" data-uses="19.7">
-**Definition 26.1 (levels).** Let *k* ≥ 1. A language *L* is in $\Sigma_k^P$ if there are a language *R* in P and a polynomial *p*, whose coefficients are whole numbers ≥ 0, such that for each word *w*:
+
+**Definition 26.1 (levels).** Let *k* ≥ 1. A language *L* is in $`\Sigma_k^P`$ if there are a language *R* in P and a polynomial *p*, whose coefficients are whole numbers ≥ 0, such that for each word *w*:
 
 ```math
 w \in L \quad\text{if and only if}\quad \exists t_1\ \forall t_2\ \exists t_3\ \dots\ Q\,t_k:\ \ w\#t_1\#t_2\#\dots\#t_k \in R.
 ```
 
-Here each $t_i$ is a word over {0, 1} with exactly *p*(|*w*|) letters. The **quantifiers** ∃ and ∀ alternate, so *Q* is ∃ if *k* is odd, and ∀ if *k* is even. The sign # is not in the alphabet of *L*.
+Here each $`t_i`$ is a word over {0, 1} with exactly *p*(|*w*|) letters. The **quantifiers** ∃ and ∀ alternate, so *Q* is ∃ if *k* is odd, and ∀ if *k* is even. The sign # is not in the alphabet of *L*.
 
-$\Pi_k^P$ is the same, but the first quantifier is ∀: $\forall t_1\ \exists t_2 \dots$ The **polynomial hierarchy PH** is the union of all these classes.
+$`\Pi_k^P`$ is the same, but the first quantifier is ∀: $`\forall t_1\ \exists t_2 \dots`$ The **polynomial hierarchy PH** is the union of all these classes.
+
 </div>
 
 Σ and Π are only names here. This Σ has nothing to do with an alphabet. (Σ reminds of a sum, "or", and Π of a product, "and".) We say **level** *k* for both classes with the number *k*.
 
 Four examples:
 
-- **Shorter formula.** Given are a formula *F* and a number *k*. Is there a formula *G* with at most *k* signs such that *F* and *G* have the same value for all values of the variables? This is in $\Sigma_2^P$: $t_1$ describes *G*, and $t_2$ gives values. (If *k* is at least the length of *F*, the answer is yes. So we need only a *G* that is shorter than *F*.)
+- **Shorter formula.** Given are a formula *F* and a number *k*. Is there a formula *G* with at most *k* signs such that *F* and *G* have the same value for all values of the variables? This is in $`\Sigma_2^P`$: $`t_1`$ describes *G*, and $`t_2`$ gives values. (If *k* is at least the length of *F*, the answer is yes. So we need only a *G* that is shorter than *F*.)
 - **A safe setting.** A system has switches *x*, which we may set, and inputs *y*, which come from outside. Is there a setting such that no input leads to an error? If one can test fast whether *x* and *y* lead to an error, this has the form ∃*x* ∀*y*.
-- **Winning with the second move.** In a game, each move sets many switches at once. Is there a move for me such that for each move of the other player, I have a move that wins? Suppose that moves have at most polynomial length, and that one can test fast whether a move is allowed and whether I have won. (If the other player makes a move that is not allowed, I win.) Then this is ∃∀∃, so it is in $\Sigma_3^P$. (In a game such as chess, there are only a few possible moves in each position. Then one can try all courses of three moves in polynomial time, and the question is in P.)
+- **Winning with the second move.** In a game, each move sets many switches at once. Is there a move for me such that for each move of the other player, I have a move that wins? Suppose that moves have at most polynomial length, and that one can test fast whether a move is allowed and whether I have won. (If the other player makes a move that is not allowed, I win.) Then this is ∃∀∃, so it is in $`\Sigma_3^P`$. (In a game such as chess, there are only a few possible moves in each position. Then one can try all courses of three moves in polynomial time, and the question is in P.)
 - **The largest clique has exactly** *k* **vertices.** There is a clique with *k* vertices, and all sets of *k* + 1 vertices are no cliques. The two parts do not depend on each other. So we may write ∃∀ or ∀∃, and the question is in both classes of level 2.
 
 <figure>
@@ -47,47 +49,57 @@ Four examples:
 </figure>
 
 <div class="thm" id="thm-26-2" data-status="proved" data-uses="19.7 20.1 20.4 22.1 25.1 26.1">
+
 **Theorem 26.2 (first facts).** Let *k* ≥ 1.
 
-(a) $\Sigma_1^P$ = NP and $\Pi_1^P$ = coNP. *L* is in $\Sigma_k^P$ if and only if the complement of *L* is in $\Pi_k^P$.
+(a) $`\Sigma_1^P`$ = NP and $`\Pi_1^P`$ = coNP. *L* is in $`\Sigma_k^P`$ if and only if the complement of *L* is in $`\Pi_k^P`$.
 
-(b) $\Sigma_k^P$ and $\Pi_k^P$ are both parts of $\Sigma_{k+1}^P$ and of $\Pi_{k+1}^P$.
+(b) $`\Sigma_k^P`$ and $`\Pi_k^P`$ are both parts of $`\Sigma_{k+1}^P`$ and of $`\Pi_{k+1}^P`$.
 
 (c) PH ⊆ PSPACE.
 
-(d) If *L* ≤ₚ *K* and *K* is in $\Sigma_k^P$, then *L* is in $\Sigma_k^P$. The same is true for $\Pi_k^P$.
+(d) If *L* ≤ₚ *K* and *K* is in $`\Sigma_k^P`$, then *L* is in $`\Sigma_k^P`$. The same is true for $`\Pi_k^P`$.
+
 </div>
 <div class="proof">
-1. *(a) Exact lengths.* In Definition 20.1, a certificate has *at most* *p*(|*w*|) letters. Here, it has *exactly* that many. Let *L* be in NP, with *R* and *p*. We fill each certificate *t* up to *p*(|*w*|) + 1 letters: *t*10...0. A new check takes away all letters 0 at the end and one letter 1, and then uses *R*. (If there is no 1, it says no.) So *L* is in $\Sigma_1^P$. In the other direction, a check can count the letters and say no if the number is not exactly *p*(|*w*|).
-2. *Complements.* The opposite of "∃$t_1$ ∀$t_2$ ...: *S*" is "∀$t_1$ ∃$t_2$ ...: not *S*". And the complement of *R* is also in P. With *k* = 1, this also gives $\Pi_1^P$ = coNP.
+
+1. *(a) Exact lengths.* In Definition 20.1, a certificate has *at most* *p*(|*w*|) letters. Here, it has *exactly* that many. Let *L* be in NP, with *R* and *p*. We fill each certificate *t* up to *p*(|*w*|) + 1 letters: *t*10...0. A new check takes away all letters 0 at the end and one letter 1, and then uses *R*. (If there is no 1, it says no.) So *L* is in $`\Sigma_1^P`$. In the other direction, a check can count the letters and say no if the number is not exactly *p*(|*w*|).
+2. *Complements.* The opposite of "∃$`t_1`$ ∀$`t_2`$ ...: *S*" is "∀$`t_1`$ ∃$`t_2`$ ...: not *S*". And the complement of *R* is also in P. With *k* = 1, this also gives $`\Pi_1^P`$ = coNP.
 3. *(b)* Add one more certificate, and let the check ignore it. If it is added at the end, one gets the next level with the same first quantifier. If it is added at the front, one gets the next level with the other first quantifier.
-4. *(c)* Go through all possibilities with a recursion. For ∃$t_i$, try all words $t_i$ one after the other in the same cells, and combine the results with "or". For ∀, use "and". There are *k* levels, and each stores one word $t_i$ and one bit. At the end, check whether the word is in *R*. All this needs polynomial space.
-5. *(d)* Let *f* be the translation. *w* is in *L* if and only if $\exists t_1 \forall t_2 \dots$: *f*(*w*)#$t_1$#...#$t_k$ ∈ *R*, where the $t_i$ have *p*(|*f*(*w*)|) letters. This number can be different for two words *w* of the same length. But it is at most *q*(|*w*|) for some polynomial *q*. So take words with *q*(|*w*|) letters. The new check calculates *f*(*w*), uses only the first *p*(|*f*(*w*)|) letters of each $t_i$, and ignores the rest.
+4. *(c)* Go through all possibilities with a recursion. For ∃$`t_i`$, try all words $`t_i`$ one after the other in the same cells, and combine the results with "or". For ∀, use "and". There are *k* levels, and each stores one word $`t_i`$ and one bit. At the end, check whether the word is in *R*. All this needs polynomial space.
+5. *(d)* Let *f* be the translation. *w* is in *L* if and only if $`\exists t_1 \forall t_2 \dots`$: *f*(*w*)#$`t_1`$#...#$`t_k`$ ∈ *R*, where the $`t_i`$ have *p*(|*f*(*w*)|) letters. This number can be different for two words *w* of the same length. But it is at most *q*(|*w*|) for some polynomial *q*. So take words with *q*(|*w*|) letters. The new check calculates *f*(*w*), uses only the first *p*(|*f*(*w*)|) letters of each $`t_i`$, and ignores the rest.
+
 </div>
 
 The trick at the end of step 5 will come again and again: a certificate may be longer than necessary, if the check ignores the rest.
 
-Which problems are the hardest ones of a level? The quantified formulas of Chapter 25 give the answer. In TQBF, ∃ and ∀ can change as often as they like. Now we limit this. Let **QSAT**$_k$ be the set of all true formulas of the form
+Which problems are the hardest ones of a level? The quantified formulas of Chapter 25 give the answer. In TQBF, ∃ and ∀ can change as often as they like. Now we limit this. Let **QSAT**$`_k`$ be the set of all true formulas of the form
 
-$$\exists X_1\ \forall X_2\ \exists X_3\ \dots\ Q X_k\ \ \varphi,$$
+```math
+\exists X_1\ \forall X_2\ \exists X_3\ \dots\ Q X_k\ \ \varphi,
+```
 
-where each $X_i$ is a list of variables (it may be empty), each variable stands in only one place of these lists, and φ is built from these variables with "and", "or", and "not". In φ, a variable may appear as often as one likes.
+where each $`X_i`$ is a list of variables (it may be empty), each variable stands in only one place of these lists, and φ is built from these variables with "and", "or", and "not". In φ, a variable may appear as often as one likes.
 
 <div class="thm" id="thm-26-3" data-status="proved" data-uses="19.8 20.4 20.9 26.1">
-**Theorem 26.3 (complete problems).** QSAT$_k$ is in $\Sigma_k^P$, and *L* ≤ₚ QSAT$_k$ for each *L* in $\Sigma_k^P$.
+
+**Theorem 26.3 (complete problems).** QSAT$`_k`$ is in $`\Sigma_k^P`$, and *L* ≤ₚ QSAT$`_k`$ for each *L* in $`\Sigma_k^P`$.
+
 </div>
 <div class="proof">
+
 *Idea.* Write down the run of the check as in the proof of Cook and Levin. The formula has additional variables for the run. If the certificates are fixed, these variables have only one right value. So we may use ∃ or ∀ for them, whichever stands at the end.
 
-1. *QSAT$_k$ is in $\Sigma_k^P$.* The word $t_i$ gives the values of the variables in $X_i$. The formula has at most *n* variables, if it has *n* signs, so *p*(*n*) = *n* letters are enough. The rest is ignored. The check says no if the input does not have the right form. Otherwise, it calculates the value of φ.
-2. *Hard.* Let *L* be in $\Sigma_k^P$, with *R* and *p*. Let *w* have *n* letters. By Theorem 19.8, a machine *V* with one tape decides *R* in polynomial time. All words *w*#$t_1$#...#$t_k$ for this *w* have the same length, and the signs # stand at the same places. So for some *T*, which is polynomial in *n*, *V* stops after at most *T* steps for all of them. We choose *T* at least as large as the length of these words.
-3. Take the clauses 1 to 4 from the proof of Theorem 20.9 for *V* and *T* steps, with one change in the clauses 2: the cells of the $t_i$ contain 0 or 1, and never a blank. All other cells have fixed symbols at the beginning. Let *B* be the formula that says that all these clauses are true.
-4. Let $X_i$ consist of the variables *cell*[0, *j*, 1] for the cells *j* of $t_i$. So $X_i$ describes $t_i$. Let *Z* be the list of all other variables.
-5. As in the steps 10 to 12 of that proof: for each choice of $t_1, \dots, t_k$, there is exactly one choice of *Z* for which *B* is true, and this is the run of *V*. Let *yes* be the variable *state*[*T*, *yes*]. So these three statements are equivalent: *V* accepts *w*#$t_1$#...#$t_k$; ∃*Z* (*B* and *yes*); ∀*Z* (not *B*, or *yes*).
-6. If *k* is odd, the last quantifier is ∃. Use the second statement, and put *Z* into the last list: ∃($X_k$, *Z*). If *k* is even, the last quantifier is ∀. Use the third statement: ∀($X_k$, *Z*). In both cases, the formula is true if and only if *w* is in *L*. It has polynomial length, and one can write it in polynomial time, as in step 14 of that proof.
+1. *QSAT$`_k`$ is in $`\Sigma_k^P`$.* The word $`t_i`$ gives the values of the variables in $`X_i`$. The formula has at most *n* variables, if it has *n* signs, so *p*(*n*) = *n* letters are enough. The rest is ignored. The check says no if the input does not have the right form. Otherwise, it calculates the value of φ.
+2. *Hard.* Let *L* be in $`\Sigma_k^P`$, with *R* and *p*. Let *w* have *n* letters. By Theorem 19.8, a machine *V* with one tape decides *R* in polynomial time. All words *w*#$`t_1`$#...#$`t_k`$ for this *w* have the same length, and the signs # stand at the same places. So for some *T*, which is polynomial in *n*, *V* stops after at most *T* steps for all of them. We choose *T* at least as large as the length of these words.
+3. Take the clauses 1 to 4 from the proof of Theorem 20.9 for *V* and *T* steps, with one change in the clauses 2: the cells of the $`t_i`$ contain 0 or 1, and never a blank. All other cells have fixed symbols at the beginning. Let *B* be the formula that says that all these clauses are true.
+4. Let $`X_i`$ consist of the variables *cell*[0, *j*, 1] for the cells *j* of $`t_i`$. So $`X_i`$ describes $`t_i`$. Let *Z* be the list of all other variables.
+5. As in the steps 10 to 12 of that proof: for each choice of $`t_1, \dots, t_k`$, there is exactly one choice of *Z* for which *B* is true, and this is the run of *V*. Let *yes* be the variable *state*[*T*, *yes*]. So these three statements are equivalent: *V* accepts *w*#$`t_1`$#...#$`t_k`$; ∃*Z* (*B* and *yes*); ∀*Z* (not *B*, or *yes*).
+6. If *k* is odd, the last quantifier is ∃. Use the second statement, and put *Z* into the last list: ∃($`X_k`$, *Z*). If *k* is even, the last quantifier is ∀. Use the third statement: ∀($`X_k`$, *Z*). In both cases, the formula is true if and only if *w* is in *L*. It has polynomial length, and one can write it in polynomial time, as in step 14 of that proof.
+
 </div>
 
-So QSAT$_1$ is a version of SAT, and with each new change between ∃ and ∀, we go up one level.
+So QSAT$`_1`$ is a version of SAT, and with each new change between ∃ and ∀, we go up one level.
 
 ### Check yourself
 
@@ -97,7 +109,7 @@ So QSAT$_1$ is a version of SAT, and with each new change between ∃ and ∀, w
 
 <details><summary>Answers</summary>
 
-1. (a) ∀, so $\Pi_1^P$ = coNP. (b) There are *x* and *y* such that φ(*x*, *y*) is true, and for all *y*′ ≠ *y*, φ(*x*, *y*′) is false. This is ∃∀, so $\Sigma_2^P$.
+1. (a) ∀, so $`\Pi_1^P`$ = coNP. (b) There are *x* and *y* such that φ(*x*, *y*) is true, and for all *y*′ ≠ *y*, φ(*x*, *y*′) is false. This is ∃∀, so $`\Sigma_2^P`$.
 2. Both are true: choose *x* = 1.
 3. ∀ values ∃*G* is a much weaker statement: *G* could be a different formula for each choice of values. Take *F* = *x* ∧ *y* and *k* = 1. For each choice of values, one of the formulas *x* and *y* has the same value as *F*. But no formula with one sign has it for all values: such a formula uses at most one variable, and *F* depends on both.
 
@@ -108,20 +120,24 @@ So QSAT$_1$ is a version of SAT, and with each new change between ∃ and ∀, w
 Nobody knows whether the levels are different. But if two neighbors are equal, we know a lot.
 
 <div class="thm" id="thm-26-4" data-status="proved" data-uses="20.1 25.7 26.1 26.2">
-**Theorem 26.4 (falling down).** (a) If $\Sigma_k^P = \Pi_k^P$ for some *k* ≥ 1, then PH = $\Sigma_k^P$.
+
+**Theorem 26.4 (falling down).** (a) If $`\Sigma_k^P = \Pi_k^P`$ for some *k* ≥ 1, then PH = $`\Sigma_k^P`$.
 
 (b) If P = NP, then PH = P.
 
-(c) If some language *K* in PH has the property that *L* ≤ₚ *K* for each *L* in PH, then PH = $\Sigma_k^P$ for some *k*. In particular, this is so if PH = PSPACE.
+(c) If some language *K* in PH has the property that *L* ≤ₚ *K* for each *L* in PH, then PH = $`\Sigma_k^P`$ for some *k*. In particular, this is so if PH = PSPACE.
+
 </div>
 <div class="proof">
-1. *(a)* We show that $\Sigma_{k+1}^P$ ⊆ $\Sigma_k^P$. Let *L* be in $\Sigma_{k+1}^P$, with *R* and *p*. Let *K* be the set of all words *w*#$t_1$ such that $t_1$ has *p*(|*w*|) letters and $\forall t_2\ \exists t_3 \dots$: *w*#$t_1$#...#$t_{k+1}$ ∈ *R*. So *w* is in *L* if and only if there is a $t_1$ with *w*#$t_1$ ∈ *K*.
-2. *K* is in $\Pi_k^P$, if we use another sign § between the certificates: there are *k* quantifiers left, and the first one is ∀. (The lengths of the certificates should be a polynomial in the length of *w*#$t_1$. Take *p*(|*w*#$t_1$|) letters, and ignore the rest, as in Theorem 26.2.)
-3. By our assumption, *K* is in $\Sigma_k^P$, too. So there are *R*′ and *p*′ such that *w*#$t_1$ ∈ *K* if and only if $\exists s_1\ \forall s_2 \dots$: *w*#$t_1$§$s_1$§...§$s_k$ ∈ *R*′. (We need § because the words of *K* contain #.)
-4. So *w* is in *L* if and only if $\exists t_1\ \exists s_1\ \forall s_2 \dots$: *w*#$t_1$§$s_1$§...§$s_k$ ∈ *R*′. Two quantifiers ∃ side by side are like one: take one word that consists of $t_1$ and $s_1$. All lengths depend only on |*w*|. (If the other words are shorter than this one, fill them up, and ignore the rest.) So *L* is in $\Sigma_k^P$.
-5. With steps 1 to 4 and Theorem 26.2(b), $\Sigma_{k+1}^P = \Sigma_k^P$. The complements give $\Pi_{k+1}^P = \Pi_k^P$. So $\Sigma_{k+1}^P = \Pi_{k+1}^P$, and all of them are equal to $\Sigma_k^P$. Repeat the argument for *k* + 1, *k* + 2, and so on. By induction, all higher levels are equal to $\Sigma_k^P$.
+
+1. *(a)* We show that $`\Sigma_{k+1}^P`$ ⊆ $`\Sigma_k^P`$. Let *L* be in $`\Sigma_{k+1}^P`$, with *R* and *p*. Let *K* be the set of all words *w*#$`t_1`$ such that $`t_1`$ has *p*(|*w*|) letters and $`\forall t_2\ \exists t_3 \dots`$: *w*#$`t_1`$#...#$`t_{k+1}`$ ∈ *R*. So *w* is in *L* if and only if there is a $`t_1`$ with *w*#$`t_1`$ ∈ *K*.
+2. *K* is in $`\Pi_k^P`$, if we use another sign § between the certificates: there are *k* quantifiers left, and the first one is ∀. (The lengths of the certificates should be a polynomial in the length of *w*#$`t_1`$. Take *p*(|*w*#$`t_1`$|) letters, and ignore the rest, as in Theorem 26.2.)
+3. By our assumption, *K* is in $`\Sigma_k^P`$, too. So there are *R*′ and *p*′ such that *w*#$`t_1`$ ∈ *K* if and only if $`\exists s_1\ \forall s_2 \dots`$: *w*#$`t_1`$§$`s_1`$§...§$`s_k`$ ∈ *R*′. (We need § because the words of *K* contain #.)
+4. So *w* is in *L* if and only if $`\exists t_1\ \exists s_1\ \forall s_2 \dots`$: *w*#$`t_1`$§$`s_1`$§...§$`s_k`$ ∈ *R*′. Two quantifiers ∃ side by side are like one: take one word that consists of $`t_1`$ and $`s_1`$. All lengths depend only on |*w*|. (If the other words are shorter than this one, fill them up, and ignore the rest.) So *L* is in $`\Sigma_k^P`$.
+5. With steps 1 to 4 and Theorem 26.2(b), $`\Sigma_{k+1}^P = \Sigma_k^P`$. The complements give $`\Pi_{k+1}^P = \Pi_k^P`$. So $`\Sigma_{k+1}^P = \Pi_{k+1}^P`$, and all of them are equal to $`\Sigma_k^P`$. Repeat the argument for *k* + 1, *k* + 2, and so on. By induction, all higher levels are equal to $`\Sigma_k^P`$.
 6. *(b)* If P = NP, then coNP = P, too, because P is closed under complement. So level 1 consists of two equal classes. By (a), PH = NP = P.
-7. *(c)* *K* is in some $\Sigma_k^P$. By Theorem 26.2(d), each *L* in PH is in $\Sigma_k^P$. If PH = PSPACE, then *K* = TQBF is such a language, by Theorem 25.7.
+7. *(c)* *K* is in some $`\Sigma_k^P`$. By Theorem 26.2(d), each *L* in PH is in $`\Sigma_k^P`$. If PH = PSPACE, then *K* = TQBF is such a language, by Theorem 25.7.
+
 </div>
 
 Part (b) makes "P = NP" much stronger than it looked in Chapter 20. A fast method for SAT would not only find certificates. It would also find a *shortest* formula, and a safe setting, if there is one. In a game as in the third example, with a fixed number of moves, it would find a winning move, if there is one. (Fix the bits of the answer one after the other, as in question 6 of the quiz.)
@@ -135,12 +151,12 @@ One usually says that the hierarchy *collapses*. How do people use part (a)? Man
 
 ### Check yourself
 
-1. True or false? "If $\Sigma_2^P = \Sigma_3^P$, then PH = $\Sigma_2^P$."
+1. True or false? "If $`\Sigma_2^P = \Sigma_3^P`$, then PH = $`\Sigma_2^P`$."
 2. Does the proof of (b) work step by step, with a program? You have a fast function `sat(F)`. How do you decide ∃*x* ∀*y* φ(*x*, *y*)?
 
 <details><summary>Answers</summary>
 
-1. True. $\Pi_2^P$ ⊆ $\Sigma_3^P$ = $\Sigma_2^P$. For the other direction, look at the complements: if *L* is in $\Sigma_2^P$, its complement is in $\Pi_2^P$ ⊆ $\Sigma_2^P$, so *L* is in $\Pi_2^P$. So both are equal. Use (a).
+1. True. $`\Pi_2^P`$ ⊆ $`\Sigma_3^P`$ = $`\Sigma_2^P`$. For the other direction, look at the complements: if *L* is in $`\Sigma_2^P`$, its complement is in $`\Pi_2^P`$ ⊆ $`\Sigma_2^P`$, so *L* is in $`\Pi_2^P`$. So both are equal. Use (a).
 2. For a fixed *x*, "∀*y* φ" is the same as "not `sat`(not φ(*x*, ·))". This is now a fast check for *x*. So "∃*x* ..." is a question in NP. Translate it into a formula *F* with Theorem 20.9. The formula contains the whole run of the function `sat`! Then call `sat(F)`. The time is polynomial, but the polynomial of `sat` is used inside itself.
 
 </details>
@@ -150,31 +166,37 @@ One usually says that the hierarchy *collapses*. How do people use part (a)? Man
 Here is a second way to look at the tower. In Section 14.5, we gave a machine help from a language *K*: a function in a library that answers questions. Now we ask for *fast* machines with help.
 
 <div class="thm" id="thm-26-5" data-status="definition" data-uses="14.9 19.1 19.7 20.1">
-**Definition 26.5 (fast with help).** Let *K* be a language. $\mathbf{P}^K$ is the set of all languages that are decided in polynomial time by a machine with help from *K* (Definition 14.9). $\mathbf{NP}^K$ is defined as in Definition 20.1, but the check *R* must only be in $P^K$, not in P.
+
+**Definition 26.5 (fast with help).** Let *K* be a language. $`\mathbf{P}^K`$ is the set of all languages that are decided in polynomial time by a machine with help from *K* (Definition 14.9). $`\mathbf{NP}^K`$ is defined as in Definition 20.1, but the check *R* must only be in $`P^K`$, not in P.
+
 </div>
 
-A question costs one step. (Writing it on the question tape costs one step for each letter.) For example, $P^{SAT}$ contains NP and also coNP, because the machine can turn the answer around. It can also ask many questions, one after the other. If all distances are whole numbers in binary, one can find the length of the shortest tour through some cities with binary search, with a number of questions that is polynomial in the length of the input: "is there a tour with a length of at most 500? At most 250?"
+A question costs one step. (Writing it on the question tape costs one step for each letter.) For example, $`P^{SAT}`$ contains NP and also coNP, because the machine can turn the answer around. It can also ask many questions, one after the other. If all distances are whole numbers in binary, one can find the length of the shortest tour through some cities with binary search, with a number of questions that is polynomial in the length of the input: "is there a tour with a length of at most 500? At most 250?"
 
 <div class="thm" id="thm-26-6" data-status="proved" data-uses="20.4 26.1 26.2 26.3 26.5">
-**Theorem 26.6 (levels and help).** For each *k* ≥ 1, $\Sigma_{k+1}^P = \mathrm{NP}^{\mathrm{QSAT}_k}$. In particular, $\Sigma_2^P = \mathrm{NP}^{\mathrm{SAT}}$. (QSAT$_1$ is SAT with ∃ written in front, for formulas of any form. Both are NP-complete. So a machine can translate each question for one of them into a question for the other.)
+
+**Theorem 26.6 (levels and help).** For each *k* ≥ 1, $`\Sigma_{k+1}^P = \mathrm{NP}^{\mathrm{QSAT}_k}`$. In particular, $`\Sigma_2^P = \mathrm{NP}^{\mathrm{SAT}}`$. (QSAT$`_1`$ is SAT with ∃ written in front, for formulas of any form. Both are NP-complete. So a machine can translate each question for one of them into a question for the other.)
+
 </div>
 <div class="proof">
+
 *Idea.* In one direction, one question at the end is enough. In the other direction, we guess all answers of the helper. For each answer "yes", we need a certificate that it is right. For each answer "no", we need a "for all".
 
-1. *From left to right.* Let *L* be in $\Sigma_{k+1}^P$. As in step 1 of the last proof, *w* is in *L* if and only if there is a $t_1$ with *w*#$t_1$ ∈ *K*, and *K* is in $\Pi_k^P$. The complement of *K* is in $\Sigma_k^P$, and by Theorem 26.3, a fast function *f* translates it into QSAT$_k$. So this is a check with help: calculate *f*(*w*#$t_1$), ask whether it is in QSAT$_k$, and turn the answer around. So *L* is in $\mathrm{NP}^{\mathrm{QSAT}_k}$.
-2. *From right to left.* Let *L* be in $\mathrm{NP}^{\mathrm{QSAT}_k}$. So *w* is in *L* if and only if there is a certificate *t* such that the machine *V* with help accepts *w*#*t*. *V* makes at most *m* steps with the right answers, where *m* is a polynomial in |*w*|. So it asks at most *m* questions, and each has at most *m* letters.
-3. Let *a* be a word with *m* letters 0 and 1. "The run with the answers *a*" means: when *V* asks its *j*-th question, it does not get help. It takes letter *j* of *a* as the answer (1 for "yes"). This run needs no help. With wrong answers, *V* could run very long. So if it has not stopped after *m* steps, we stop it, and this run does not accept. Let $u_1, u_2, \dots$ be its questions.
-4. *V* accepts *w*#*t* with real help if and only if there is an *a* with three properties. (i) The run with the answers *a* accepts. (ii) For each question $u_j$ with the answer 1, $u_j$ is in QSAT$_k$. (iii) For each question $u_j$ with the answer 0, $u_j$ is not in QSAT$_k$. For if all answers are right, this run is the real run.
-5. Now write (ii) and (iii) with quantifiers. (ii) has the form ∃$y_1$ ∀$y_2$ ... with *k* quantifiers. (iii) is the opposite of such a statement: all quantifiers change, and the check must *fail*. So it has the form ∀$z_2$ ∃$z_3$ ... with *k* quantifiers, and we number them from 2 to *k* + 1.
+1. *From left to right.* Let *L* be in $`\Sigma_{k+1}^P`$. As in step 1 of the last proof, *w* is in *L* if and only if there is a $`t_1`$ with *w*#$`t_1`$ ∈ *K*, and *K* is in $`\Pi_k^P`$. The complement of *K* is in $`\Sigma_k^P`$, and by Theorem 26.3, a fast function *f* translates it into QSAT$`_k`$. So this is a check with help: calculate *f*(*w*#$`t_1`$), ask whether it is in QSAT$`_k`$, and turn the answer around. So *L* is in $`\mathrm{NP}^{\mathrm{QSAT}_k}`$.
+2. *From right to left.* Let *L* be in $`\mathrm{NP}^{\mathrm{QSAT}_k}`$. So *w* is in *L* if and only if there is a certificate *t* such that the machine *V* with help accepts *w*#*t*. *V* makes at most *m* steps with the right answers, where *m* is a polynomial in |*w*|. So it asks at most *m* questions, and each has at most *m* letters.
+3. Let *a* be a word with *m* letters 0 and 1. "The run with the answers *a*" means: when *V* asks its *j*-th question, it does not get help. It takes letter *j* of *a* as the answer (1 for "yes"). This run needs no help. With wrong answers, *V* could run very long. So if it has not stopped after *m* steps, we stop it, and this run does not accept. Let $`u_1, u_2, \dots`$ be its questions.
+4. *V* accepts *w*#*t* with real help if and only if there is an *a* with three properties. (i) The run with the answers *a* accepts. (ii) For each question $`u_j`$ with the answer 1, $`u_j`$ is in QSAT$`_k`$. (iii) For each question $`u_j`$ with the answer 0, $`u_j`$ is not in QSAT$`_k`$. For if all answers are right, this run is the real run.
+5. Now write (ii) and (iii) with quantifiers. (ii) has the form ∃$`y_1`$ ∀$`y_2`$ ... with *k* quantifiers. (iii) is the opposite of such a statement: all quantifiers change, and the check must *fail*. So it has the form ∀$`z_2`$ ∃$`z_3`$ ... with *k* quantifiers, and we number them from 2 to *k* + 1.
 6. If two statements have different variables, one can use their quantifiers at the same time: "∃*y* *A*(*y*), and ∃*z* *B*(*z*)" is the same as "∃*y* ∃*z* (*A*(*y*) and *B*(*z*))". The same is true for ∀. We use this from the outside to the inside: first the ∃ with number 1 for all questions of kind (ii); then the ∀ with number 2 for all questions of both kinds; then the ∃ with number 3; and so on, up to number *k* + 1.
 7. So *w* is in *L* if and only if
 
-    ∃(*t*, *a*, all $y_1$) ∀(all $y_2$ and $z_2$) ∃(all $y_3$ and $z_3$) ...: a fast check succeeds.
+    ∃(*t*, *a*, all $`y_1`$) ∀(all $`y_2`$ and $`z_2`$) ∃(all $`y_3`$ and $`z_3`$) ...: a fast check succeeds.
 
-    There are *k* + 1 quantifiers. (For *k* = 1, they are ∃(*t*, *a*, all $y_1$) ∀(all $z_2$).) The check does the run with the answers *a*, and finds out the questions. For each question, it uses the check of QSAT$_k$ with its own certificates. For *m* questions with at most *m* letters, a polynomial number of letters is enough: each question gets its own part of each word, and the check ignores the parts and letters that are not needed. (*t* may be shorter than its limit. Fill it up as in step 1 of Theorem 26.2.) So *L* is in $\Sigma_{k+1}^P$.
+    There are *k* + 1 quantifiers. (For *k* = 1, they are ∃(*t*, *a*, all $`y_1`$) ∀(all $`z_2`$).) The check does the run with the answers *a*, and finds out the questions. For each question, it uses the check of QSAT$`_k`$ with its own certificates. For *m* questions with at most *m* letters, a polynomial number of letters is enough: each question gets its own part of each word, and the check ignores the parts and letters that are not needed. (*t* may be shorter than its limit. Fill it up as in step 1 of Theorem 26.2.) So *L* is in $`\Sigma_{k+1}^P`$.
+
 </div>
 
-**From the theorem to a tool.** The equation $\Sigma_2^P = \mathrm{NP}^{\mathrm{SAT}}$ says: one solver guesses, and another one checks. In practice, one lets them *talk*. We look for *x* such that for all *y*, φ(*x*, *y*) is true.
+**From the theorem to a tool.** The equation $`\Sigma_2^P = \mathrm{NP}^{\mathrm{SAT}}`$ says: one solver guesses, and another one checks. In practice, one lets them *talk*. We look for *x* such that for all *y*, φ(*x*, *y*) is true.
 
 1. The first solver chooses some *x* that is good for all the values *y* on a list. (At the beginning, the list is empty, or contains one *y* of your choice.)
 2. The second solver looks for a value *y* for which φ(*x*, *y*) is false.
@@ -193,14 +215,14 @@ There are more than eight billion ways to choose and connect four gates. The con
 
 ### Check yourself
 
-1. Does $P^{SAT}$ = $P^{UNSAT}$ hold?
+1. Does $`P^{SAT}`$ = $`P^{UNSAT}`$ hold?
 2. In Figure 26.3, the second player only has to look at 8 rows. When does one need a solver for this part?
 3. Why does it help the first solver that the second one answers with a *y* and not only with "wrong"?
 
 <details><summary>Answers</summary>
 
 1. Yes. A machine can turn each answer around. (Words that are not formulas are easy to recognize.)
-2. If there are many inputs. For 64 inputs, there are $2^{64}$ rows. The question "is there a row in which the circuit is wrong?" is in NP.
+2. If there are many inputs. For 64 inputs, there are $`2^{64}`$ rows. The question "is there a row in which the circuit is wrong?" is in NP.
 3. "Wrong" excludes only one *x*. A *y* excludes each *x* that is wrong for this *y*, and there may be many.
 
 </details>
@@ -210,11 +232,13 @@ There are more than eight billion ways to choose and connect four gates. The con
 A nondeterministic machine accepts if *some* run accepts. So all its choices are of the kind ∃. What happens if a machine has choices of both kinds?
 
 <div class="thm" id="thm-26-7" data-status="definition" data-uses="25.1">
+
 **Definition 26.7 (alternating machine).** An **alternating machine** is a nondeterministic machine as in Definition 25.1. In addition, each state except *yes* and *no* has the mark ∃ or ∀. On each word, every run stops.
 
 We define which situations are **good**. We look only at situations that can appear in a run. A situation in the state *yes* is good, and one in the state *no* is not. A situation with an ∃-state is good if *at least one* next situation is good. A situation with a ∀-state is good if *all* next situations are good. The machine **accepts** a word if the situation at the beginning is good.
 
-As in Chapter 25, we look only at words with *n* ≥ 1 letters when we speak about time and space. **ATIME**(*t*(*n*)) and **ASPACE**(*s*(*n*)) are the languages of alternating machines whose runs all need at most *c* × *t*(*n*) steps, or at most *c* × *s*(*n*) work cells, for some constant *c*. **AP** is the union of all ATIME($n^k$). **AL** is ASPACE(log *n*), and **APSPACE** is the union of all ASPACE($n^k$).
+As in Chapter 25, we look only at words with *n* ≥ 1 letters when we speak about time and space. **ATIME**(*t*(*n*)) and **ASPACE**(*s*(*n*)) are the languages of alternating machines whose runs all need at most *c* × *t*(*n*) steps, or at most *c* × *s*(*n*) work cells, for some constant *c*. **AP** is the union of all ATIME($`n^k`$). **AL** is ASPACE(log *n*), and **APSPACE** is the union of all ASPACE($`n^k`$).
+
 </div>
 
 (A situation without a rule goes to the state *no*, as always. So each situation that is not at the end has a next one.) Because all runs stop and each situation has only a few next ones, there is a longest run on each word. So one can find out for each situation whether it is good, beginning at the ends of the runs. It is a game: at an ∃-state, Exists chooses the next step, and at a ∀-state, All chooses. "Good" means that Exists can win.
@@ -227,11 +251,15 @@ As in Chapter 25, we look only at words with *n* ≥ 1 letters when we speak abo
 Such machines cannot be built, just as nondeterministic ones. We use them because they describe other classes in a simple way.
 
 <div class="thm" id="thm-26-8" data-status="proved" data-uses="25.1 25.7 26.7">
+
 **Theorem 26.8 (alternating time is space).** AP = PSPACE.
+
 </div>
 <div class="proof">
+
 1. *PSPACE ⊆ AP.* Let *L* be in PSPACE. Translate the word *w* into a quantified formula by Theorem 25.7. This is done in polynomial time, without real choices. (If the result were no quantified formula at all, the machine would say no.) Then go through the list of variables: for ∃*x*, choose the value in an ∃-state, and for ∀*x* in a ∀-state. At the end, calculate the value of the formula, and go to *yes* if it is 1. The situation at the beginning is good if and only if the formula is true.
 2. *AP ⊆ PSPACE.* Let an alternating machine make at most *T* steps, where *T* is a polynomial in *n*. Find out by a recursion whether a situation is good: go through all next situations, one after the other, and combine the results with "or" or with "and". The recursion has at most *T* + 1 levels. Each level stores one situation, and the number of the next one to try. A situation has at most a constant times *T* + log *n* cells. All together, this is polynomial.
+
 </div>
 
 So the levels of the tower count how often a fast alternating machine changes between ∃ and ∀. Level *k* has at most *k* − 1 changes. With a fixed number of changes, one gets PH (question 9 of the quiz). Without a limit, one gets PSPACE.
@@ -239,19 +267,23 @@ So the levels of the tower count how often a fast alternating machine changes be
 What about alternating *space*? The answer is a surprise.
 
 <div class="thm" id="thm-26-9" data-status="proved" data-uses="19.3 25.2 25.4 25.12 26.7">
-**Theorem 26.9 (alternating space is exponential time).** Let *s* be a ruler. ASPACE(*s*(*n*)) is the set of all languages that are in TIME($2^{d \times s(n)}$) for some constant *d*. In particular, AL = P and APSPACE = EXP.
+
+**Theorem 26.9 (alternating space is exponential time).** Let *s* be a ruler. ASPACE(*s*(*n*)) is the set of all languages that are in TIME($`2^{d \times s(n)}`$) for some constant *d*. In particular, AL = P and APSPACE = EXP.
+
 </div>
 <div class="proof">
-1. *From space to time.* An alternating machine that uses at most *b* = *c* × *s*(*n*) work cells has at most *N* = $2^{c' \times s(n)}$ situations, by Theorem 25.2(a). A deterministic machine marks *b* cells with the ruler. It goes through all words of a fixed length that could describe a situation with at most *b* visited cells, and makes a list of the ones that do. The length is a constant times *s*(*n*), so there are at most *N* such words for a large enough *c*′. (A step that would visit more than *b* cells is left out. No real run does such a step.) It marks the ones with *yes* as good. Then it goes through the list again and again. It marks an ∃-situation if one of the next ones is marked, and a ∀-situation if all of the next ones are marked. It stops when a whole pass finds nothing new.
+
+1. *From space to time.* An alternating machine that uses at most *b* = *c* × *s*(*n*) work cells has at most *N* = $`2^{c' \times s(n)}`$ situations, by Theorem 25.2(a). A deterministic machine marks *b* cells with the ruler. It goes through all words of a fixed length that could describe a situation with at most *b* visited cells, and makes a list of the ones that do. The length is a constant times *s*(*n*), so there are at most *N* such words for a large enough *c*′. (A step that would visit more than *b* cells is left out. No real run does such a step.) It marks the ones with *yes* as good. Then it goes through the list again and again. It marks an ∃-situation if one of the next ones is marked, and a ∀-situation if all of the next ones are marked. It stops when a whole pass finds nothing new.
 2. *This is right.* Look at the situations that are possible on this word. All runs from them stop. By induction over the length of the longest run from a situation, its mark is right after the last pass. (The list can also contain other situations. They do not matter: from a possible situation, one only comes to possible ones.)
-3. *The time.* There are at most *N* + 1 passes, and each needs a polynomial in *N* many steps. So the time is at most $2^{d \times s(n)}$ for some *d*. (The ruler, too, stops after at most this time, because it uses little space.)
-4. *From time to space.* Let *M* be a deterministic machine that needs at most $2^{d \times s(n)}$ steps. By Theorem 19.3, we may assume that *M* has one tape: the number of steps is squared, and this only makes *d* larger. We write *T* for the limit of the number of steps. It is again 2 to the power of a constant times *s*(*n*), and we choose *T* ≥ *n*. The word stands in the cells 0 to *n* − 1. If *M* stops early, the last situation is repeated.
+3. *The time.* There are at most *N* + 1 passes, and each needs a polynomial in *N* many steps. So the time is at most $`2^{d \times s(n)}`$ for some *d*. (The ruler, too, stops after at most this time, because it uses little space.)
+4. *From time to space.* Let *M* be a deterministic machine that needs at most $`2^{d \times s(n)}`$ steps. By Theorem 19.3, we may assume that *M* has one tape: the number of steps is squared, and this only makes *d* larger. We write *T* for the limit of the number of steps. It is again 2 to the power of a constant times *s*(*n*), and we choose *T* ≥ *n*. The word stands in the cells 0 to *n* − 1. If *M* stops early, the last situation is repeated.
 5. A situation of *M* may be too long to be written down. But we can speak about *one cell at one moment*. As in the proof of Theorem 25.12, let the symbol in the cell under the head be a pair of the state and the symbol. A **claim** (*i*, *j*, *X*) says: "after *i* steps, cell *j* contains *X*." Here *i* is at most *T*, and *j* lies between −*T* − 1 and *T* + 1. So a claim needs only a constant times *s*(*n*) cells.
 6. The content of cell *j* after *i* steps is *N*(*a*, *b*, *c*), where *a*, *b*, *c* are the contents of the cells *j* − 1, *j*, *j* + 1 one step before. This *N*(*a*, *b*, *c*) is the table from step 3 of that proof, without borders. (It has nothing to do with the number *N* above.)
 7. The alternating machine begins with an ∃-choice of a cell *j* between −*T* and *T* and of a pair *X* with the state *yes*, and it claims (*T*, *j*, *X*). Then it tests the claim. If |*j*| > *T*, it says yes if *X* is the blank, and no otherwise: the head never comes to this cell. For *i* = 0, it looks at the input: the claim must agree with the situation at the beginning. In all other cases, it chooses three symbols *a*, *b*, *c* with *N*(*a*, *b*, *c*) = *X* in ∃-states. (If there are none, it says no.) Then it chooses one of the three in a ∀-state, and goes on with the claim about it, for *i* − 1. It says yes or no at the latest when *i* = 0. So every run stops.
 8. *A claim is good if and only if it is true.* We use induction over *i*. For *i* = 0, and for |*j*| > *T*, this is clear. Let *i* > 0 and |*j*| ≤ *T*. If the claim is true, Exists chooses the real symbols *a*, *b*, *c*. All three claims are true, so they are good. If the claim is good, there are *a*, *b*, *c* with *N*(*a*, *b*, *c*) = *X* such that all three claims are good. By the induction hypothesis, they are true. So the real content of cell *j* after *i* steps is *N*(*a*, *b*, *c*) = *X*.
 9. So the situation at the beginning is good if and only if *M* is in the state *yes* after *T* steps. The machine stores only one claim, three symbols, and a few numbers up to *T*. It marks the cells for them with the ruler.
-10. *In particular:* for *s*(*n*) = log *n*, which is a ruler, $2^{d \log n}$ is at most $(2n)^d$ and at least $n^d$. So AL = P. For *s*(*n*) = $n^k$, we get APSPACE = EXP.
+10. *In particular:* for *s*(*n*) = log *n*, which is a ruler, $`2^{d \log n}`$ is at most $`(2n)^d`$ and at least $`n^d`$. So AL = P. For *s*(*n*) = $`n^k`$, we get APSPACE = EXP.
+
 </div>
 
 <figure>
@@ -281,25 +313,29 @@ We proved that HALT is undecidable. We proved with the same idea that P ≠ EXP,
 
 Look at what these proofs do with machines. They *run* them, step by step, and then say the opposite. They never look at *how* a machine works. So these proofs have a strange property: they are still right if we give all machines the same help. (For space, one must first say how the question tape is counted. We speak only about time here.) A universal machine with help from *K* can run each machine with help from *K*: when the other one asks, it asks the same question. So for *every* language *K*, there are problems that machines with help from *K* can solve in exponential time, but not in polynomial time.
 
-If a proof of P ≠ NP had this property, it would show $P^K$ ≠ $NP^K$ for *every* *K*. And a proof of P = NP with this property would show $P^K$ = $NP^K$ for every *K*. In 1975, Theodore Baker, John Gill, and Robert Solovay showed that both are impossible [3].
+If a proof of P ≠ NP had this property, it would show $`P^K`$ ≠ $`NP^K`$ for *every* *K*. And a proof of P = NP with this property would show $`P^K`$ = $`NP^K`$ for every *K*. In 1975, Theodore Baker, John Gill, and Robert Solovay showed that both are impossible [3].
 
 <div class="thm" id="thm-26-10" data-status="proved" data-uses="3.13 13.1 14.10 20.1 25.7 26.5">
-**Theorem 26.10 (Baker, Gill, and Solovay).** (a) There is a language *A* with $P^A = NP^A$.
 
-(b) There is a decidable language *B* with $P^B \neq NP^B$.
+**Theorem 26.10 (Baker, Gill, and Solovay).** (a) There is a language *A* with $`P^A = NP^A`$.
+
+(b) There is a decidable language *B* with $`P^B \neq NP^B`$.
+
 </div>
 <div class="proof">
-1. *(a)* Let *A* = TQBF. $P^A$ ⊆ $NP^A$ is clear: the check ignores the certificate. We show $NP^A$ ⊆ PSPACE ⊆ $P^A$.
-2. *The first part.* We show $NP^A$ ⊆ PSPACE. Let *L* be in $NP^A$. Try all certificates, one after the other, in the same cells. For each one, run the check. It makes a polynomial number of steps, so its questions have at most polynomial length. When it asks whether a word is in TQBF, find out the answer without help, with polynomial space (Theorem 25.7).
-3. *The second part.* We show PSPACE ⊆ $P^A$. Each language in PSPACE can be translated into TQBF in polynomial time. Then one question is enough.
-4. *(b) The problem.* For a language *B* over {0, 1}, let $U_B$ be the set of all words $1^n$ with *n* ≥ 1 such that *B* contains at least one word with exactly *n* letters. $U_B$ is in $NP^B$, for *every* *B*: the certificate is the word, and the check counts its letters and asks whether it is in *B*. We build *B* in such a way that $U_B$ is not in $P^B$.
-5. *All fast machines.* Machines with help have codes (Theorem 14.10). For a code *c* and a number *e* ≥ 1, the machine (*c*, *e*) works like the machine of *c* for at most $n^e + e$ steps, on words with *n* letters. If it has not stopped by then, it says no. Let $D_1, D_2, D_3, \dots$ be a list of all these machines, ordered by the length of *c* plus *e*, so that a program can write it. Every language in $P^B$ is decided by some $D_k$ with help from *B*, at least for all words with *n* ≥ 1 letters: a machine that needs at most $a \times n^j$ steps, with a whole number *a*, is not stopped early on words with *n* ≥ 1 letters if *e* = *a* + *j*. (For *n* = 1, *a* ≤ 1 + *e*. For *n* ≥ 2, $a \times n^j \le n^a \times n^j$.) The empty word does not matter below.
-6. *Building B in rounds.* At the beginning, *B* is empty. In round *k*, we make sure that $D_k$ is wrong for one word $1^n$. Choose a number *n* with two properties. First, *n* is larger than the numbers *n* of all earlier rounds, and larger than the length of each word that was asked about in an earlier round. Second, $n^e + e < 2^n$ for the number *e* of $D_k$. There is such an *n* by Theorem 3.13. We take the smallest one.
-7. Run $D_k$ on $1^n$, with help from *B* as it is now. If it says *yes*, we put nothing into *B* in this round. If it says *no*, there is a word with *n* letters about which it has not asked: there are $2^n$ words, and it asked fewer than $2^n$ questions. Put the first such word into *B*. So in each round, *B* gets at most one word, and it has the length *n* of this round.
-8. *Later rounds change nothing.* After round *k* has run $D_k$, *B* gets at most one word with *n* letters, about which $D_k$ did not ask, and later only words that are longer than all words about which $D_k$ asked. So with help from the final *B*, $D_k$ gets the same answers on $1^n$, and does the same.
-9. *Each machine is wrong.* If $D_k$ says yes to $1^n$, then *B* contains no word with *n* letters: earlier rounds only used shorter words, this round did not put one in, and later ones only use longer ones. So $1^n$ is not in $U_B$. If it says no, *B* contains a word with *n* letters, so $1^n$ is in $U_B$.
-10. So no $D_k$ decides $U_B$ with help from *B*. Each language in $P^B$ agrees with some $D_k$ on all words with *n* ≥ 1 letters, by step 5. So $U_B$ is not in $P^B$.
+
+1. *(a)* Let *A* = TQBF. $`P^A`$ ⊆ $`NP^A`$ is clear: the check ignores the certificate. We show $`NP^A`$ ⊆ PSPACE ⊆ $`P^A`$.
+2. *The first part.* We show $`NP^A`$ ⊆ PSPACE. Let *L* be in $`NP^A`$. Try all certificates, one after the other, in the same cells. For each one, run the check. It makes a polynomial number of steps, so its questions have at most polynomial length. When it asks whether a word is in TQBF, find out the answer without help, with polynomial space (Theorem 25.7).
+3. *The second part.* We show PSPACE ⊆ $`P^A`$. Each language in PSPACE can be translated into TQBF in polynomial time. Then one question is enough.
+4. *(b) The problem.* For a language *B* over {0, 1}, let $`U_B`$ be the set of all words $`1^n`$ with *n* ≥ 1 such that *B* contains at least one word with exactly *n* letters. $`U_B`$ is in $`NP^B`$, for *every* *B*: the certificate is the word, and the check counts its letters and asks whether it is in *B*. We build *B* in such a way that $`U_B`$ is not in $`P^B`$.
+5. *All fast machines.* Machines with help have codes (Theorem 14.10). For a code *c* and a number *e* ≥ 1, the machine (*c*, *e*) works like the machine of *c* for at most $`n^e + e`$ steps, on words with *n* letters. If it has not stopped by then, it says no. Let $`D_1, D_2, D_3, \dots`$ be a list of all these machines, ordered by the length of *c* plus *e*, so that a program can write it. Every language in $`P^B`$ is decided by some $`D_k`$ with help from *B*, at least for all words with *n* ≥ 1 letters: a machine that needs at most $`a \times n^j`$ steps, with a whole number *a*, is not stopped early on words with *n* ≥ 1 letters if *e* = *a* + *j*. (For *n* = 1, *a* ≤ 1 + *e*. For *n* ≥ 2, $`a \times n^j \le n^a \times n^j`$.) The empty word does not matter below.
+6. *Building B in rounds.* At the beginning, *B* is empty. In round *k*, we make sure that $`D_k`$ is wrong for one word $`1^n`$. Choose a number *n* with two properties. First, *n* is larger than the numbers *n* of all earlier rounds, and larger than the length of each word that was asked about in an earlier round. Second, $`n^e + e \lt 2^n`$ for the number *e* of $`D_k`$. There is such an *n* by Theorem 3.13. We take the smallest one.
+7. Run $`D_k`$ on $`1^n`$, with help from *B* as it is now. If it says *yes*, we put nothing into *B* in this round. If it says *no*, there is a word with *n* letters about which it has not asked: there are $`2^n`$ words, and it asked fewer than $`2^n`$ questions. Put the first such word into *B*. So in each round, *B* gets at most one word, and it has the length *n* of this round.
+8. *Later rounds change nothing.* After round *k* has run $`D_k`$, *B* gets at most one word with *n* letters, about which $`D_k`$ did not ask, and later only words that are longer than all words about which $`D_k`$ asked. So with help from the final *B*, $`D_k`$ gets the same answers on $`1^n`$, and does the same.
+9. *Each machine is wrong.* If $`D_k`$ says yes to $`1^n`$, then *B* contains no word with *n* letters: earlier rounds only used shorter words, this round did not put one in, and later ones only use longer ones. So $`1^n`$ is not in $`U_B`$. If it says no, *B* contains a word with *n* letters, so $`1^n`$ is in $`U_B`$.
+10. So no $`D_k`$ decides $`U_B`$ with help from *B*. Each language in $`P^B`$ agrees with some $`D_k`$ on all words with *n* ≥ 1 letters, by step 5. So $`U_B`$ is not in $`P^B`$.
 11. *B is decidable.* To find out whether a word with *m* letters is in *B*, carry out the rounds until the number *n* of a round is at least *m*. After this round, no word with *m* letters is added any more.
+
 </div>
 
 <figure>
@@ -313,13 +349,13 @@ Which of our proofs do *not* have this property? Cook and Levin's Theorem 20.9 i
 
 ### Check yourself
 
-1. For which languages *K* is $P^K$ = P?
-2. In step 7, why is it important that $D_k$ asks fewer than $2^n$ questions?
-3. Somebody says: "$P^A = NP^A$ for *A* = TQBF. Without help, this gives P = NP." What is wrong?
+1. For which languages *K* is $`P^K`$ = P?
+2. In step 7, why is it important that $`D_k`$ asks fewer than $`2^n`$ questions?
+3. Somebody says: "$`P^A = NP^A`$ for *A* = TQBF. Without help, this gives P = NP." What is wrong?
 
 <details><summary>Answers</summary>
 
-1. For each *K* in P: the machine can answer the questions without help. (And only for these, because *K* itself is in $P^K$.)
+1. For each *K* in P: the machine can answer the questions without help. (And only for these, because *K* itself is in $`P^K`$.)
 2. Otherwise, it could ask about all words with *n* letters. Then it could find the right answer, and we could not change *B* without being noticed.
 3. With this help, *both* classes become PSPACE. Two different classes can become equal when both get something very strong. So this says nothing about the classes without help.
 
@@ -327,7 +363,7 @@ Which of our proofs do *not* have this property? Cook and Levin's Theorem 20.9 i
 
 ## 26.6 The same tower for undecidable problems
 
-What happens if we remove all time limits from Definition 26.1? Let *R* be any decidable language, and let the words $t_i$ have any length. With one ∃, we get exactly the recognizable languages: this is Theorem 13.9. With ∀∃, we get problems such as TOTAL: "for all inputs, there is a number of steps after which the program stops". By Theorem 14.4, neither TOTAL nor its complement is recognizable.
+What happens if we remove all time limits from Definition 26.1? Let *R* be any decidable language, and let the words $`t_i`$ have any length. With one ∃, we get exactly the recognizable languages: this is Theorem 13.9. With ∀∃, we get problems such as TOTAL: "for all inputs, there is a number of steps after which the program stops". By Theorem 14.4, neither TOTAL nor its complement is recognizable.
 
 This tower was found long before the other one, by Stephen Kleene in 1943 [6]. It is called the **arithmetical hierarchy**. And there, the main question is answered: each level contains problems that are not in the level below. A diagonal argument like the one in Theorem 14.10 shows it. So the picture is complete where there are no time limits, and open where there are.
 
@@ -336,7 +372,7 @@ This tower was found long before the other one, by Stephen Kleene in 1943 [6]. I
 | none | P | the value of a formula | decidable | is this program shorter than 100 letters? |
 | ∃ | NP | SAT | recognizable | HALT: there is a number of steps after which it stops |
 | ∀ | coNP | UNSAT | complement recognizable | the program never stops |
-| ∀∃ | $\Pi_2^P$ | for each input, there is an output that fits | $\Pi_2$ | TOTAL: for each input, there is a number of steps |
+| ∀∃ | $`\Pi_2^P`$ \| for each input, there is an output that fits \| $`\Pi_2`$ | TOTAL: for each input, there is a number of steps |
 | is each level larger than the one below? | nobody knows | | yes | |
 
 ### Check yourself
@@ -355,7 +391,7 @@ This tower was found long before the other one, by Stephen Kleene in 1943 [6]. I
 
 **The idea.** Albert Meyer and Larry Stockmeyer introduced the polynomial hierarchy in 1972 [1], in the same paper as the hard question about regular expressions in Chapter 25. They looked for a class for problems such as "is this the shortest expression?". Stockmeyer worked it out in 1976 [2]. Alternating machines were published in 1981 by Ashok Chandra, Dexter Kozen, and Stockmeyer [7].
 
-**Smallest circuits.** How hard is the first question of this chapter? For formulas of a simple form ("or" of "ands"), Christopher Umans proved that finding a shortest one is complete for $\Sigma_2^P$ (journal version 2001 [8]). David Buchfuhrer and he proved it for general formulas, with a more generous kind of translation (2011 [9]). In practice, one cannot hope for smallest circuits of real chips. But small pieces are possible. In 2009, researchers used SAT solvers to find small circuits for functions of a few bits, as in the lab, and built circuits for longer inputs from them [10].
+**Smallest circuits.** How hard is the first question of this chapter? For formulas of a simple form ("or" of "ands"), Christopher Umans proved that finding a shortest one is complete for $`\Sigma_2^P`$ (journal version 2001 [8]). David Buchfuhrer and he proved it for general formulas, with a more generous kind of translation (2011 [9]). In practice, one cannot hope for smallest circuits of real chips. But small pieces are possible. In 2009, researchers used SAT solvers to find small circuits for functions of a few bits, as in the lab, and built circuits for longer inputs from them [10].
 
 **Programs that write programs.** The conversation of Section 26.3 is the core of a method that is called *counterexample-guided inductive synthesis*. In 2006, Armando Solar-Lezama and others used it to complete programs with holes [11]. The programmer writes a program and leaves out some numbers or expressions. The tool finds values for the holes, such that the program is right for all inputs of a certain size. *There is* a filling, *for all* inputs. The older idea of a "superoptimizer", which searches for the shortest machine program for a small function, is from 1987. It tried all programs, and tested them with a few inputs first [12].
 
@@ -363,11 +399,11 @@ This tower was found long before the other one, by Stephen Kleene in 1943 [6]. I
 
 ## Summary
 
-- $\Sigma_k^P$ contains questions with *k* alternating quantifiers, beginning with ∃. $\Pi_k^P$ begins with ∀. All levels together are PH, and PH ⊆ PSPACE.
-- If $\Sigma_k^P = \Pi_k^P$, all higher levels fall down to this one. If P = NP, everything falls down to P.
-- $\Sigma_{k+1}^P$ = NP with help from level *k*. In practice, two solvers talk: one guesses, the other one answers with a counterexample.
+- $`\Sigma_k^P`$ contains questions with *k* alternating quantifiers, beginning with ∃. $`\Pi_k^P`$ begins with ∀. All levels together are PH, and PH ⊆ PSPACE.
+- If $`\Sigma_k^P = \Pi_k^P`$, all higher levels fall down to this one. If P = NP, everything falls down to P.
+- $`\Sigma_{k+1}^P`$ = NP with help from level *k*. In practice, two solvers talk: one guesses, the other one answers with a counterexample.
 - Alternating machines have ∃-states and ∀-states. AP = PSPACE, AL = P, APSPACE = EXP.
-- There is a helper with $P^A = NP^A$ and one with $P^B \ne NP^B$. So a proof that would also work with every help cannot decide whether P = NP.
+- There is a helper with $`P^A = NP^A`$ and one with $`P^B \ne NP^B`$. So a proof that would also work with every help cannot decide whether P = NP.
 
 This chapter leaves out complete problems for the higher levels from practice, the relation to counting (Chapter 29 mentions it: Toda's theorem), and the proofs for the arithmetical hierarchy.
 
@@ -389,7 +425,7 @@ sh run.sh
 
 **Part 5. A language against programs (45 minutes).** Write `defeat`, the proof of Theorem 26.10(b) as a program.
 
-**Questions to answer afterward.** (a) In Part 3, you could also exclude only the one *x* that was wrong. What happens in the test with 14 variables? (b) In Part 4, a circuit with 3 gates for the majority does not exist. Which rows did your program need for the proof? (c) In Part 5, could a program defeat *you* if it were allowed to ask $2^n$ questions?
+**Questions to answer afterward.** (a) In Part 3, you could also exclude only the one *x* that was wrong. What happens in the test with 14 variables? (b) In Part 4, a circuit with 3 gates for the majority does not exist. Which rows did your program need for the proof? (c) In Part 5, could a program defeat *you* if it were allowed to ask $`2^n`$ questions?
 
 <details><summary>Solution and answers (open after trying)</summary>
 
@@ -514,9 +550,9 @@ int defeat(const Program *program, int count, Word *B, int *at) {
 }
 ```
 
-The predictions are 0, 1, 2, and 0. (For the second one: the question is in $\Sigma_2^P$, and if P = NP, then PH = P.)
+The predictions are 0, 1, 2, and 0. (For the second one: the question is in $`\Sigma_2^P`$, and if P = NP, then PH = P.)
 
-(a) There are $2^{14}$ = 16,384 values for *x*, and in the worst case, you go through all of them. With the hint, each attack in this test usually excludes one eighth of all *x*. (b) In our solution, the rows 0, 3, 2, 1, 5, 4, 6. Row 7 was not necessary. Your rows can be different. (c) Yes. It asks about all words with *n* letters, and its answer is always right.
+(a) There are $`2^{14}`$ = 16,384 values for *x*, and in the worst case, you go through all of them. With the hint, each attack in this test usually excludes one eighth of all *x*. (b) In our solution, the rows 0, 3, 2, 1, 5, 4, 6. Row 7 was not necessary. Your rows can be different. (c) Yes. It asks about all words with *n* letters, and its answer is always right.
 
 </details>
 
@@ -524,33 +560,33 @@ The predictions are 0, 1, 2, and 0. (For the second one: the question is in $\Si
 
 Allow 2 hours, on paper. Questions 2, 4, 5, 6, 9, and 11 are well-known results or variants of them. Versions of them are in the textbooks [13] and [14].
 
-1. To which class $\Sigma_k^P$ or $\Pi_k^P$ do these questions belong? Give the smallest one that you can show. (a) Given a formula, is it a shortest one for its function? (b) Given a graph and *k*: can one remove *k* vertices such that the rest cannot be colored with three colors? (c) The edges of a graph are divided into five groups. Two players take turns. In move *i*, a player colors *all* edges of group *i* red or blue. The first player wins if there is a red triangle at the end. Can the first player win?
-2. True, false, or unknown? (a) If NP = PSPACE, then PH = NP. (b) $\Sigma_2^P$ ≠ $\Pi_2^P$. (c) $P^{TQBF}$ = PSPACE. (d) If P ≠ NP, then PH ≠ P.
-3. *Find the mistake.* "$NP^{SAT}$ = NP. For the machine has a certificate anyway. Instead of asking whether a formula is in SAT, put the values of its variables into the certificate."
-4. Show: if $P^{SAT}$ = NP, then NP = coNP.
+1. To which class $`\Sigma_k^P`$ or $`\Pi_k^P`$ do these questions belong? Give the smallest one that you can show. (a) Given a formula, is it a shortest one for its function? (b) Given a graph and *k*: can one remove *k* vertices such that the rest cannot be colored with three colors? (c) The edges of a graph are divided into five groups. Two players take turns. In move *i*, a player colors *all* edges of group *i* red or blue. The first player wins if there is a red triangle at the end. Can the first player win?
+2. True, false, or unknown? (a) If NP = PSPACE, then PH = NP. (b) $`\Sigma_2^P`$ ≠ $`\Pi_2^P`$. (c) $`P^{TQBF}`$ = PSPACE. (d) If P ≠ NP, then PH ≠ P.
+3. *Find the mistake.* "$`NP^{SAT}`$ = NP. For the machine has a certificate anyway. Instead of asking whether a formula is in SAT, put the values of its variables into the certificate."
+4. Show: if $`P^{SAT}`$ = NP, then NP = coNP.
 5. Let UNIQUE be the set of all formulas for which *exactly one* choice of values makes them true. Show that two questions to SAT are enough to decide UNIQUE.
-6. A formula has *n* variables $x_1, \dots, x_n$. Read the values as a number in binary, with $x_1$ as the highest digit. Show that a fast machine with help from SAT finds the largest number that makes the formula true, with at most *n* + 1 questions.
-7. Decide by hand: ∃$x_1$ ∃$x_2$ ∀*y* ($x_1$ ∨ *y*) ∧ ($x_2$ ∨ ¬*y*) ∧ (¬$x_1$ ∨ ¬$x_2$ ∨ *y*). Play the conversation of Section 26.3. Begin with $x_1 = x_2 = 0$.
+6. A formula has *n* variables $`x_1, \dots, x_n`$. Read the values as a number in binary, with $`x_1`$ as the highest digit. Show that a fast machine with help from SAT finds the largest number that makes the formula true, with at most *n* + 1 questions.
+7. Decide by hand: ∃$`x_1`$ ∃$`x_2`$ ∀*y* ($`x_1`$ ∨ *y*) ∧ ($`x_2`$ ∨ ¬*y*) ∧ (¬$`x_1`$ ∨ ¬$`x_2`$ ∨ *y*). Play the conversation of Section 26.3. Begin with $`x_1 = x_2 = 0`$.
 8. A game is given as a finite graph without cycles, with marks ∃, ∀, *yes*, and *no* as in the lab. Describe an alternating machine that uses at most a constant times log *n* cells and decides whether Exists can win from a given vertex. What does Theorem 26.9 say about this problem?
-9. Let an alternating machine need polynomial time, begin with an ∃-state, and change the mark at most *k* − 1 times in each run. Show that its language is in $\Sigma_k^P$.
-10. Suppose that somebody finds a language *K* such that $P^K = NP^K$ and *K* is in P. What follows?
-11. Show that there is a language *C* such that $NP^C$ is not closed under complement. (*Hint:* change the proof of Theorem 26.10. Fix one certificate for which the check says yes.)
+9. Let an alternating machine need polynomial time, begin with an ∃-state, and change the mark at most *k* − 1 times in each run. Show that its language is in $`\Sigma_k^P`$.
+10. Suppose that somebody finds a language *K* such that $`P^K = NP^K`$ and *K* is in P. What follows?
+11. Show that there is a language *C* such that $`NP^C`$ is not closed under complement. (*Hint:* change the proof of Theorem 26.10. Fix one certificate for which the check says yes.)
 12. If P = NP, how does one *find* a shortest formula with the same values as *F* in polynomial time, and not only its length?
 
 <details><summary>Answers</summary>
 
-1. (a) $\Pi_2^P$: for all shorter formulas *G*, there are values for which *F* and *G* are different. (b) $\Sigma_2^P$: there is a set of *k* vertices such that all colorings of the rest are wrong. (c) $\Sigma_5^P$: ∃∀∃∀∃. (If each move colored only *one* edge, one could try all courses in polynomial time, and the question would be in P.)
-2. (a) True: NP ⊆ PH ⊆ PSPACE = NP. (b) Unknown. If it were known to be true, we would know P ≠ NP, by Theorem 26.4(b). If it were known to be false, we would know PH = $\Sigma_2^P$. (c) True: see the steps 2 and 3 of the proof of Theorem 26.10. (d) True: if PH = P, then NP ⊆ P.
-3. This works only for questions with the answer "yes". If the machine claims that a formula is *not* in SAT, the values prove nothing. A machine without help would have to believe the claim. (If all "no" answers had short certificates, too, we would have NP = coNP. Then $\Sigma_2^P$ = NP would be right.)
-4. $P^{SAT}$ is closed under complement: turn the answer around. So NP is closed under complement, too.
+1. (a) $`\Pi_2^P`$: for all shorter formulas *G*, there are values for which *F* and *G* are different. (b) $`\Sigma_2^P`$: there is a set of *k* vertices such that all colorings of the rest are wrong. (c) $`\Sigma_5^P`$: ∃∀∃∀∃. (If each move colored only *one* edge, one could try all courses in polynomial time, and the question would be in P.)
+2. (a) True: NP ⊆ PH ⊆ PSPACE = NP. (b) Unknown. If it were known to be true, we would know P ≠ NP, by Theorem 26.4(b). If it were known to be false, we would know PH = $`\Sigma_2^P`$. (c) True: see the steps 2 and 3 of the proof of Theorem 26.10. (d) True: if PH = P, then NP ⊆ P.
+3. This works only for questions with the answer "yes". If the machine claims that a formula is *not* in SAT, the values prove nothing. A machine without help would have to believe the claim. (If all "no" answers had short certificates, too, we would have NP = coNP. Then $`\Sigma_2^P`$ = NP would be right.)
+4. $`P^{SAT}`$ is closed under complement: turn the answer around. So NP is closed under complement, too.
 5. First question: is *F* satisfiable? If not, say no. Second question: is there a pair of *different* solutions? This is the formula *F*(*x*) ∧ *F*(*y*) ∧ "*x* and *y* are different". The last part is an "or" over all places. (Translate it into clauses with Theorem 20.9 if necessary.) If the answer is yes, say no. Otherwise, say yes.
-6. First ask whether *F* is satisfiable. If yes, set $x_1$ = 1 and ask whether the rest is still satisfiable. If yes, keep this value, otherwise take $x_1$ = 0. Do the same for $x_2$, ..., $x_n$. The first possible 1 is always better than all later ones together, because $2^m$ is larger than the sum of all smaller powers.
-7. $x$ = (0, 0): it is false for *y* = 0 (first clause). With *y* = 0, one needs $x_1$ = 1 and (third clause) $x_2$ = 0. $x$ = (1, 0): it is false for *y* = 1 (second clause). With *y* = 1, one needs $x_2$ = 1. Now the first player needs $x_1$ = 1, $x_2$ = 0, and $x_2$ = 1. This is impossible. So the statement is false.
+6. First ask whether *F* is satisfiable. If yes, set $`x_1`$ = 1 and ask whether the rest is still satisfiable. If yes, keep this value, otherwise take $`x_1`$ = 0. Do the same for $`x_2`$, ..., $`x_n`$. The first possible 1 is always better than all later ones together, because $`2^m`$ is larger than the sum of all smaller powers.
+7. $`x`$ = (0, 0): it is false for *y* = 0 (first clause). With *y* = 0, one needs $`x_1`$ = 1 and (third clause) $`x_2`$ = 0. $`x`$ = (1, 0): it is false for *y* = 1 (second clause). With *y* = 1, one needs $`x_2`$ = 1. Now the first player needs $`x_1`$ = 1, $`x_2`$ = 0, and $`x_2`$ = 1. This is impossible. So the statement is false.
 8. The machine stores the current vertex. At a vertex with ∃ or ∀, it goes to a state with this mark, chooses the next vertex, and checks in the input that there is an edge. If there is none, it says *no* after a choice of Exists, and *yes* after a choice of All: a wrong choice must not help the one who made it. At *yes* and *no*, it stops. Because there are no cycles, every run stops. So the problem is in AL = P. (The lab does it in linear time.) It is also one of the hardest problems in P, in the sense of small memory: in Theorem 26.9, each language in P becomes such a game. (There are no cycles, because the number *i* gets smaller.)
-9. For *i* = 1, ..., *k*, let $t_i$ contain the choices of the *i*-th part of the run, in which the mark does not change. The check follows the run with these choices. When the mark changes, it goes on with the next $t_i$ and ignores the rest of the old one. (Two choices for each step are enough, if one uses more steps. A choice that does not exist is read as the first one.) By induction from the end, a situation at the beginning of part *i* is good if and only if the statement with the quantifiers from *i* on is true. If a run has fewer parts, the last words are ignored.
-10. P = NP. For *K* in P, $P^K$ = P and $NP^K$ = NP: the check can answer the questions itself.
-11. We use $U_C$, which is in $NP^C$, and make sure that its complement is not. The list now contains the pairs of a check $D_k$ and a polynomial for the length of the certificate. In round *k*, choose *n* as before, so that the check makes fewer than $2^n$ steps on $1^n$ and any certificate. *Case 1:* with help from *C* as it is now, there is a certificate for which the check says yes. Fix one. In this run, some word with *n* letters was not asked about. Put it into *C*. The run does not change. So $1^n$ is still accepted, although it is in $U_C$, so not in the complement. *Case 2:* there is no such certificate. Put nothing into *C*. Then $1^n$ is in the complement of $U_C$, but it is not accepted. The next *n* must be larger than all words that *any* certificate can ask about. (The number of steps is a limit for their length.) (A complement also contains words that are not of the form $1^n$. They do not matter here.)
-12. First find the smallest *k* such that the answer to the question for (*F*, *k*) is yes. The question is in $\Sigma_2^P$, and so in P. Then find the formula letter by letter: "is there a formula with *k* signs that begins with this word and has the same values as *F*?" This is also in $\Sigma_2^P$. For each place, try all signs, and keep one for which the answer is yes. (Names of variables are written with several signs. This changes nothing.)
+9. For *i* = 1, ..., *k*, let $`t_i`$ contain the choices of the *i*-th part of the run, in which the mark does not change. The check follows the run with these choices. When the mark changes, it goes on with the next $`t_i`$ and ignores the rest of the old one. (Two choices for each step are enough, if one uses more steps. A choice that does not exist is read as the first one.) By induction from the end, a situation at the beginning of part *i* is good if and only if the statement with the quantifiers from *i* on is true. If a run has fewer parts, the last words are ignored.
+10. P = NP. For *K* in P, $`P^K`$ = P and $`NP^K`$ = NP: the check can answer the questions itself.
+11. We use $`U_C`$, which is in $`NP^C`$, and make sure that its complement is not. The list now contains the pairs of a check $`D_k`$ and a polynomial for the length of the certificate. In round *k*, choose *n* as before, so that the check makes fewer than $`2^n`$ steps on $`1^n`$ and any certificate. *Case 1:* with help from *C* as it is now, there is a certificate for which the check says yes. Fix one. In this run, some word with *n* letters was not asked about. Put it into *C*. The run does not change. So $`1^n`$ is still accepted, although it is in $`U_C`$, so not in the complement. *Case 2:* there is no such certificate. Put nothing into *C*. Then $`1^n`$ is in the complement of $`U_C`$, but it is not accepted. The next *n* must be larger than all words that *any* certificate can ask about. (The number of steps is a limit for their length.) (A complement also contains words that are not of the form $`1^n`$. They do not matter here.)
+12. First find the smallest *k* such that the answer to the question for (*F*, *k*) is yes. The question is in $`\Sigma_2^P`$, and so in P. Then find the formula letter by letter: "is there a formula with *k* signs that begins with this word and has the same values as *F*?" This is also in $`\Sigma_2^P`$. For each place, try all signs, and keep one for which the answer is yes. (Names of variables are written with several signs. This changes nothing.)
 
 If you missed question 1, reread Section 26.1; for 2, 4, and 12, 26.2; for 3, 5, 6, and 7, 26.3; for 8 and 9, 26.4; and for 10 and 11, 26.5.
 

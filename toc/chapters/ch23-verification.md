@@ -37,7 +37,9 @@ The language has no functions, arrays, or pointers. But it has loops, and loops 
 The **memory** gives each variable its value. A run begins with some memory. There are four possibilities: it comes to the end of the program, with a new memory; it fails at an `assert`; it is stopped by an `assume`; or it never ends. A **condition** is a statement about the memory that is true or false, such as *x* < *y* + 1.
 
 <div class="thm" id="thm-23-1" data-status="definition" data-uses="">
+
 **Definition 23.1 (triple).** Let *P* and *Q* be conditions, and let *c* be a program. The **triple** {*P*} *c* {*Q*} is **true** if the following holds for every memory in which *P* is true: the run of *c* from this memory does not fail, and if it comes to the end of *c*, then *Q* is true in the memory at the end.
+
 </div>
 
 *P* is what the program may expect. It is called the **precondition**. *Q* is what the program promises, the **postcondition**. A condition inside of the program, behind `assert`, is called an **assertion**. For example, {*x* < 10} `x = x + 1;` {*x* < 11} is true.
@@ -47,6 +49,7 @@ A triple says nothing about a run that never ends. So {0 = 0} `while (0 == 0) { 
 Can a program find out which triples are true?
 
 <div class="thm" id="thm-23-2" data-status="proved" data-uses="13.5 13.9 14.2 14.6 23.1">
+
 **Theorem 23.2 (no perfect checker).** Look at the triples {*P*} *c* {*Q*} in which *P* and *Q* are written as conditions of W.
 
 (a) For W without limits, the set of all true triples is not recognizable.
@@ -54,20 +57,23 @@ Can a program find out which triples are true?
 (b) For W without limits, there is no decidable language *R* with this property: a triple is true if and only if there is a word *t* over {0, 1} (its "proof") such that the triple, the sign #, and *t* form a word in *R*.
 
 (c) For W with *w* bits, a program can decide which triples are true.
+
 </div>
 <div class="proof">
+
 1. *Programs with two counters become programs of W.* Let *p* be a program with two counters as in Theorem 14.6. We write a program *c* of W with the variables *x*, *y* (the counters) and *z* (the number of the current line). It begins with `x = 0; y = 0;`, and *z* gets the number of the first line. Then comes a loop, which runs as long as *z* is not the number of a line with a stop. In the loop, one `if` for each line of *p* does what this line says. For example, if line 3 is "if *x* is 0, go to line 5, otherwise subtract 1 and go to line 7", we write `if (z == 3) { if (x == 0) { z = 5; } else { x = x - 1; z = 7; } } else { ... }`. Each round of the loop does one instruction of *p*.
 2. So the run of *c* ends if and only if *p* stops when both counters are 0 at the beginning. *c* contains no `assert`. So the triple {0 = 0} *c* {0 = 1} is true if and only if the run of *c* never ends, and this is the case if and only if *p* never stops.
 3. Let *N* be the set of all programs with two counters that never stop from 0 and 0. The function that writes the triple of step 2 for *p* is a reduction from *N* to the set of true triples. (Words that are not such programs go to a false triple, for example {0 = 0} `assert (0 == 1);` {0 = 0}.)
 4. *N* is not recognizable. For its complement is recognizable: carry out the program, and say yes when it stops. (This also needs a test whether the input is such a program at all, which is easy.) If *N* were recognizable, too, both would be decidable by Theorem 13.5. This contradicts Theorem 14.6.
 5. By Theorem 14.2(b), the set of true triples is not recognizable. This shows (a).
 6. *(b)* Suppose that such an *R* exists. The alphabet of the triples does not contain #. Remove from *R* all words in which the part before the first # is not a triple. *R* is still decidable. Then the set of true triples would be recognizable by Theorem 13.9. This contradicts (a).
-7. *(c)* Let *v* be the number of variables in the triple. There are only $2^{wv}$ memories. For each one in which *P* is true, carry out *c*. The next step depends only on the place in the program and on the memory. If *c* has *k* places, there are at most $k \times 2^{wv}$ such pairs. So a run with more steps comes to the same pair twice, and it never ends. Stop it then. In all other cases, look whether the run fails, and whether *Q* is true at the end.
+7. *(c)* Let *v* be the number of variables in the triple. There are only $`2^{wv}`$ memories. For each one in which *P* is true, carry out *c*. The next step depends only on the place in the program and on the memory. If *c* has *k* places, there are at most $`k \times 2^{wv}`$ such pairs. So a run with more steps comes to the same pair twice, and it never ends. Stop it then. In all other cases, look whether the run fails, and whether *Q* is true at the end.
+
 </div>
 
 Part (b) is worth a second look. It says more than "our tools are not good enough". Whatever we accept as a proof: as long as a program can check it, and as long as no false triple has a proof, some true triples have no proof. (Chapter 18 tells the same story for statements about numbers.)
 
-Part (c) sounds better, but the method is hopeless in practice. Three variables with 32 bits have $2^{96}$ memories. We need a better way to talk about many memories at once.
+Part (c) sounds better, but the method is hopeless in practice. Three variables with 32 bits have $`2^{96}`$ memories. We need a better way to talk about many memories at once.
 
 ### Check yourself
 
@@ -90,7 +96,9 @@ In 1969, Tony Hoare gave a small set of rules for proving triples [2]. He used i
 The first rule is for `x = e;`, and it goes *backward*. We want *Q* to be true afterward. What must be true before?
 
 <div class="thm" id="thm-23-3" data-status="definition" data-uses="23.1">
+
 **Definition 23.3 (replacing).** Let *Q* be a condition, *x* a variable, and *e* an expression. ***Q*[*x* ← *e*]** is the condition that is true in a memory *m* if and only if *Q* is true in the memory that one gets from *m* by storing the value of *e* (calculated in *m*) in *x*.
+
 </div>
 
 If *Q* is written as a formula, one gets *Q*[*x* ← *e*] by writing (*e*) at each place where *x* stands in *Q*. For example, let *Q* be *x* < 11, and let the statement be `x = x + 1;`. Then *Q*[*x* ← *x* + 1] is (*x* + 1) < 11. For numbers without limits, this is *x* < 10. This is no guess. It is a calculation.
@@ -121,9 +129,12 @@ Let us read Figure 23.1. The invariant is 2*s* = *i*(*i* + 1). At the end of the
 Are the rules themselves right? Rules with this property are called **sound**.
 
 <div class="thm" id="thm-23-4" data-status="proved" data-uses="23.1 23.3">
+
 **Theorem 23.4 (the rules are right).** If one can derive {*P*} *c* {*Q*} with the rules of Table 23.2, then {*P*} *c* {*Q*} is true.
+
 </div>
 <div class="proof">
+
 *Idea.* We show for each rule: if the triples above are true, the new one is true, too. Then the theorem follows by induction over the number of steps in the derivation.
 
 1. *Assignment.* Let *Q*[*x* ← *e*] be true in *m*. The statement changes *m* into exactly the memory of which Definition 23.3 speaks. So *Q* is true there.
@@ -133,14 +144,18 @@ Are the rules themselves right? Rules with this property are called **sound**.
 5. So the run never fails: a failure would happen in some round, and this round began with *I* and *b*. If the loop ends, the run was at the condition *b* for the last time, *I* was true, and *b* was false.
 6. *Assume.* If the run comes to the end, *b* was true, and the memory did not change. So *P* and *b* are true. *Assert.* *b* is true at the beginning, so the run does not fail, and the memory does not change.
 7. *Logic.* If *P* is true at the beginning, *P*′ is true. By the triple for *P*′ and *Q*′, the run does not fail, and at its end, *Q*′ is true, and so *Q*.
+
 </div>
 
 And the other direction? Can one derive *every* true triple? This seems to contradict Theorem 23.2(b). It does not, because of the rule "logic". This rule uses statements such as "*P* implies *P*′", and nothing says that a program can find out whether they are true. If somebody tells us all these facts, the rules are enough. In this sense, they are **complete**. The proof below is a standard one (see for example [18], Chapter 7).
 
 <div class="thm" id="thm-23-5" data-status="proved" data-uses="23.1 23.3">
+
 **Theorem 23.5 (the rules are enough).** Let conditions be *any* sets of memories, and let the rule "logic" be allowed whenever its two implications are true. Then one can derive every true triple.
+
 </div>
 <div class="proof">
+
 1. For a program *c* and a condition *Q*, let *W*(*c*, *Q*) be the set of all memories from which the run of *c* does not fail and, if it comes to the end, ends with *Q*. If {*P*} *c* {*Q*} is true, then *P* implies *W*(*c*, *Q*). So with "logic", it is enough to derive {*W*(*c*, *Q*)} *c* {*Q*} for all *c* and *Q*. We do this by induction over the structure of *c*.
 2. *Assignment.* *W*(`x = e;`, *Q*) is *Q*[*x* ← *e*]. Use the rule.
 3. *Two parts.* Let *R* = *W*(*d*, *Q*). A run of *c* *d* from *m* is good if and only if the run of *c* does not fail and, if it ends, ends in *R*. So *W*(*c* *d*, *Q*) = *W*(*c*, *R*). By the induction hypothesis, we have derived {*W*(*c*, *R*)} *c* {*R*} and {*R*} *d* {*Q*}.
@@ -148,6 +163,7 @@ And the other direction? Can one derive *every* true triple? This seems to contr
 5. *While.* Let *I* be *W*(`while (b) {` *c* `}`, *Q*). We show that {*I* and *b*} *c* {*I*} is true. Take a memory in *I* in which *b* is true. The run of the loop begins with a round. This round does not fail. If it ends with a memory *m*, then the rest of the run is a run of the loop from *m*, and it is good. So *m* is in *I*.
 6. By step 1 and the induction hypothesis for *c*, we can derive {*I* and *b*} *c* {*I*}. The rule for `while` gives {*I*} `while (b) {` *c* `}` {*I* and not *b*}. If *I* is true and *b* is false, the loop ends at once with this memory, so *Q* is true. "Logic" gives {*I*} `while (b) {` *c* `}` {*Q*}.
 7. *Assume.* *W*(`assume (b);`, *Q*) contains the memories in which *b* is false or *Q* is true. With *P* = *W*(...), the rule gives *P* and *b* at the end, and this implies *Q*. *Assert.* *W*(`assert (b);`, *Q*) contains the memories in which *b* and *Q* are true. Use the rule with *P* = *Q*, and then "logic".
+
 </div>
 
 This proof uses sets that nobody has to write down. If conditions must be written in some language, the question becomes: can this language express the sets *W*(*c*, *Q*)? In 1978, Stephen Cook proved a theorem of this form [4]. It is called *relative completeness*: complete, if the language of conditions is strong enough, and if all true implications are given for free.
@@ -216,13 +232,17 @@ In its run, *a* ≤ 5 is true at each visit. But *a* ≤ 5 is *not* an invariant
 **Does it end?** For this, find a number that becomes smaller in each round and that cannot become smaller forever.
 
 <div class="thm" id="thm-23-6" data-status="proved" data-uses="23.1">
+
 **Theorem 23.6 (coming to an end).** Let *I* be a condition, let `while (b) {` *c* `}` be a loop, and let *t* be an expression whose values are whole numbers. Suppose that for every memory in which *I* and *b* are true: *t* ≥ 0; the run of *c* comes to the end of *c*; and at the end, *I* is true, and *t* is smaller than before. Then the loop ends for every memory in which *I* is true. If *t* has the value *k* ≥ 0 at the beginning, there are at most *k* + 1 rounds.
+
 </div>
 <div class="proof">
+
 1. By induction, *I* is true at each visit of the condition *b*, and each round that begins comes to its end.
 2. Let *t* be *k* at the beginning. In each round, *t* loses at least 1. So after *j* rounds, *t* ≤ *k* − *j*.
 3. If another round begins after *j* rounds, then *I* and *b* are true, so *t* ≥ 0. With step 2, *j* ≤ *k*. So a round can begin only after 0, 1, ..., *k* rounds. These are at most *k* + 1 rounds.
 4. If *t* < 0 at the beginning, then *b* is false, and there is no round.
+
 </div>
 
 For the addition, *t* is *n* − *i*. For the multiplication, it is *y*. For the binary search, it is *h* − *l*. (All this is for numbers without limits. In Section 23.6, we will see what can happen with *w* bits.) No program can decide for every loop whether it ends (Theorem 14.6). So a tool that looks for such a *t* must sometimes say "I do not know". There are even short loops for which nobody has been able to answer the question: for the loop "halve an even number, and replace an odd number *n* by 3*n* + 1, until it is 1", nobody knows whether it ends for every number ≥ 1. (This is called the Collatz problem.)
@@ -259,18 +279,22 @@ The idea is to replace the loop by a piece of program *without* a loop, which ch
 Why does it look like this? The first `assert` checks that the invariant is true at the beginning. Then the program forgets everything about the variables that the loop changes, and it only keeps the invariant. (It still knows the variables that the loop does *not* change.) So it stands at the beginning of *any* round, not of a special one. If *b* is true, it does one round and checks the invariant again. If *b* is false, it goes on behind the loop, and about the changed variables, it knows only *I* and not *b*. This is exactly the rule for `while`. The construction is well known. Barnett and Leino describe a version of it for programs with jumps [19].
 
 <div class="thm" id="thm-23-7" data-status="proved" data-uses="23.1">
+
 **Theorem 23.7 (loops with invariants).** Let *c* be a program in which each loop has an invariant. Let *c*′ be the program without loops that one gets when each loop is replaced as in Figure 23.4. If no run of *c*′ from a memory *m* fails, then no run of *c* from *m* fails. And if a run of *c* from *m* then comes to the end, there is a run of *c*′ from *m* that ends with the same memory.
+
 </div>
 <div class="proof">
+
 *Idea.* The new program has *more* runs than the old one. If none of them is bad, then none of the old ones is.
 
 1. For two programs *c* and *d*, let us say that *d* **covers** *c* if this holds for each memory *m*: if no run of *d* from *m* fails, then no run of *c* from *m* fails, and each memory with which a run of *c* from *m* can end is also possible for *d*. The theorem says that *c*′ covers *c*.
-2. *One loop.* Let *L* be `while (b) {` *c* `}` with the invariant *I*, and let *L*′ be its replacement, with the same body *c*. We show that *L*′ covers *L*. Suppose that no run of *L*′ from *m* fails. Look at a run of *L* from *m*, and let $m_0 = m, m_1, m_2, \dots$ be the memories at its visits to the condition *b*.
-3. We show by induction that *I* is true in each $m_i$. In $m_0$ it is true, because the first `assert` of *L*′ does not fail. Let *I* be true in $m_i$, and let there be another visit. So *b* is true in $m_i$. The memories *m* and $m_i$ differ only in variables that the body can change. So there is a run of *L*′ that chooses exactly the values of $m_i$. It passes `assume (I)`, goes into the body, and can do the same as our run of *L* does there. It comes to the end with the memory $m_{i+1}$. The second `assert` does not fail. So *I* is true in $m_{i+1}$.
-4. In the same way, our run of *L* cannot fail in the round that begins with $m_i$: a run of *L*′ would fail, too.
-5. If our run of *L* ends, then *b* is false in the last memory $m_k$. A run of *L*′ can choose the values of $m_k$. It passes `assume (I)` by step 3, does not go into the body, and ends with $m_k$. So *L*′ covers *L*.
+2. *One loop.* Let *L* be `while (b) {` *c* `}` with the invariant *I*, and let *L*′ be its replacement, with the same body *c*. We show that *L*′ covers *L*. Suppose that no run of *L*′ from *m* fails. Look at a run of *L* from *m*, and let $`m_0 = m, m_1, m_2, \dots`$ be the memories at its visits to the condition *b*.
+3. We show by induction that *I* is true in each $`m_i`$. In $`m_0`$ it is true, because the first `assert` of *L*′ does not fail. Let *I* be true in $`m_i`$, and let there be another visit. So *b* is true in $`m_i`$. The memories *m* and $`m_i`$ differ only in variables that the body can change. So there is a run of *L*′ that chooses exactly the values of $`m_i`$. It passes `assume (I)`, goes into the body, and can do the same as our run of *L* does there. It comes to the end with the memory $`m_{i+1}`$. The second `assert` does not fail. So *I* is true in $`m_{i+1}`$.
+4. In the same way, our run of *L* cannot fail in the round that begins with $`m_i`$: a run of *L*′ would fail, too.
+5. If our run of *L* ends, then *b* is false in the last memory $`m_k`$. A run of *L*′ can choose the values of $`m_k`$. It passes `assume (I)` by step 3, does not go into the body, and ends with $`m_k`$. So *L*′ covers *L*.
 6. *Parts of programs.* If *d* covers *c*, then one can replace *c* by *d* inside of a larger program, and the new one covers the old one. For two parts one after the other: suppose that no run of *d* *e* from *m* fails. Then no run of *d* from *m* fails. So no run of *c* fails, and each end of *c* is an end of *d*. From there, *e* does not fail, and it can end in the same way. For *e* *c* and *e* *d*, and for `if`, the argument is the same. For a loop with the body *c* or *d*: use the argument for each round, one after the other.
 7. If *e* covers *d*, and *d* covers *c*, then *e* covers *c*. So we can replace all loops one after the other, beginning with the ones that contain no other loop. After each replacement, the new program covers the old one, by steps 5 and 6.
+
 </div>
 
 The theorem has only one direction. If a run of *c*′ fails, there are three possible reasons. The program has an error. Or the invariant is false at some visit. Or it is true, but too weak. A tool cannot always tell us which one it is.
@@ -315,14 +339,18 @@ With them, we add as on paper, from right to left, with a carry. Look at one pla
 To compare *x* < *y*, go from the lowest bit to the highest one, and keep a literal *r*, "smaller until now". At the beginning, *r* is false. At each place, *r* becomes choose(differ(*a*, *b*), *b*, *r*): if the bits are different, then *x* is smaller exactly if *y* has the 1. The highest place comes last, so it has the last word. For *x* − *y*, calculate *x* + (*y* with all bits turned around) + 1.
 
 <div class="thm" id="thm-23-8" data-status="proved" data-uses="">
+
 **Theorem 23.8 (calculating with clauses).** Let *x* and *y* be numbers with *w* bits, given by literals. For each choice of values for these literals, there is exactly one way to choose the values of the new variables so that all clauses of the gates are true. And then the results of the calculations above are *x* + *y* and *x* − *y* (without the carry out of the highest place) and the answer to "*x* < *y*?".
+
 </div>
 <div class="proof">
+
 1. *One gate.* For both: if *a* and *b* are true, the third clause forces *r*, and the others are true. If one of them is false, one of the first two clauses forces ¬*r*, and the third one is true. For choose: if *c* is true, the last two clauses are true, and the first two say that *r* has the value of *a*. If *c* is false, it is the other way around, with *b*. For differ: if *a* is true, *r* is ¬*b*, and otherwise it is *b*. So *r* is true if and only if exactly one of them is true.
 2. *Many gates.* Each gate only uses literals that exist already. So the values of the new variables are fixed one after the other, each in exactly one way.
-3. *Adding.* Let $c_0$ be the carry at the beginning, and $c_i$ the carry into place *i*. We show by induction: the first *i* result bits, read as a number, plus $c_i \times 2^i$, are the sum of the first *i* bits of *x*, the first *i* bits of *y*, and $c_0$. For *i* = 0, both sides are $c_0$. For the step, we must see that the result bit *s* and the new carry $c_{i+1}$ satisfy *s* + 2$c_{i+1}$ = *a* + *b* + $c_i$. If *a* and *b* are different, the right side is 1 + $c_i$: then *s* is ¬$c_i$, and the new carry is $c_i$. Both sides are 1 for $c_i$ = 0, and both are 2 for $c_i$ = 1. If *a* = *b*, the right side is 2*a* + $c_i$: then *s* is $c_i$, and the new carry is *a*. For *i* = *w*, this is the claim: the lost carry counts $2^w$.
-4. *Subtracting.* The number *y* with all bits turned around is $2^w - 1 - y$. So the sum is *x* + $2^w$ − 1 − *y* + 1 = *x* − *y* + $2^w$. Without multiples of $2^w$, this is *x* − *y*.
-5. *Comparing.* By induction over *i*, *r* says after *i* places whether the first *i* bits of *x* form a smaller number than those of *y*. If the next bits are different, they decide, because $2^i$ is larger than every number with *i* bits. If they are equal, nothing changes.
+3. *Adding.* Let $`c_0`$ be the carry at the beginning, and $`c_i`$ the carry into place *i*. We show by induction: the first *i* result bits, read as a number, plus $`c_i \times 2^i`$, are the sum of the first *i* bits of *x*, the first *i* bits of *y*, and $`c_0`$. For *i* = 0, both sides are $`c_0`$. For the step, we must see that the result bit *s* and the new carry $`c_{i+1}`$ satisfy *s* + 2$`c_{i+1}`$ = *a* + *b* + $`c_i`$. If *a* and *b* are different, the right side is 1 + $`c_i`$: then *s* is ¬$`c_i`$, and the new carry is $`c_i`$. Both sides are 1 for $`c_i`$ = 0, and both are 2 for $`c_i`$ = 1. If *a* = *b*, the right side is 2*a* + $`c_i`$: then *s* is $`c_i`$, and the new carry is *a*. For *i* = *w*, this is the claim: the lost carry counts $`2^w`$.
+4. *Subtracting.* The number *y* with all bits turned around is $`2^w - 1 - y`$. So the sum is *x* + $`2^w`$ − 1 − *y* + 1 = *x* − *y* + $`2^w`$. Without multiples of $`2^w`$, this is *x* − *y*.
+5. *Comparing.* By induction over *i*, *r* says after *i* places whether the first *i* bits of *x* form a smaller number than those of *y*. If the next bits are different, they decide, because $`2^i`$ is larger than every number with *i* bits. If they are equal, nothing changes.
+
 </div>
 
 Multiplication is a sum of shifted numbers, as on paper. It needs about *w* additions, so about *w*² gates. The condition *x* = *y* needs one differ and one both for each place. Dividing by 2 needs no gate: each bit moves one place down. The other conditions are built from these: *x* ≤ *y* is not (*y* < *x*), and "*a* or *b*" is not (not *a* and not *b*).
@@ -337,16 +365,20 @@ Multiplication is a sum of shifted numbers, as on paper. It needs about *w* addi
 - `while` without an invariant: we write down at most *k* rounds, one behind the other, each as an `if` inside of the one before. If *b* is still true after *k* rounds, the run is stopped, as with an `assume`.
 
 <div class="thm" id="thm-23-9" data-status="proved" data-uses="23.8">
+
 **Theorem 23.9 (bounded model checking).** Let *c* be a program of W with *w* bits and without `inv` (it may contain `any`), and let *k* ≥ 0. We translate it as described, and we add the clause (*fail*). The formula is satisfiable if and only if some run of *c* fails in which each loop, each time when the run comes to it, begins at most *k* rounds. The values of the bits at the beginning (and of the bits for `any`) describe such a run.
+
 </div>
 <div class="proof">
-1. Replace each `while (b) {` *c* `}` by *k* rounds: let $L_0$ be `assume (!b);`, and let $L_{j+1}$ be `if (b) {` *c* $L_j$ `}`. A run of $L_k$ does the same as the loop if at most *k* rounds begin. Otherwise, the run is stopped by the `assume` in $L_0$. So the runs of the new program that fail are exactly the runs in the theorem. From now on, *c* has no loops.
+
+1. Replace each `while (b) {` *c* `}` by *k* rounds: let $`L_0`$ be `assume (!b);`, and let $`L_{j+1}`$ be `if (b) {` *c* $`L_j`$ `}`. A run of $`L_k`$ does the same as the loop if at most *k* rounds begin. Otherwise, the run is stopped by the `assume` in $`L_0`$. So the runs of the new program that fail are exactly the runs in the theorem. From now on, *c* has no loops.
 2. Fix values for the bits at the beginning and for all bits of `any`. This fixes one run. By Theorem 23.8, the values of all other variables are then fixed, too.
 3. We show by induction over the structure of *c*: suppose that the literals before a piece *c* describe the situation correctly. This means: *here* is true if and only if the run comes to this place; *fail* is true if and only if the run has failed before; and *if* the run comes to this place, the literals of the variables have the values in the memory. Then the literals behind *c* describe the situation there correctly.
 4. *Assignment, any, assume, assert:* this is what the description says, with Theorem 23.8 for the calculations. (If the run does not come to this place, *here* is false and stays false, and *fail* does not change.)
 5. *Two parts:* use the induction hypothesis twice.
 6. *If:* If the run comes to the `if`, it goes into exactly one part, and for this part, both(*here*, *b*) or both(*here*, ¬*b*) is true. For the other part, the literal is false, so nothing there changes *fail*. By the induction hypothesis, the literals behind the part that was used are right, and choose with *b* takes exactly these. If the run does not come to the `if`, both literals are false. So *here* is false afterward, and *fail* does not change.
 7. At the beginning, the literals are right: *here* is true, and *fail* is false. So at the end, *fail* is true if and only if the run fails. The clause (*fail*) can be satisfied if and only if this happens for some values at the beginning.
+
 </div>
 
 We have met bounded model checking in Chapter 20, for machines with a fixed number of states. Here, the same idea works for programs. A loop with `inv` is first replaced as in Section 23.4.
@@ -369,7 +401,7 @@ failure: i = 0 n = 6 s = 0
 
 With 5 rounds, there is no failure. With 6 rounds, the tool finds *n* = 6: the sum is 21, and with 4 bits, this is 5. So a bounded check is a very good *test*. It finds every error that needs at most *k* rounds. But "no failure" is no proof for all runs.
 
-With one loop, the formula grows in proportion to *k*. For *d* loops inside of each other, there are about $k^d$ copies of the innermost body. This is one reason why *k* is often small.
+With one loop, the formula grows in proportion to *k*. For *d* loops inside of each other, there are about $`k^d`$ copies of the innermost body. This is one reason why *k* is often small.
 
 ### Check yourself
 
@@ -669,9 +701,9 @@ Allow 2 hours, on paper. If nothing else is said, numbers have no limits. Questi
 4. *I*: 0 ≤ *r* and *r*² ≤ *n*. True at the beginning, because 0 ≤ *n*. A round begins only if (*r* + 1)² ≤ *n*, so *I* is true for the new *r*. At the end, *r*² ≤ *n* < (*r* + 1)². The number is *n* − *r*: it loses 1 in each round. If a round begins, *r* + 1 ≤ (*r* + 1)² ≤ *n*, so it is ≥ 0.
 5. *I*: 0 < *x*, 0 < *y*, and *x* and *y* have the same common divisors as *a* and *b*. For a round with *x* < *y*: each number that divides *x* and *y* divides *x* and *y* − *x*. And each number that divides *x* and *y* − *x* divides *x* and (*y* − *x*) + *x* = *y*. Also, *y* − *x* > 0. The other case is the same, because *x* ≠ *y*. The number *x* + *y* is ≥ 0 and becomes smaller, because *x* and *y* are > 0. At the end, *x* = *y*, and the largest common divisor of *x* and *x* is *x*.
 6. From *x* = 99, a round begins and gives 101. An invariant is *x* ≤ 100 and *x* = 2*y*. If *x* < 100 and *x* = 2*y*, then *x* is even, so *x* ≤ 98. The new *x* is at most 100, and *x* + 2 = 2(*y* + 1). At the end, *x* ≥ 100 and *x* ≤ 100.
-7. Each step replaces each *x* by two. So there are $2^n$ letters *x*. In the formula, the value of *x* + *x* gets a name (the new variables), and the next statement uses the name. So each statement adds only one addition.
-8. *In NP:* the certificate is the memory at the beginning, for the variables that appear in the program. It has at most *w* × (length of the program) bits. The check carries out the program. There are no loops, so each statement runs at most once, and calculations with *w* bits are polynomial. *Hard:* let *F* be a formula of SAT with the variables $x_1, \dots, x_n$. Take *w* = 1 and the program `assert (!(F));`, in which each literal $x_i$ is written as `x_i == 1`, and ¬$x_i$ as `x_i == 0`. Some run fails if and only if some values make *F* true. The translation is fast. (W has only the names *a* to *z* in the lab. Here we allow names with numbers.)
-9. Let the program have *v* variables and *k* places. As in step 7 of Theorem 23.2, each run can be stopped after $k \times 2^v$ steps. There are $2^v$ memories at the beginning. So there are at most $k \times 4^v$ steps together, and each takes polynomial time. This is in EXP, because *k* and *v* are at most the length of the input. In question 8, the check was fast because each run is short. A run with loops can have exponentially many steps. (For this problem, nobody knows a short certificate.)
+7. Each step replaces each *x* by two. So there are $`2^n`$ letters *x*. In the formula, the value of *x* + *x* gets a name (the new variables), and the next statement uses the name. So each statement adds only one addition.
+8. *In NP:* the certificate is the memory at the beginning, for the variables that appear in the program. It has at most *w* × (length of the program) bits. The check carries out the program. There are no loops, so each statement runs at most once, and calculations with *w* bits are polynomial. *Hard:* let *F* be a formula of SAT with the variables $`x_1, \dots, x_n`$. Take *w* = 1 and the program `assert (!(F));`, in which each literal $`x_i`$ is written as `x_i == 1`, and ¬$`x_i`$ as `x_i == 0`. Some run fails if and only if some values make *F* true. The translation is fast. (W has only the names *a* to *z* in the lab. Here we allow names with numbers.)
+9. Let the program have *v* variables and *k* places. As in step 7 of Theorem 23.2, each run can be stopped after $`k \times 2^v`$ steps. There are $`2^v`$ memories at the beginning. So there are at most $`k \times 4^v`$ steps together, and each takes polynomial time. This is in EXP, because *k* and *v* are at most the length of the input. In question 8, the check was fast because each run is short. A run with loops can have exponentially many steps. (For this problem, nobody knows a short certificate.)
 10. (a) The one at the end of the round: from *a* = 4, the round gives *a* = 5. This invariant is false at the last visit. (b) The one behind the loop: *a* can be any number that is at least 5, for example 9. This invariant is true, but too weak. (c) None. After the loop, *a* ≤ 5 is true and *a* < 5 is false. (d) Not always. For example, `assert (x <= 15);` never fails with 4 bits, but it fails with 8 bits for *x* = 16.
 11. A triple is not true if and only if there is a memory with *P* from which the run fails, or ends with a memory in which *Q* is false. For *k* = 1, 2, 3, ..., take all memories in which the variables of the triple are between −*k* and *k*, and carry out *k* steps from each. If such a run is found, say yes. *Testing:* a program that tests more and more inputs for more and more steps finds every error at some time. *Proving:* if there is no error, this search never ends. By Theorem 23.2(a), there is no search that always finds a sign that all is well.
 12. Suppose that it says "I do not know" only for finitely many programs without an error. Then we recognize the programs without an error: if the program is in this finite list, say yes. Otherwise, start the tool, and say yes if it says "right". (The proofs are checked, so it is never wrong.) But for a program *c* as in the proof of Theorem 23.2, `c assert (0 == 1);` has no error if and only if *c* never ends. We would recognize the set *N* there, and this is impossible.

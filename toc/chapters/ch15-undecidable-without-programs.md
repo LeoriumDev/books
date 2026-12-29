@@ -21,7 +21,9 @@ You need Chapters 9 and 12 to 14.
 Here is a small game. You have the word *abab* and one rule: *ab* → *ba*. You may replace any *ab* in the word by *ba*. Can you reach *bbaa*? Yes: *abab*, *baab*, *baba*, *bbaa*. Can you reach *aabb*? No, because every step moves an *a* to the right.
 
 <div class="thm" id="thm-15-1" data-status="definition" data-uses="">
+
 **Definition 15.1 (system of rules).** A **system of rules** is a finite list of rules *l* → *r*, where *l* and *r* are words that are not empty. A **step** replaces one occurrence of *l* in a word by *r*, where *l* → *r* is one of the rules. The word *x* **can be turned into** *y* if there is a list of zero or more steps that leads from *x* to *y*.
+
 </div>
 
 Other names are *string rewriting system* and *semi-Thue system*, after Axel Thue, who studied such questions in 1914.
@@ -31,11 +33,14 @@ In the small game, it was easy to say what can be reached. How hard can this be,
 We write a situation of a machine as a word, as in Theorem 14.7: the symbols on the tape, and the state directly before the symbol under the head. This time, we put brackets around it. For example, [1*start*0] means: the tape contains 10, the head is on the 0, and the state is *start*.
 
 <div class="thm" id="thm-15-2" data-status="proved" data-uses="12.1 12.2 12.4 13.2 13.4 15.1">
+
 **Theorem 15.2 (machines and rules).** (a) For each Turing machine *M* with one tape, one can write a system of rules such that for each input *w*: *M* accepts *w* if and only if the word [*start* *w*] can be turned into the word [*yes*].
 
 (b) The following question is undecidable: given a system of rules and two words *x* and *y*, can *x* be turned into *y*? It stays undecidable if the system and *y* are fixed, and only *x* is given.
+
 </div>
 <div class="proof">
+
 *Idea.* One rule of the machine becomes a few rules for words. At the end, the state *yes* eats everything around it, so that only one last word is possible.
 
 1. First add the missing rules of *M*, which go to *no*. The letters of our words are the symbols, the states, and the two brackets. These must all be different signs; if not, give some of them new names.
@@ -45,6 +50,7 @@ We write a situation of a machine as a word, as in Theorem 14.7: the symbols on 
 5. *If M accepts w.* Each step of *M* is one step with the rules of point 2, sometimes after a new blank from point 3. So we come to a word that contains *yes*. Then *yes* eats all symbols, and [*yes*] is left.
 6. *If [start w] can be turned into [yes].* In each step, exactly one state is in the word. As long as this is not *yes*, there is at most one possible step: if a symbol *s* stands behind the state *q*, only the rule of *M* for *q* and *s* fits, and for *D* = L, the sign before *q* decides which version. If a bracket stands behind the state, only point 3 fits. And with *no*, nothing fits. So the words show the run of *M*, one situation after the other. At some time, *yes* appears. So *M* accepts *w*.
 7. *(b)* By Theorems 13.2 and 12.4, there is a machine with one tape that recognizes ACCEPT. Take its system of rules from (a), and *y* = [*yes*]. If one could decide whether [*start* *w*] can be turned into *y*, one could decide ACCEPT. This contradicts Theorem 13.4.
+
 </div>
 
 <figure>
@@ -71,7 +77,9 @@ There is something to learn from the proof. For a fixed machine, the system of r
 A context-free grammar replaces one variable at a time, and it does not look at the neighbors. If we allow whole rows on the left side of a rule, we get a system of rules that produces a language.
 
 <div class="thm" id="thm-15-3" data-status="definition" data-uses="9.1">
+
 **Definition 15.3 (general grammar).** A **general grammar** is like a context-free grammar, but its rules have the form α → β, where α and β are finite rows of variables and characters, and α contains at least one variable. β may be empty. A step replaces one occurrence of α in a row by β. The language of the grammar is the set of all words over Σ that can be reached from the start variable.
+
 </div>
 
 Other names are *unrestricted grammar* and *type-0 grammar*.
@@ -79,9 +87,12 @@ Other names are *unrestricted grammar* and *type-0 grammar*.
 What can such grammars describe? The words are produced, not read. Still, the answer is an old friend.
 
 <div class="thm" id="thm-15-4" data-status="proved" data-uses="12.2 12.4 15.2 15.3">
+
 **Theorem 15.4 (general grammars and machines).** A language is the language of a general grammar if and only if it is recognizable.
+
 </div>
 <div class="proof">
+
 *Idea.* For one direction, try all derivations. For the other direction, let the run go *backward*: begin with [*yes*], and guess how the machine came there.
 
 1. *From a grammar to a machine.* For the input *w*, a machine calculates all rows that can be reached from the start variable in 1 step, in 2 steps, in 3 steps, and so on. For each number of steps, there are only finitely many rows. If *w* is among them, the machine says yes.
@@ -90,6 +101,7 @@ What can such grammars describe? The words are produced, not read. Still, the an
 4. *Every word of L is produced.* If *M* accepts *w*, then [*start* *w*] can be turned into [*yes*]. So the reversed rules lead from [*yes*] to [*start* *w*]. Then the last two rules remove the beginning and the right bracket. This leaves *w*.
 5. *Nothing else is produced.* Look at a derivation of a word *w* ∈ Σ\*. It begins with *A* ⇒ [*yes*]. The right bracket is removed at some time. No later step needs it, so we may do this step last. Each reversed rule keeps exactly one state in the row, and in the end, there is no state. So the rule [*start* → ε was used. After it, no reversed rule fits any more, because there is no state. So the reversed rules came first. They led to a row [*start* *z*], and then only the two ends were removed. So *z* = *w*.
 6. So the reversed rules lead from [*yes*] to [*start* *w*]. So [*start* *w*] can be turned into [*yes*], and by Theorem 15.2(a), *M* accepts *w*.
+
 </div>
 
 <figure>
@@ -134,27 +146,31 @@ Now a puzzle for a rainy day. A **tile** has a word at the top and a word at the
 Try these three kinds, written as top/bottom: *ba*/*b*, *a*/*bba*, *b*/*a*. They look harmless. But the shortest solution has 30 tiles. (The lab finds it.) So a short puzzle can need a long solution. And how long should you search before you give up?
 
 <div class="thm" id="thm-15-5" data-status="proved" data-uses="14.1 14.2 15.1 15.2">
+
 **Theorem 15.5 (Post's correspondence problem).** Given is a finite list of tiles, each with two words that are not empty. A **solution** is a row of one or more tiles from the list, in which each tile may be used many times, such that the words at the top, one after the other, give the same word as the words at the bottom. The following questions are undecidable:
 
 (a) Is there a solution that begins with the first tile of the list?
 
 (b) Is there any solution?
+
 </div>
 <div class="proof">
+
 *Idea.* The common word of top and bottom is the whole way from *x* to *y*. The bottom is always one step ahead of the top. To catch up, the top must repeat what the bottom has said, and so it forces the bottom to go on.
 
-1. *The tiles for (a).* Let a system of rules and two words *x* and *y* be given, not empty. (We only need words that are not empty: in Theorem 15.2, each has two brackets.) We use two new signs | and \$. The *first tile* has | at the top and |*x*| at the bottom. The *last tile* has *y*|\$ at the top and \$ at the bottom. For each letter *a* that appears in *x*, *y*, or the rules, there is a *copy tile* with *a* at the top and at the bottom. The *bar tile* has | at the top and at the bottom. And for each rule *l* → *r*, there is a *rule tile* with *l* at the top and *r* at the bottom.
-2. *From a way to a solution.* Let $x = u_0, u_1, \ldots, u_k = y$ be a way, where each word comes from the one before by one step. Begin with the first tile. For each step from $u_i$ to $u_{i+1}$, put down copy tiles for the letters that do not change, and the tile of the rule in the right place. This gives $u_i$ at the top and $u_{i+1}$ at the bottom. Then put down the bar tile. At the end, put down the last tile. Now both rows are |$u_0$|$u_1$|...|$u_k$|\$.
-3. *From a solution to a way.* Take a solution that begins with the first tile. Count the signs |. The first tile has one more at the bottom than at the top. The last tile has one more at the top. All other tiles have equally many. So the first tile and the last tile are used equally often, and the last tile is used at least once. The sign \$ is only in the last tile, at the end of both words. So the first \$ at the top and the first \$ at the bottom belong to the same tile. Cut the row behind this tile. The top and the bottom are still equal, and now the last tile is used exactly once, at the end.
+1. *The tiles for (a).* Let a system of rules and two words *x* and *y* be given, not empty. (We only need words that are not empty: in Theorem 15.2, each has two brackets.) We use two new signs | and <span>$</span>. The *first tile* has | at the top and |*x*| at the bottom. The *last tile* has *y*|<span>$</span> at the top and <span>$</span> at the bottom. For each letter *a* that appears in *x*, *y*, or the rules, there is a *copy tile* with *a* at the top and at the bottom. The *bar tile* has | at the top and at the bottom. And for each rule *l* → *r*, there is a *rule tile* with *l* at the top and *r* at the bottom.
+2. *From a way to a solution.* Let $`x = u_0, u_1, \ldots, u_k = y`$ be a way, where each word comes from the one before by one step. Begin with the first tile. For each step from $`u_i`$ to $`u_{i+1}`$, put down copy tiles for the letters that do not change, and the tile of the rule in the right place. This gives $`u_i`$ at the top and $`u_{i+1}`$ at the bottom. Then put down the bar tile. At the end, put down the last tile. Now both rows are |$`u_0`$|$`u_1`$|...|$`u_k`$|<span>$</span>.
+3. *From a solution to a way.* Take a solution that begins with the first tile. Count the signs |. The first tile has one more at the bottom than at the top. The last tile has one more at the top. All other tiles have equally many. So the first tile and the last tile are used equally often, and the last tile is used at least once. The sign <span>$</span> is only in the last tile, at the end of both words. So the first <span>$</span> at the top and the first <span>$</span> at the bottom belong to the same tile. Cut the row behind this tile. The top and the bottom are still equal, and now the last tile is used exactly once, at the end.
 4. The same count for the shorter row shows that the first tile is used exactly once, too.
-5. Between them, there are only copy tiles, rule tiles, and bar tiles. Cut the row at the bar tiles into blocks. Let block *i* have the word $t_i$ at the top and $b_i$ at the bottom, for *i* = 1, ..., *m*. A block may be empty. A block consists of copy tiles and rule tiles, so $t_i$ can be turned into $b_i$: use the rules of its tiles one after the other.
-6. Now compare the two rows between the signs |. The top is |$t_1$|$t_2$|...|$t_m y$|\$, and the bottom is |*x*|$b_1$|...|$b_m$\$. So $t_1 = x$, then $t_2 = b_1$, $t_3 = b_2$, and so on, and $t_m y = b_{m-1}$, and $b_m$ is empty. (If *m* = 1, this means $t_1 y = x$.)
-7. No rule has an empty side. So the last block, with $b_m$ empty, has no tiles, and $t_m$ is empty, too. So $x = t_1$ can be turned into $b_1 = t_2$, this into $b_2 = t_3$, and so on, up to $b_{m-1} = y$. (If *m* = 1, then *x* = *y*.) So *x* can be turned into *y*.
+5. Between them, there are only copy tiles, rule tiles, and bar tiles. Cut the row at the bar tiles into blocks. Let block *i* have the word $`t_i`$ at the top and $`b_i`$ at the bottom, for *i* = 1, ..., *m*. A block may be empty. A block consists of copy tiles and rule tiles, so $`t_i`$ can be turned into $`b_i`$: use the rules of its tiles one after the other.
+6. Now compare the two rows between the signs |. The top is |$`t_1`$|$`t_2`$|...|$`t_m y`$|<span>$</span>, and the bottom is |*x*|$`b_1`$|...|$`b_m`$<span>$</span>. So $`t_1 = x`$, then $`t_2 = b_1`$, $`t_3 = b_2`$, and so on, and $`t_m y = b_{m-1}`$, and $`b_m`$ is empty. (If *m* = 1, this means $`t_1 y = x`$.)
+7. No rule has an empty side. So the last block, with $`b_m`$ empty, has no tiles, and $`t_m`$ is empty, too. So $`x = t_1`$ can be turned into $`b_1 = t_2`$, this into $`b_2 = t_3`$, and so on, up to $`b_{m-1} = y`$. (If *m* = 1, then *x* = *y*.) So *x* can be turned into *y*.
 8. So this is a reduction from the question of Theorem 15.2(b) to question (a). So (a) is undecidable.
-9. *From (a) to (b).* We must force the first tile to be first. Let \* and ! be two new signs. For a word $w = a_1 a_2 \ldots a_n$, let ←*w* be the word with a star *before* each letter, $\ast a_1 \ast a_2 \ldots \ast a_n$, and let *w*→ be the word with a star *behind* each letter, $a_1 \ast a_2 \ast \ldots a_n \ast$. Replace each tile with *u* above *v* by a tile with ←*u* above *v*→. If *u* above *v* is the first tile of the list, make one *additional tile* from it: ←*u* above \**v*→, with one star more. And add an *end tile* with \*! above !.
-10. If the old tiles have a solution that begins with the first tile, use the additional tile for its first place and the new versions for all others. Then the top is $\ast c_1 \ast c_2 \ldots \ast c_n$, and the bottom is $\ast c_1 \ast c_2 \ldots \ast c_n \ast$. The end tile completes both.
+9. *From (a) to (b).* We must force the first tile to be first. Let \* and ! be two new signs. For a word $`w = a_1 a_2 \ldots a_n`$, let ←*w* be the word with a star *before* each letter, $`\ast a_1 \ast a_2 \ldots \ast a_n`$, and let *w*→ be the word with a star *behind* each letter, $`a_1 \ast a_2 \ast \ldots a_n \ast`$. Replace each tile with *u* above *v* by a tile with ←*u* above *v*→. If *u* above *v* is the first tile of the list, make one *additional tile* from it: ←*u* above \**v*→, with one star more. And add an *end tile* with \*! above !.
+10. If the old tiles have a solution that begins with the first tile, use the additional tile for its first place and the new versions for all others. Then the top is $`\ast c_1 \ast c_2 \ldots \ast c_n`$, and the bottom is $`\ast c_1 \ast c_2 \ldots \ast c_n \ast`$. The end tile completes both.
 11. Now take any solution with the new tiles. Its first tile must have the same sign at the beginning of both words. Only the additional tile has this. (All tops begin with a star. The other bottoms begin with a letter or with !.) There is a sign ! in the row, because without the end tile, the top would end with a letter and the bottom with a star. Cut the row behind the first !, as in step 3. Then delete all stars and the end tile. This gives a row of old tiles, and it begins with the first tile. The top and the bottom are still equal, because we deleted the same signs in both.
 12. So the new tiles have a solution if and only if the old ones have a solution that begins with the first tile. So (a) can be reduced to (b).
+
 </div>
 
 <figure>
@@ -188,20 +204,24 @@ The number of tiles matters. With two kinds of tiles, the problem is decidable [
 Tiles are a good starting point for reductions, because they are so simple. Here is a question from practice. A grammar is ambiguous if some word has two parse trees (Chapter 9). For a programming language, this can be a serious problem. Is there a program that finds it?
 
 <div class="thm" id="thm-15-6" data-status="proved" data-uses="9.2 9.3 13.5 14.1 14.2 15.5">
+
 **Theorem 15.6 (ambiguity).** It is undecidable whether a given context-free grammar is ambiguous. The set of all grammars that are *not* ambiguous is not even recognizable.
+
 </div>
 <div class="proof">
+
 *Idea.* One variable produces the tops of a row of tiles, and another one produces the bottoms. Both also write down which tiles they used.
 
-1. Let the tiles be $u_1/v_1, \ldots, u_n/v_n$. Take *n* new characters $d_1, \ldots, d_n$, the names of the tiles. The grammar has the rules *S* → *A* | *B*, and for each *k*:
+1. Let the tiles be $`u_1/v_1, \ldots, u_n/v_n`$. Take *n* new characters $`d_1, \ldots, d_n`$, the names of the tiles. The grammar has the rules *S* → *A* | *B*, and for each *k*:
 
-    $A \to u_k A d_k$ | $u_k d_k$, and $B \to v_k B d_k$ | $v_k d_k$.
+    $`A \to u_k A d_k`$ | $`u_k d_k`$, and $`B \to v_k B d_k`$ | $`v_k d_k`$.
 
-2. *A* produces exactly the words $u_{k_1} u_{k_2} \cdots u_{k_m} d_{k_m} \cdots d_{k_2} d_{k_1}$ with *m* ≥ 1. The names at the end come in the opposite order. *B* does the same with the bottoms.
+2. *A* produces exactly the words $`u_{k_1} u_{k_2} \cdots u_{k_m} d_{k_m} \cdots d_{k_2} d_{k_1}`$ with *m* ≥ 1. The names at the end come in the opposite order. *B* does the same with the bottoms.
 3. In a word that *A* produces, the names at the end tell us which rules were used, and in which order. So each word has at most one tree with the root *A*. In the same way, it has at most one with the root *B*.
 4. So a word has two trees with the root *S* if and only if both *A* and *B* produce it. Then the names are the same, so it is the same row of tiles. And the parts before the names are the same. So the tops and the bottoms of this row give the same word: a solution.
 5. In the other direction, a solution gives a word that both *A* and *B* produce. So the grammar is ambiguous if and only if the tiles have a solution. This is a reduction from question (b) of Theorem 15.5.
 6. *Not recognizable.* A machine can recognize the *ambiguous* grammars: go through all words, and for each word, go through its leftmost derivations with 1, 2, 3, ... steps, taking turns, until some word has two of them (Theorem 9.3). If the other grammars were recognizable, too, the question would be decidable, by Theorem 13.5.
+
 </div>
 
 <figure>
@@ -221,7 +241,7 @@ So nobody can sell you a program that reads any grammar and always says correctl
 
 <details><summary>Answers</summary>
 
-1. The word is $aad_1d_1$. The first tree uses *S* → *A*, *A* → $aAd_1$, *A* → $ad_1$. The second one is the same with *B*.
+1. The word is $`aad_1d_1`$. The first tree uses *S* → *A*, *A* → $`aAd_1`$, *A* → $`ad_1`$. The second one is the same with *B*.
 2. Only that there is no short example. There may be a longer one. And no computable function of the size of the grammar tells you how far you must search in every case. Otherwise, ambiguity would be decidable.
 
 </details>
@@ -233,19 +253,23 @@ The next puzzle has no row, but a whole floor. A **Wang tile** is a square with 
 How can squares calculate? Look at a covered floor from below to above. Read the colors on the horizontal lines, row by row. If the colors are symbols of a tape, then each row of squares can turn one situation into the next one. The colors on the vertical lines are messages: "the head comes over to you, in state *t*".
 
 <div class="thm" id="thm-15-7" data-status="proved" data-uses="13.4 13.5 13.10 14.1 14.2">
+
 **Theorem 15.7 (squares with a given one).** Given is a finite set of Wang tiles, and one of them is marked. It is undecidable whether the plane can be covered with squares of this set such that the marked one is used at least once. The set of all "yes" cases is not even recognizable.
+
 </div>
 <div class="proof">
+
 *Idea.* The marked square is the head of a machine at the beginning. The rows above it must show the run of the machine. If the machine stops, no next row is possible.
 
-1. We use the machine of *c*′ from Theorem 13.10. Its code can be calculated from a pair *c*#*w*, and it stops on the empty tape if and only if $M_c$ stops on *w*. Call it *M*, and add its missing rules, which go to *no*.
+1. We use the machine of *c*′ from Theorem 13.10. Its code can be calculated from a pair *c*#*w*, and it stops on the empty tape if and only if $`M_c`$ stops on *w*. Call it *M*, and add its missing rules, which go to *no*.
 2. The colors are: the symbols; the pairs "*q s*" of a state and a symbol; the messages "*t* →" and "← *t*" for each state *t*; and the names *west*, *east*, *ground*, and –. Table 15.2 shows the squares. There is no square with *yes* or *no* on its lower edge.
 3. *The first row.* Look at a place with the marked square. On its left, only the second square of the table fits, and on the left of that, only the same one again. In the same way, the third square covers the whole right side. So the upper edges of this row show the situation at the beginning: a blank tape, and the head in the state *start*.
 4. *The next row.* Suppose that the upper edges of a row show a situation of *M*: exactly one edge has a pair "*q s*", and all others have symbols. If *q* is not *yes* or *no*, exactly one square fits above "*q s*", the one of the rule for *q* and *s*. If the rule moves the head to the right, it sends the message "*t* →" to its right neighbor. This must be the square "arrives from the left". Can there be other messages in this row, perhaps from far away? No. A message *t* → stands on the right side of only one kind of square, a rule square, and ← *t* stands on the left side of only one kind, again a rule square. A rule square needs a pair on its lower edge, and this row has only one pair. The squares for an arriving head have no message on their other side, so they do not pass one on. So all other squares get no message, and they must be copy squares. The upper edges now show the next situation. The other two directions are similar.
 5. So by induction, row number *i* above the first one must show the situation after *i* steps.
 6. If *M* stops, then some row shows *yes* or *no*, and no square fits above it. So the plane cannot be covered.
 7. If *M* runs forever, all rows above the first one can be filled. And below the first row, we use only the fourth square. So the plane can be covered, and the marked square is used.
-8. So the plane can be covered in this way if and only if $M_c$ does not stop on *w*. (Send words that are not pairs to a set with a single square, marked, with the same color on all edges. They are not in HALT, and this set covers the plane.) So the complement of HALT can be reduced to our question. The complement of HALT is not recognizable (Section 13.4). So by Theorem 14.2, the set of all "yes" cases is not recognizable, and the question is undecidable.
+8. So the plane can be covered in this way if and only if $`M_c`$ does not stop on *w*. (Send words that are not pairs to a set with a single square, marked, with the same color on all edges. They are not in HALT, and this set covers the plane.) So the complement of HALT can be reduced to our question. The complement of HALT is not recognizable (Section 13.4). So by Theorem 14.2, the set of all "yes" cases is not recognizable, and the question is undecidable.
+
 </div>
 
 **Table 15.2** The squares for a machine. Here *s* is any symbol, and *t* is any state. The sign – is a color, too. It means "no message".
@@ -271,7 +295,9 @@ How can squares calculate? Look at a covered floor from below to above. Read the
 What if no square is marked? Then a floor could use only the copy squares, for example, and there would be no calculation at all. It is much harder to force a calculation to begin. Wang's student Robert Berger did it in 1966.
 
 <div class="thm" id="thm-15-8" data-status="cited" data-uses="">
+
 **Theorem 15.8 (tiling the plane).** It is undecidable whether the plane can be covered with squares of a given finite set of Wang tiles. (Robert Berger proved this in 1966 [9]. Raphael Robinson gave a simpler proof in 1971 [10].)
+
 </div>
 
 This theorem has a surprising consequence, which Wang had seen before. If each set that covers the plane could also do it with a *repeating* pattern, then the question would be decidable (question 11). So there must be sets of squares that cover the plane, but never with a repeating pattern! The set in Berger's publication has more than 20,000 squares, and later sets are much smaller. Emmanuel Jeandel and Michaël Rao found one with only 11 squares, and showed with a computer that no set with 10 or fewer exists [11]. If other shapes than squares are allowed, a single shape is enough, if you may also turn it over. David Smith and others published such a shape in 2024 [12].
@@ -294,16 +320,20 @@ The last problem is the oldest one. In 1900, David Hilbert gave a famous talk ab
 
 A **polynomial** is built from variables and whole numbers with +, −, and ×. Here are three equations:
 
-- $x^2 + y^2 = z^2$ has many solutions, such as 3, 4, 5.
-- $x^2 = 2y^2 + 2y + 3$ has none. (The right side is odd, so *x* must be odd, and then $x^2$ leaves the remainder 1 after division by 4. But 2*y*(*y* + 1) is a multiple of 4, so the right side leaves the remainder 3.)
-- $x^3 + y^3 + z^3 = 42$ has a solution, but it was found only in 2019, by Andrew Booker and Andrew Sutherland, after a very long computation [13]:
+- $`x^2 + y^2 = z^2`$ has many solutions, such as 3, 4, 5.
+- $`x^2 = 2y^2 + 2y + 3`$ has none. (The right side is odd, so *x* must be odd, and then $`x^2`$ leaves the remainder 1 after division by 4. But 2*y*(*y* + 1) is a multiple of 4, so the right side leaves the remainder 3.)
+- $`x^3 + y^3 + z^3 = 42`$ has a solution, but it was found only in 2019, by Andrew Booker and Andrew Sutherland, after a very long computation [13]:
 
-$$(-80538738812075974)^3 + 80435758145817515^3 + 12602123297335631^3 = 42$$
+```math
+(-80538738812075974)^3 + 80435758145817515^3 + 12602123297335631^3 = 42
+```
 
 As for the tiles, a search finds a solution if there is one. The question is when to stop.
 
 <div class="thm" id="thm-15-9" data-status="cited" data-uses="">
+
 **Theorem 15.9 (Hilbert's tenth problem).** No Turing machine decides, for each equation between polynomials with whole numbers as coefficients, whether it has a solution in whole numbers. (Yuri Matiyasevich completed the proof in 1970. It builds on work of Martin Davis, Hilary Putnam, and Julia Robinson. A complete proof is in [14].)
+
 </div>
 
 The proof is again of the same kind. In one version, one writes a whole run of a machine as a few numbers, and "this is a correct run" as an equation. The difficult part is to do this with + and × only. We leave it out.
@@ -322,7 +352,7 @@ This one has a direct meaning for tools. A program that checks other programs mu
 
 <details><summary>Answers</summary>
 
-1. No, for two reasons. The theorem is about a method for *all* equations, and not about a single one. And it needs numbers without a limit. With 32 bits for each variable, there are $2^{96}$ cases, so in principle one can try them all. But $2^{96}$ steps are too many. So "decidable" does not mean "practical".
+1. No, for two reasons. The theorem is about a method for *all* equations, and not about a single one. And it needs numbers without a limit. With 32 bits for each variable, there are $`2^{96}`$ cases, so in principle one can try them all. But $`2^{96}`$ steps are too many. So "decidable" does not mean "practical".
 2. If there is no solution, the search never ends. We never get the answer "no".
 
 </details>
@@ -526,7 +556,7 @@ Allow 90 minutes, on paper. Questions 4, 5, 8, 10, and 11 are well-known results
 9. Prove that it is undecidable whether a given general grammar produces any word at all.
 10. A finite set of Wang tiles cannot cover the plane. Prove that there is a number *n* such that it cannot even cover a square floor with *n* × *n* squares. What does this say about the set of all "no" cases of Theorem 15.8?
 11. A **repeating block** of a set of Wang tiles is a rectangle, correctly filled with squares of the set, such that its left side has the same colors as its right side, and its lower side has the same colors as its upper side. (a) Prove that a set with a repeating block covers the plane. (b) Use Theorem 15.8 and question 10 to prove that some set covers the plane, but has no repeating block.
-12. (a) Two equations $p = 0$ and $q = 0$ between polynomials are given. Write one equation that has a solution if and only if both have a common solution, and one that has a solution if and only if at least one of them has a solution. (b) *Find the mistake.* "By Theorem 15.9, nobody can find out whether $x^2 + y^2 = 1000003$ has a solution in whole numbers."
+12. (a) Two equations $`p = 0`$ and $`q = 0`$ between polynomials are given. Write one equation that has a solution if and only if both have a common solution, and one that has a solution if and only if at least one of them has a solution. (b) *Find the mistake.* "By Theorem 15.9, nobody can find out whether $`x^2 + y^2 = 1000003`$ has a solution in whole numbers."
 
 <details><summary>Answers</summary>
 
@@ -534,14 +564,14 @@ Allow 90 minutes, on paper. Questions 4, 5, 8, 10, and 11 are well-known results
 2. (a) Number the tiles 1, 2, 3. The row 1, 3, 1, 2 is a solution. The top is *b*, *a*, *b*, *bab*, and the bottom is *ba*, *b*, *ba*, *b*. Both give *babbab*. (b) No solution: each top is longer than its bottom. So in each row, the top is longer than the bottom. (c) No solution. In the second tile, the words differ at the second letter, and in the third tile, they differ at the third letter. So the row must begin with the first tile. Then the top has one letter more, a *b*. The next bottom must begin with *b*, so it is the first tile again. But then the top goes on with *bbab* and the bottom with *ba*, and they differ at the second letter.
 3. If there is no solution, we try every *m* and never stop. At no time do we notice that there is none. The method recognizes the lists with a solution, but it does not decide.
 4. Now only the lengths are important. For each tile, let *d* be the length of the top minus the length of the bottom. If some tile has *d* = 0, it is a solution alone. If all *d* are positive, or all are negative, there is no solution. Otherwise, there is a tile with *d* = *p* > 0 and one with *d* = −*q* < 0. Take the first one *q* times and the second one *p* times. Then the difference is *qp* − *pq* = 0, and this is a solution.
-5. We reduce the general problem to this one. Let the letters on the tiles be number 1, 2, ..., *n*. Replace letter number *i* by the word $ab^i$, that is, one *a* and then *i* letters *b*. From a word that is built in this way, one can read the old letters again: each one begins at an *a*, and the number of *b* tells which one it is. So two words are equal if and only if their translations are equal. So the new tiles have a solution if and only if the old ones do.
+5. We reduce the general problem to this one. Let the letters on the tiles be number 1, 2, ..., *n*. Replace letter number *i* by the word $`ab^i`$, that is, one *a* and then *i* letters *b*. From a word that is built in this way, one can read the old letters again: each one begins at an *a*, and the number of *b* tells which one it is. So two words are equal if and only if their translations are equal. So the new tiles have a solution if and only if the old ones do.
 6. The set of lists *with* a solution is recognizable: try all rows, short ones first. If the set of lists without a solution were recognizable, too, the problem would be decidable, by Theorem 13.5. (Words that are not lists of tiles can be recognized easily, so they are no problem.) This contradicts Theorem 15.5.
-7. A *grammar* is ambiguous, but perhaps the language has a better one. For example, for the single tile *a*/*a*, the language consists of all words $a^nd_1^n$ with *n* ≥ 1. The grammar *S* → $aSd_1$ | $ad_1$ produces it, and it is not ambiguous.
+7. A *grammar* is ambiguous, but perhaps the language has a better one. For example, for the single tile *a*/*a*, the language consists of all words $`a^nd_1^n`$ with *n* ≥ 1. The grammar *S* → $`aSd_1`$ | $`ad_1`$ produces it, and it is not ambiguous.
 8. The words on a way from *x* to *y* never become shorter. So all of them have at most as many letters as *y*. Over the letters of *x*, *y*, and the rules, there are only finitely many such words. So one can calculate all words of this kind that can be reached from *x*: begin with *x*, and add new words as long as there are any. Then look whether *y* is among them.
-9. We reduce HALT to this question. For a pair *c*#*w*, step 1 of Theorem 14.3 gives a machine $M_d$. It accepts every word over {1, 2} if $M_c$ stops on *w*, and no word otherwise. The proof of Theorem 15.4 tells us how to write a general grammar for the language of $M_d$, with Σ = {1, 2}, and a Turing machine can do this. The grammar produces a word if and only if *c*#*w* is in HALT. (Send words that are not pairs to a grammar without rules.)
-10. Suppose that the set covers a floor of *n* × *n* squares for each *n*. Then it does so for each odd *n* = 2*m* + 1. Look at the square in the middle. There are finitely many kinds, so one kind $k_0$ is in the middle for infinitely many *m*. Among these infinitely many floors, look at the 3 × 3 squares in the middle. Again there are finitely many possibilities, so one of them, $k_1$, appears for infinitely many *m*. It has $k_0$ in the middle. Among these floors, look at the 5 × 5 squares in the middle, and so on. Each $k_{i+1}$ contains $k_i$ in its middle. All of them together cover the whole plane, and neighbors fit everywhere. This is a contradiction. So the "no" cases are recognizable: try *n* = 1, 2, 3, ..., and say "no" when no way to fill the floor is left. So the "yes" cases are not recognizable, by Theorems 15.8 and 13.5.
+9. We reduce HALT to this question. For a pair *c*#*w*, step 1 of Theorem 14.3 gives a machine $`M_d`$. It accepts every word over {1, 2} if $`M_c`$ stops on *w*, and no word otherwise. The proof of Theorem 15.4 tells us how to write a general grammar for the language of $`M_d`$, with Σ = {1, 2}, and a Turing machine can do this. The grammar produces a word if and only if *c*#*w* is in HALT. (Send words that are not pairs to a grammar without rules.)
+10. Suppose that the set covers a floor of *n* × *n* squares for each *n*. Then it does so for each odd *n* = 2*m* + 1. Look at the square in the middle. There are finitely many kinds, so one kind $`k_0`$ is in the middle for infinitely many *m*. Among these infinitely many floors, look at the 3 × 3 squares in the middle. Again there are finitely many possibilities, so one of them, $`k_1`$, appears for infinitely many *m*. It has $`k_0`$ in the middle. Among these floors, look at the 5 × 5 squares in the middle, and so on. Each $`k_{i+1}`$ contains $`k_i`$ in its middle. All of them together cover the whole plane, and neighbors fit everywhere. This is a contradiction. So the "no" cases are recognizable: try *n* = 1, 2, 3, ..., and say "no" when no way to fill the floor is left. So the "yes" cases are not recognizable, by Theorems 15.8 and 13.5.
 11. (a) Put copies of the block next to each other and above each other. The sides fit, because the colors are the same. (b) Suppose that each set that covers the plane has a repeating block. Then this method decides the question of Theorem 15.8: for *n* = 1, 2, 3, ..., check whether some rectangle with at most *n* rows and columns is a repeating block, and whether the floor with *n* × *n* squares cannot be filled. In the first case, say yes, by (a). In the second case, say no. If the set covers the plane, the first case comes at some time, by the assumption. If it does not, the second case comes, by question 10. So the method always stops, and this contradicts Theorem 15.8.
-12. (a) $p^2 + q^2 = 0$, because a sum of squares of whole numbers is 0 only if both are 0. And $p \times q = 0$. (In the second one, if a solution makes *p* zero, the variables that appear only in *q* can have any value.) (b) The theorem says that no single method works for *all* equations. For this one, a search is enough: *x* and *y* cannot be larger than 1,001. It is even easier: a square leaves the remainder 0 or 1 after division by 4, so a sum of two squares leaves 0, 1, or 2. But 1,000,003 leaves 3. So there is no solution.
+12. (a) $`p^2 + q^2 = 0`$, because a sum of squares of whole numbers is 0 only if both are 0. And $`p \times q = 0`$. (In the second one, if a solution makes *p* zero, the variables that appear only in *q* can have any value.) (b) The theorem says that no single method works for *all* equations. For this one, a search is enough: *x* and *y* cannot be larger than 1,001. It is even easier: a square leaves the remainder 0 or 1 after division by 4, so a sum of two squares leaves 0, 1, or 2. But 1,000,003 leaves 3. So there is no solution.
 
 If you missed question 1 or 8, reread Section 15.1; for 9, 15.2; for 2 to 6, 15.3; for 7, 15.4; for 10 and 11, 15.5; and for 12, 15.6.
 

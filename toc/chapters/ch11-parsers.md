@@ -18,7 +18,9 @@ You need Chapters 5, 9, and 10. In this chapter, we always assume that a grammar
 
 Here is the grammar for sums and products from Section 9.4:
 
-$$E \to E + T \mid T \qquad T \to T * F \mid F \qquad F \to (E) \mid a$$
+```math
+E \to E + T \mid T \qquad T \to T * F \mid F \qquad F \to (E) \mid a
+```
 
 Read it as a description of lists. An *E* is one *T* or more, with plus signs between them. A *T* is one *F* or more, with signs \* between them. An *F* is a number or an *E* in parentheses. Now write one function for each variable. This is the calculator of the lab. It works with numbers instead of *a*, and it also knows the minus sign:
 
@@ -97,30 +99,38 @@ The calls form a stack. So this program works much like a pushdown automaton, th
 ## 11.2 When one look is enough
 
 <div class="thm" id="thm-11-1" data-status="definition" data-uses="9.1">
+
 **Definition 11.1 (FIRST, FOLLOW).** Let α be a row of variables and characters of a grammar. FIRST(α) is the set of all characters with which a word that α produces can begin. For a variable *A*, FOLLOW(*A*) is the set of all characters that can stand directly behind *A* in a row that has a derivation from *S*⊣. (So ⊣ can be in this set.)
+
 </div>
 
 <div class="thm" id="thm-11-2" data-status="proved" data-uses="9.8 11.1 3.1">
-**Theorem 11.2 (how to find the sets).** Start with empty sets, and put ⊣ into FOLLOW(*S*). Repeat the following for every rule *A* → $X_1 \ldots X_k$ and every *i*, until nothing changes.
 
-(1) If $X_1, \ldots, X_{i-1}$ can all produce ε, add FIRST($X_i$) to FIRST(*A*). (If $X_i$ is a character *c*, then FIRST($X_i$) = {*c*}.) FIRST of a row of symbols is found in the same way.
+**Theorem 11.2 (how to find the sets).** Start with empty sets, and put ⊣ into FOLLOW(*S*). Repeat the following for every rule *A* → $`X_1 \ldots X_k`$ and every *i*, until nothing changes.
 
-(2) If $X_i$ is a variable, add FIRST($X_{i+1} \ldots X_k$) to FOLLOW($X_i$). If $X_{i+1}, \ldots, X_k$ can all produce ε, add FOLLOW(*A*), too.
+(1) If $`X_1, \ldots, X_{i-1}`$ can all produce ε, add FIRST($`X_i`$) to FIRST(*A*). (If $`X_i`$ is a character *c*, then FIRST($`X_i`$) = {*c*}.) FIRST of a row of symbols is found in the same way.
+
+(2) If $`X_i`$ is a variable, add FIRST($`X_{i+1} \ldots X_k`$) to FOLLOW($`X_i`$). If $`X_{i+1}, \ldots, X_k`$ can all produce ε, add FOLLOW(*A*), too.
 
 At the end, the sets are the ones of Definition 11.1.
+
 </div>
 <div class="proof">
+
 *Idea.* This is marking again. Every rule tells the truth, and by induction nothing is missing.
 
-1. *Only right characters.* For (1): if a word from $X_i$ begins with *c*, then *A* can produce a word that begins with *c*, because the symbols before $X_i$ can become ε, and the ones after it can become some words. For (2): *A* can be reached, so some row γ*A*δ has a derivation from *S*⊣. The rule gives $\gamma X_1 \ldots X_k \delta$. A first character of a word from $X_{i+1} \ldots X_k$ can come to stand directly behind $X_i$. If all of these symbols become ε, whatever can stand behind *A* can stand behind $X_i$.
-2. *FIRST is complete.* Let *A* produce a word that begins with *c*, and take a parse tree. We use induction on its number of variables. Let *A* → $X_1 \ldots X_k$ be the rule at the root, and let *c* come from $X_i$. Then the symbols before it produced ε. If $X_i$ is a variable, *c* is in FIRST($X_i$) at the end, by the hypothesis. So rule (1) has added it to FIRST(*A*).
+1. *Only right characters.* For (1): if a word from $`X_i`$ begins with *c*, then *A* can produce a word that begins with *c*, because the symbols before $`X_i`$ can become ε, and the ones after it can become some words. For (2): *A* can be reached, so some row γ*A*δ has a derivation from *S*⊣. The rule gives $`\gamma X_1 \ldots X_k \delta`$. A first character of a word from $`X_{i+1} \ldots X_k`$ can come to stand directly behind $`X_i`$. If all of these symbols become ε, whatever can stand behind *A* can stand behind $`X_i`$.
+2. *FIRST is complete.* Let *A* produce a word that begins with *c*, and take a parse tree. We use induction on its number of variables. Let *A* → $`X_1 \ldots X_k`$ be the rule at the root, and let *c* come from $`X_i`$. Then the symbols before it produced ε. If $`X_i`$ is a variable, *c* is in FIRST($`X_i`$) at the end, by the hypothesis. So rule (1) has added it to FIRST(*A*).
 3. *FOLLOW is complete.* Let *c* stand directly behind *B* in a row with a derivation from *S*⊣. We use induction on the number of steps. Without a step, *B* = *S* and *c* = ⊣. Otherwise, look at the step that brought this *B* into the row, by a rule *A* → α*B*β. Behind *B* came β, and behind it whatever stood behind *A*. If *c* comes from β, it is in FIRST(β), and rule (2) has added it. Otherwise, β has produced ε, and *c* comes from what stood behind *A*. If the symbol there was the character *c* itself, then *c* stood behind *A* in an earlier row. If there were variables, let them take their steps first, which changes nothing for *A*. So *c* can stand directly behind *A* in a row with a shorter derivation, one without the step that replaced *A*. By the hypothesis, *c* is in FOLLOW(*A*), and rule (2) has added it.
+
 </div>
 
 Which characters speak for a rule *A* → α? First, those in FIRST(α). But α may also become empty. Then the next character is one that follows *A*.
 
 <div class="thm" id="thm-11-3" data-status="definition" data-uses="11.1">
+
 **Definition 11.3 (LL(1)).** For a rule *A* → α, let SELECT(*A* → α) be FIRST(α) and, if α can produce ε, also FOLLOW(*A*). A grammar is **LL(1)** if for each variable *A*, the sets SELECT of any two different rules for *A* have no common character.
+
 </div>
 
 The first L means that the input is read from left to right. The second L stands for the leftmost derivation, and the 1 for one character of looking ahead.
@@ -152,29 +162,37 @@ E \to T\,R \qquad R \to +\,T\,R \mid \varepsilon \qquad T \to F\,Q \qquad Q \to 
 Now the loops in the program are explained. The loop in `term` goes on when it sees \*, the SELECT of *Q* → \**FQ*. But the new grammar has a price: in its trees, *a* + *a* + *a* looks like *a* + (*a* + *a*). The program gets the right order back, because the loop calculates while it reads.
 
 <div class="thm" id="thm-11-4" data-status="proved" data-uses="9.2 9.3">
+
 **Theorem 11.4 (trees are small).** For every grammar that is not ambiguous, there is a constant *c* such that each parse tree of a word with *n* characters, with the start variable at its root, contains at most *c* × (*n* + 1) variables.
+
 </div>
 <div class="proof">
+
 *Idea.* If a variable came back without new characters, one could leave out the part between, and the word would have two trees.
 
 1. *No return without characters.* Suppose that on a path of a tree, a variable *A* stands above another *A*, and both produce the *same* word. Replace the upper subtree by the lower one. This is a different, smaller tree of the same word. So the grammar would be ambiguous. This is not possible.
 2. *Parts that produce ε.* In such a subtree, all variables produce the same word, ε. By step 1, no path contains a variable twice. So with *v* variables in the grammar, the height is limited, and so is the number of nodes, by some constant *K* that depends only on the grammar.
 3. *Variables that produce at least one character.* Call a node *full* if its word is not empty. Characters are full, too. Go down from a full variable as long as there is exactly one full child, and this is a variable. On this chain, all variables produce the same word, so by step 1 it contains at most *v* variables. The chain ends at a variable that has at least two full children, or whose only full child is a character. There are at most *n* − 1 variables of the first kind, because each of them splits the *n* characters into more groups, and at most *n* of the second kind. So there are at most 2*n* chains, and at most 2*nv* full variables.
 4. If *b* is the largest number of symbols on a right side, each full variable has at most *b* children that produce ε, with at most *K* variables each. So the tree has at most 2*nv*(1 + *bK*) variables if *n* ≥ 1, and at most *K* if *n* = 0. Take *c* = 2*v*(1 + *bK*) + *K*.
+
 </div>
 
 <div class="thm" id="thm-11-5" data-status="proved" data-uses="9.3 10.3 11.3 11.4">
+
 **Theorem 11.5 (parsing from the top down).** Let a grammar be LL(1). Let the machine of Theorem 10.3 look at the next character *c* each time a variable *A* is on top of the stack, and use the rule for *A* whose SELECT contains *c*. If there is none, it says no. Then it accepts exactly the words of the language. The grammar is not ambiguous, and for a word with *n* characters in the language, the machine makes *O*(*n*) moves.
+
 </div>
 <div class="proof">
+
 *Idea.* Whatever rule is used in an accepting run, its SELECT contains the next character. And there is only one such rule.
 
 1. The new machine makes only moves of the old one. So it accepts nothing wrong.
-2. *Claim:* if an accepting run of the old machine uses *A* → α when *c* is the next character (or ⊣), then *c* ∈ SELECT(*A* → α). At this moment, let *x* be what has been read, *A*β\$ the stack, and *y* the rest of the input. By the proof of Theorem 10.3, *S* has a derivation of *xA*β. And because the run accepts, αβ produces *y*.
+2. *Claim:* if an accepting run of the old machine uses *A* → α when *c* is the next character (or ⊣), then *c* ∈ SELECT(*A* → α). At this moment, let *x* be what has been read, *A*β<span>$</span> the stack, and *y* the rest of the input. By the proof of Theorem 10.3, *S* has a derivation of *xA*β. And because the run accepts, αβ produces *y*.
 3. If the part of *y* that comes from α is not empty, it begins with *c*, so *c* ∈ FIRST(α). If it is empty, α produces ε, and β produces *y*. So *y*⊣ begins with *c*, and *c* can stand directly behind *A*. So *c* ∈ FOLLOW(*A*). In both cases, *c* ∈ SELECT(*A* → α).
 4. For each *A* and *c*, there is at most one such rule. So the old machine has at most one accepting run for each word, and the new machine finds it. So it accepts every word of the language.
 5. *Not ambiguous.* By the proof of Theorem 10.3, each leftmost derivation of a word gives an accepting run with the same rules in the same order. There is only one accepting run. So there is only one leftmost derivation, and by Theorem 9.3, only one tree.
 6. *Time.* The run has one replace move for each variable in the tree, one compare move for each character, and two more moves. By Theorem 11.4, this is *O*(*n*).
+
 </div>
 
 ### Check yourself
@@ -242,7 +260,9 @@ The left recursion is no problem any more. But there is a new question. In the r
 The parser needs to know, for its stack α and the next character *c*: which rules could be in progress here? We write such a rule with a dot. The dot separates what is already on the stack from what is still to come.
 
 <div class="thm" id="thm-11-6" data-status="definition" data-uses="9.1 11.1">
+
 **Definition 11.6 (item, valid).** Add a new start variable *S'* with the rule *S'* → *S* to the grammar. An **item** [*A* → β • γ, *c*] consists of a rule *A* → βγ, a place in its right side, and a character *c* (or ⊣). The item is **valid** for a row α of symbols if there is a rightmost derivation from *S'*⊣ of a row δ*Acw*, in which *cw* contains no variables, such that α = δβ.
+
 </div>
 
 In words: the stack α ends with β, the first part of the right side. The parser may be in the middle of this rule. And when the rule is complete, the character *c* may come next.
@@ -250,6 +270,7 @@ In words: the stack α ends with β, the first part of the right side. The parse
 There are only finitely many items. And now comes the theorem on which all these parsers rest.
 
 <div class="thm" id="thm-11-7" data-status="proved" data-uses="5.2 11.1 11.6 3.1">
+
 **Theorem 11.7 (valid items are found by a finite automaton).** Take an NFA whose states are the items, with the start state [*S'* → • *S*, ⊣] and these arrows:
 
 (1) from [*A* → β • *X*γ, *c*] to [*A* → β*X* • γ, *c*] with the symbol *X*;
@@ -257,15 +278,18 @@ There are only finitely many items. And now comes the theorem on which all these
 (2) from [*A* → β • *B*γ, *c*] to [*B* → • η, *d*] with ε, for each rule *B* → η and each *d* ∈ FIRST(γ*c*).
 
 Then an item is valid for α if and only if some walk that reads α leads from the start state to this item.
+
 </div>
 <div class="proof">
+
 *Idea.* An arrow (2) says: "here a new part begins", just like a step of the derivation.
 
 1. *A walk leads only to valid items.* We use induction on the number of arrows. The start item is valid for ε: take the derivation without a step, *A* = *S'*, *c* = ⊣. For an arrow (1), use the same derivation, and α becomes α*X*.
 2. For an arrow (2), let [*A* → β • *B*γ, *c*] be valid for α = δβ. So there is a rightmost derivation of δ*Acw*, and one more step gives δβ*B*γ*cw*. Because *d* ∈ FIRST(γ*c*), γ produces a word *x* such that *xc* begins with *d*. Replace the variables in γ, always the last one first, until *x* is there. All of this is a rightmost derivation. The row is δβ*Bxcw* = δβ*Bdw'* for some *w'*. So [*B* → • η, *d*] is valid for δβ = α.
 3. *Each valid item is reached.* Let [*A* → β • γ, *c*] be valid for α = δβ. If a walk that reads δ leads to [*A* → • βγ, *c*], then arrows (1) for the symbols of β lead on to our item. So it is enough to show this for the dot at the beginning. We use strong induction on the number of steps in the derivation of δ*Acw*.
-4. Without a step, *A* = *S'*, δ = ε, and *c* = ⊣. This is the start state. Otherwise, look at the step that brought this *A* into the row. It replaced a variable *B* in a row $\delta_1Bc_1w_1$ by a rule *B* → $\beta_1A\gamma_1$. After it, the row was $\delta_1\beta_1A\gamma_1c_1w_1$. Because always the last variable is replaced, the next steps changed only $\gamma_1$ into a word *x*, and the part before *A* stayed as it was. So δ = $\delta_1\beta_1$, and *cw* = $xc_1w_1$. So *c* ∈ FIRST($\gamma_1c_1$).
-5. The derivation of $\delta_1Bc_1w_1$ is shorter. By the hypothesis, a walk that reads $\delta_1$ leads to [*B* → • $\beta_1A\gamma_1$, $c_1$]. Then arrows (1) read $\beta_1$, and an arrow (2) leads to [*A* → • βγ, *c*]. Together, the walk has read δ.
+4. Without a step, *A* = *S'*, δ = ε, and *c* = ⊣. This is the start state. Otherwise, look at the step that brought this *A* into the row. It replaced a variable *B* in a row $`\delta_1Bc_1w_1`$ by a rule *B* → $`\beta_1A\gamma_1`$. After it, the row was $`\delta_1\beta_1A\gamma_1c_1w_1`$. Because always the last variable is replaced, the next steps changed only $`\gamma_1`$ into a word *x*, and the part before *A* stayed as it was. So δ = $`\delta_1\beta_1`$, and *cw* = $`xc_1w_1`$. So *c* ∈ FIRST($`\gamma_1c_1`$).
+5. The derivation of $`\delta_1Bc_1w_1`$ is shorter. By the hypothesis, a walk that reads $`\delta_1`$ leads to [*B* → • $`\beta_1A\gamma_1`$, $`c_1`$]. Then arrows (1) read $`\beta_1`$, and an arrow (2) leads to [*A* → • βγ, *c*]. Together, the walk has read δ.
+
 </div>
 
 If we make all states accepting, this NFA accepts exactly the rows that can be on the stack of a parser that has made no mistake. So this set is always regular, although the language itself need not be. The subset construction turns the NFA into a DFA.
@@ -278,17 +302,22 @@ If we make all states accepting, this NFA accepts exactly the rows that can be o
 The parser does not have to run this DFA again for each step. It stores the *state* for each symbol on the stack, next to it or instead of it. After a reduction by *A* → β, it removes |β| states and goes on from the state that is now on top, with the symbol *A*.
 
 <div class="thm" id="thm-11-8" data-status="definition" data-uses="11.7">
+
 **Definition 11.8 (LR(1)).** A state of the DFA has a **conflict** if it contains two different items [*A* → β •, *c*] and [*B* → η •, *c*] with the same *c*, or an item [*A* → β •, *c*] and an item with the dot directly before the character *c*. A grammar is **LR(1)** if no state that can be reached has a conflict.
 
 The **LR(1) parser** looks at the state for its stack and at the next character *c*. If the state contains [*A* → β •, *c*], it reduces by *A* → β. (If the rule is *S'* → *S*, it accepts.) If the state contains an item with the dot directly before *c*, it shifts *c*. Otherwise, it says no.
+
 </div>
 
 The L again means "from left to right", and the R means "rightmost derivation".
 
 <div class="thm" id="thm-11-9" data-status="proved" data-uses="9.3 11.4 11.7 11.8">
+
 **Theorem 11.9 (the LR(1) parser is right).** For an LR(1) grammar, the LR(1) parser accepts exactly the words of its language. The grammar is not ambiguous. For a word with *n* characters in the language, the parser makes *O*(*n*) actions.
+
 </div>
 <div class="proof">
+
 *Idea.* Follow a rightmost derivation backward. At each moment, the right action is allowed, and there is no conflict, so it is the only one.
 
 1. *Nothing wrong.* If the parser reduces by *A* → β, a valid item says that the stack ends with β. So a reduction is a derivation step backward: the row "stack and rest" before it can be derived from the row after it. A shift does not change this row. The parser accepts only with the item [*S'* → *S* •, ⊣]. It is valid only for the stack *S*, and the next character is then ⊣. So the last row is *S*, and *S* has a derivation of the word.
@@ -297,6 +326,7 @@ The L again means "from left to right", and the R means "rightmost derivation".
 4. *Case 2: α = δβ.* The state contains [*A* → β •, *c*], and *c* is the next character. There is no conflict, so the parser reduces by *A* → β. The stack is δ*A*, and "stack and rest" is the row before. This row was produced by an earlier step, which replaced some variable by β'. Behind β', there are only characters. So the last variable in the row, *A*, is within the part up to the end of β'. So δ*A* is a beginning of this part, and the claim is true again. (If the row before is *S'*⊣, the rule was *S'* → *S*, and the parser accepts.)
 5. So the parser accepts *w*. Its actions are fixed by *w*, and they give back the rules of the derivation. So there is only one rightmost derivation. As in Theorem 9.3, rightmost derivations and trees correspond to each other. So the grammar is not ambiguous.
 6. There is one shift for each character, and one reduction for each variable of the tree. By Theorem 11.4, these are *O*(*n*) actions.
+
 </div>
 
 **Table 11.3** The size of the tables for some grammars, counted by a program (without the empty set of items). The column in the middle belongs to the DFA whose items have no next character.
@@ -359,17 +389,22 @@ But be careful. If you did not expect a conflict, it is a warning: your grammar 
 Is it perhaps only a question of finding a better grammar? For the palindromes of even length, it is not, but we only cite this (Section 10.1). Some context-free languages have no deterministic machine at all. To prove this for one of them, we use a trick: we show that deterministic machines have a property which context-free languages in general do not have.
 
 <div class="thm" id="thm-11-10" data-status="definition" data-uses="10.1 10.2">
-**Definition 11.10 (deterministic context-free language).** In this section, a deterministic machine is a PDA that reads the word *w*⊣, with the end sign. The sign \$ is at the bottom of the stack from the beginning, and it always stays there. Each move looks at the state *q* and the top symbol *X*, and it replaces *X* by a word over the stack alphabet. For each pair (*q*, *X*), there is either one move that reads nothing, or at most one move for each character of Σ and for ⊣, but not both. There are two states *yes* and *no* without moves.
+
+**Definition 11.10 (deterministic context-free language).** In this section, a deterministic machine is a PDA that reads the word *w*⊣, with the end sign. The sign <span>$</span> is at the bottom of the stack from the beginning, and it always stays there. Each move looks at the state *q* and the top symbol *X*, and it replaces *X* by a word over the stack alphabet. For each pair (*q*, *X*), there is either one move that reads nothing, or at most one move for each character of Σ and for ⊣, but not both. There are two states *yes* and *no* without moves.
 
 The machine **accepts** *w* if its run reads all of *w*⊣ and comes to *yes*. A language is **deterministic context-free** if such a machine accepts exactly its words.
+
 </div>
 
 A run can end in a wrong way: the machine can get stuck, stop too early, or go on forever without reading. All of these mean "no". But if we just exchange *yes* and *no*, a machine that gets stuck still does not accept. So first we have to repair the machine.
 
 <div class="thm" id="thm-11-11" data-status="proved" data-uses="11.10">
+
 **Theorem 11.11 (complement).** If *L* is deterministic context-free, then so is its complement.
+
 </div>
 <div class="proof">
+
 *Idea.* Change the machine so that it always reads everything and always stops in *yes* or *no*. Then exchange the two.
 
 1. *Pairs that never end.* Call a pair (*q*, *X*) *hopeless* if the machine, started in *q* with only *X* on the stack, goes on forever without reading and without ever emptying the stack.
@@ -381,6 +416,7 @@ A run can end in a wrong way: the machine can get stuck, stop too early, or go o
     - If the start state is *yes* or *no*, the new machine begins in *rest*.
 5. Now each run reads all of *w*⊣ and stops in *yes* or *no*. It stops in *yes* if and only if the old machine accepted: the old one came to *yes* after it had read ⊣. The runs that go through *rest*, or that use an added move, did not accept before, and they end in *no*.
 6. The machine is still deterministic: for each pair, there is one move that reads nothing, or one move for each character. Now exchange *yes* and *no*. The new machine accepts exactly the words that the old one does not accept.
+
 </div>
 
 <figure>
@@ -388,14 +424,16 @@ A run can end in a wrong way: the machine can get stuck, stop too early, or go o
 <figcaption><b>Figure 11.6</b> What can happen after a moment with <i>X</i> on top, if nothing is read. In the two colored cases, the pair of the state and <i>X</i> is hopeless.</figcaption>
 </figure>
 
-Now the trick. Let *K* be the set of all words over {*a*, *b*, *c*} that do *not* have the form $a^nb^nc^n$. By question 7 of Chapter 10, *K* is context-free. If it were deterministic, then its complement would be deterministic, too. But each deterministic context-free language is context-free: a PDA as in Definition 10.1 first puts \$ on the stack, and it *guesses* where the end is. A move that reads ⊣ becomes a move that reads nothing and leads to a second copy without reading moves, and only *yes* in this copy is accepting. So the complement would be context-free. But it is the set of all $a^nb^nc^n$. By Theorem 10.6, it is not context-free. So *K* is context-free, but no deterministic machine recognizes it. A machine for *K* must guess: "I will prove that there are not as many *a* as *b*", or "not as many *b* as *c*".
+Now the trick. Let *K* be the set of all words over {*a*, *b*, *c*} that do *not* have the form $`a^nb^nc^n`$. By question 7 of Chapter 10, *K* is context-free. If it were deterministic, then its complement would be deterministic, too. But each deterministic context-free language is context-free: a PDA as in Definition 10.1 first puts <span>$</span> on the stack, and it *guesses* where the end is. A move that reads ⊣ becomes a move that reads nothing and leads to a second copy without reading moves, and only *yes* in this copy is accepting. So the complement would be context-free. But it is the set of all $`a^nb^nc^n`$. By Theorem 10.6, it is not context-free. So *K* is context-free, but no deterministic machine recognizes it. A machine for *K* must guess: "I will prove that there are not as many *a* as *b*", or "not as many *b* as *c*".
 
 For finite automata, guessing could always be removed. For machines with a stack, it cannot. For Turing machines, it can, as we will see in Chapter 12. Is this always possible with only a polynomial price in time? This is the question P = NP, and Chapter 20 is about it.
 
 How far do the methods of this chapter reach? Exactly as far as machines that do not guess.
 
 <div class="thm" id="thm-11-12" data-status="cited" data-uses="11.8 11.10">
+
 **Theorem 11.12 (Knuth).** A language that is not empty is deterministic context-free if and only if it is the language of an LR(1) grammar. (Donald Knuth proved this in 1965 [3]. The end sign ⊣ belongs to the machine, as in Definition 11.10.)
+
 </div>
 
 ### Check yourself
@@ -640,9 +678,9 @@ Allow 90 minutes, on paper. Questions 3, 5, and 11 use standard examples, which 
 
 5. The stack is *iiS* and the next character is *e*. Shift: the *e* belongs to the second *i*. Reduce *iS* to *S*: then the stack is *iS*, and the *e* belongs to the first *i*.
 
-6. Suppose that there is left recursion: *A* = $A_0$ leads by a rule to a row that begins with $A_1$ after symbols that produce ε, and so on, until $A_k$ = *A*. We call the rules used the *circle rules*. (If no variable can produce ε, there are no symbols before $A_1$, but the proof is the same.) Take a parse tree with the root *A*. If the rule at its root is the circle rule for $A_0$, go to its child $A_1$, and so on around the circle. Because the tree is finite, we come to some $A_i$ where another rule *R* is used. Let *y* be the word that $A_i$ produces with *R*. If *y* begins with a character *c*, then *c* ∈ SELECT(*R*). But the circle rule of $A_i$ leads once around the circle to a row that begins with $A_i$ (after symbols that become ε). From there, one can produce *y*. So *c* is also in FIRST of the circle rule. If *y* = ε, then SELECT(*R*) contains FOLLOW($A_i$). The circle rule leads to $A_i\beta$ (after symbols that become ε). If β can produce a word that begins with *c*, then *c* ∈ FOLLOW($A_i$), and because $A_i$ can produce ε, *c* is in FIRST of the circle rule. If β produces only ε, the circle rule can produce ε, so its SELECT contains FOLLOW($A_i$), too. This set is not empty, because $A_i$ can be reached, and at least ⊣ or a character comes after it. In each case, two rules share a character. So the grammar is not LL(1).
+6. Suppose that there is left recursion: *A* = $`A_0`$ leads by a rule to a row that begins with $`A_1`$ after symbols that produce ε, and so on, until $`A_k`$ = *A*. We call the rules used the *circle rules*. (If no variable can produce ε, there are no symbols before $`A_1`$, but the proof is the same.) Take a parse tree with the root *A*. If the rule at its root is the circle rule for $`A_0`$, go to its child $`A_1`$, and so on around the circle. Because the tree is finite, we come to some $`A_i`$ where another rule *R* is used. Let *y* be the word that $`A_i`$ produces with *R*. If *y* begins with a character *c*, then *c* ∈ SELECT(*R*). But the circle rule of $`A_i`$ leads once around the circle to a row that begins with $`A_i`$ (after symbols that become ε). From there, one can produce *y*. So *c* is also in FIRST of the circle rule. If *y* = ε, then SELECT(*R*) contains FOLLOW($`A_i`$). The circle rule leads to $`A_i\beta`$ (after symbols that become ε). If β can produce a word that begins with *c*, then *c* ∈ FOLLOW($`A_i`$), and because $`A_i`$ can produce ε, *c* is in FIRST of the circle rule. If β produces only ε, the circle rule can produce ε, so its SELECT contains FOLLOW($`A_i`$), too. This set is not empty, because $`A_i`$ can be reached, and at least ⊣ or a character comes after it. In each case, two rules share a character. So the grammar is not LL(1).
 
-7. *With a regular language:* take pairs of states, as in Theorem 10.7. The DFA makes a step for each character, so there is still at most one move. At ⊣, the DFA stands still. A pair of *yes* and a state *q* becomes *yes* if *q* is accepting, and *no* otherwise. *Intersection:* {$a^nb^nc^m$} and {$a^mb^nc^n$} are deterministic: a machine puts symbols for one block and takes them for the next one. Their intersection is not even context-free. *Union:* if they were closed under union, then by Theorem 11.11 also under intersection, because an intersection is the complement of the union of the complements.
+7. *With a regular language:* take pairs of states, as in Theorem 10.7. The DFA makes a step for each character, so there is still at most one move. At ⊣, the DFA stands still. A pair of *yes* and a state *q* becomes *yes* if *q* is accepting, and *no* otherwise. *Intersection:* {$`a^nb^nc^m`$} and {$`a^mb^nc^n`$} are deterministic: a machine puts symbols for one block and takes them for the next one. Their intersection is not even context-free. *Union:* if they were closed under union, then by Theorem 11.11 also under intersection, because an intersection is the complement of the union of the complements.
 
 8. *S* → *aSa* | *bSb* | ε: the palindromes of even length. They are not deterministic context-free, but we have not proved this. *E* → *E*+*E* | *a*: yes. The language is even regular, *a*(+*a*)\*, and it has the LR(1) grammar *E* → *E*+*a* | *a*.
 
@@ -652,7 +690,7 @@ Allow 90 minutes, on paper. Questions 3, 5, and 11 use standard examples, which 
 
 11. After *ac*, the state contains [*A* → *c* •, *d*] and [*B* → *c* •, *e*]. After *bc*, it contains [*A* → *c* •, *e*] and [*B* → *c* •, *d*]. Neither has a conflict. If we put them together, *A* → *c* • and *B* → *c* • both have *d* and *e*. So with the next character *d*, both reductions are possible.
 
-12. Collect facts of two kinds: "from *q*, the symbol *X* is taken, and the machine is then in *r*", and "(*q*, *X*) stops", which means that it comes to a situation without a move that reads nothing. The rules: if (*q*, *X*) has no move that reads nothing, it stops. If it has the move to *r* that replaces *X* by $Y_1 \ldots Y_k$, follow the facts: start with $r_0$ = *r*. If $Y_1$ is taken from $r_0$ and leads to $r_1$, go on with $Y_2$ from $r_1$, and so on. If all *k* symbols are taken, *X* is taken, with the last state $r_k$. If at some point ($r_{i-1}$, $Y_i$) stops, then (*q*, *X*) stops. Repeat until nothing is new. There are at most |*Q*| × |Γ| pairs, and each has at most one fact, so this takes polynomial time. A pair without a fact is hopeless: each run that ends or takes *X* has finitely many moves, and by induction on their number, the fact is found.
+12. Collect facts of two kinds: "from *q*, the symbol *X* is taken, and the machine is then in *r*", and "(*q*, *X*) stops", which means that it comes to a situation without a move that reads nothing. The rules: if (*q*, *X*) has no move that reads nothing, it stops. If it has the move to *r* that replaces *X* by $`Y_1 \ldots Y_k`$, follow the facts: start with $`r_0`$ = *r*. If $`Y_1`$ is taken from $`r_0`$ and leads to $`r_1`$, go on with $`Y_2`$ from $`r_1`$, and so on. If all *k* symbols are taken, *X* is taken, with the last state $`r_k`$. If at some point ($`r_{i-1}`$, $`Y_i`$) stops, then (*q*, *X*) stops. Repeat until nothing is new. There are at most |*Q*| × |Γ| pairs, and each has at most one fact, so this takes polynomial time. A pair without a fact is hopeless: each run that ends or takes *X* has finitely many moves, and by induction on their number, the fact is found.
 
 If you missed question 1 or 2, reread Section 11.2; for 3 and 5, 11.3 and 11.5; for 4, 11.1; for 6, 11.2; for 7, 8, and 12, 11.6; and for 9, 10, and 11, 11.4.
 

@@ -31,7 +31,7 @@ One calls this **interference**. The number 0.71 cannot be a probability, becaus
 
 **Complex numbers.** Negative numbers would be enough for a part of the theory. But the general rules use complex numbers, and we need only a little about them. A **complex number** is a pair of real numbers, written as *a* + *b*i. Think of it as a point, or as an arrow, in a plane. One adds two of them part by part. One multiplies them like polynomials in i, with the rule i² = −1. So (*a* + *b*i)(*c* + *d*i) = (*ac* − *bd*) + (*ad* + *bc*)i.
 
-The **length** of *z* = *a* + *b*i is |*z*| = √(*a*² + *b*²). The **conjugate** of *z* is $\bar z$ = *a* − *b*i. It is the mirror image. Then $\bar z z$ = |*z*|². A number with length 1 is a turn: to multiply by it means to turn the plane by its angle. If you multiply two numbers, the lengths are multiplied and the angles are added.
+The **length** of *z* = *a* + *b*i is |*z*| = √(*a*² + *b*²). The **conjugate** of *z* is $`\bar z`$ = *a* − *b*i. It is the mirror image. Then $`\bar z z`$ = |*z*|². A number with length 1 is a turn: to multiply by it means to turn the plane by its angle. If you multiply two numbers, the lengths are multiplied and the angles are added.
 
 <figure>
 <img src="../figures/fig41-2.svg" width="680" alt="The plane of complex numbers. The eight powers of omega lie on the circle with radius 1, 45 degrees apart.">
@@ -45,23 +45,27 @@ The **length** of *z* = *a* + *b*i is |*z*| = √(*a*² + *b*²). The **conjugat
 ```
 
 <div class="thm" id="thm-41-1" data-status="definition" data-uses="27.1">
-**Definition 41.1 (state, measurement).** A **state** of *n* qubits is a list of $2^n$ complex numbers $a_x$, one for each word *x* with *n* bits, such that the sum of all |$a_x$|² is 1. The number $a_x$ is the **amplitude** of *x*. We write the state as $\sum_x a_x |x\rangle$.
+
+**Definition 41.1 (state, measurement).** A **state** of *n* qubits is a list of $`2^n`$ complex numbers $`a_x`$, one for each word *x* with *n* bits, such that the sum of all |$`a_x`$|² is 1. The number $`a_x`$ is the **amplitude** of *x*. We write the state as $`\sum_x a_x |x\rangle`$.
 
 To **measure** one qubit means:
 
-- The result is *b* with the probability $p_b$, the sum of |$a_x$|² over all words *x* that have the bit *b* at this place.
-- Afterward, the state is changed: the amplitudes of all other words become 0, and the rest is divided by $\sqrt{p_b}$.
+- The result is *b* with the probability $`p_b`$, the sum of |$`a_x`$|² over all words *x* that have the bit *b* at this place.
+- Afterward, the state is changed: the amplitudes of all other words become 0, and the rest is divided by $`\sqrt{p_b}`$.
+
 </div>
 
 In the example, 0.36 + 0.2304 + 0.4096 = 1. If you measure the first qubit, you see 1 with probability 0.41. Then the state is −|10⟩, and the second qubit is 0 for certain. If you see 0, the state becomes (0.6 |00⟩ + 0.48 |01⟩)/0.768. So the second qubit is still open.
 
-If you measure all qubits, one after the other, you see the word *x* with probability |$a_x$|², in any order of the qubits. You see *one* word, and all other amplitudes are lost. Nobody can read the list. It exists on paper, and in the memory of a simulator. This is the first thing that popular descriptions get wrong.
+If you measure all qubits, one after the other, you see the word *x* with probability |$`a_x`$|², in any order of the qubits. You see *one* word, and all other amplitudes are lost. Nobody can read the list. It exists on paper, and in the memory of a simulator. This is the first thing that popular descriptions get wrong.
 
-**Two registers together.** Let one group of qubits have the state $\sum_x a_x|x\rangle$ and another one $\sum_y b_y|y\rangle$, with nothing in common. Then the state of all together is $\sum_{x,y} a_xb_y|xy\rangle$. This is the rule for independent probabilities, used for amplitudes. But most states of two qubits are not of this kind. For example, take
+**Two registers together.** Let one group of qubits have the state $`\sum_x a_x|x\rangle`$ and another one $`\sum_y b_y|y\rangle`$, with nothing in common. Then the state of all together is $`\sum_{x,y} a_xb_y|xy\rangle`$. This is the rule for independent probabilities, used for amplitudes. But most states of two qubits are not of this kind. For example, take
 
-$$\tfrac{1}{\sqrt2}|00\rangle + \tfrac{1}{\sqrt2}|11\rangle .$$
+```math
+\tfrac{1}{\sqrt2}|00\rangle + \tfrac{1}{\sqrt2}|11\rangle .
+```
 
-If it were a product, $a_0b_1$ = 0 and $a_1b_0$ = 0. So one of the four numbers $a_0$, $b_1$ is 0, and one of $a_1$, $b_0$. Then $a_0b_0$ or $a_1b_1$ would be 0, too, but both are 0.71. One says that the two qubits are **entangled**. Each one alone behaves like a coin, and both always give the same result.
+If it were a product, $`a_0b_1`$ = 0 and $`a_1b_0`$ = 0. So one of the four numbers $`a_0`$, $`b_1`$ is 0, and one of $`a_1`$, $`b_0`$. Then $`a_0b_0`$ or $`a_1b_1`$ would be 0, too, but both are 0.71. One says that the two qubits are **entangled**. Each one alone behaves like a coin, and both always give the same result.
 
 ### Check yourself
 
@@ -81,12 +85,13 @@ If it were a product, $a_0b_1$ = 0 and $a_1b_0$ = 0. So one of the four numbers 
 
 What may happen to a state between two measurements? The second rule of nature is short: the change is *linear*, and the sum of the squares stays 1.
 
-The **length** of a list *a* is |*a*| = $\sqrt{\sum_x |a_x|^2}$. Linear means: if *U* changes *a* to *Ua* and *b* to *Ub*, then it changes *ca* + *db* to *cUa* + *dUb*, for all complex numbers *c* and *d*. So it is enough to know what *U* does with each |*x*⟩.
+The **length** of a list *a* is |*a*| = $`\sqrt{\sum_x |a_x|^2}`$. Linear means: if *U* changes *a* to *Ua* and *b* to *Ub*, then it changes *ca* + *db* to *cUa* + *dUb*, for all complex numbers *c* and *d*. So it is enough to know what *U* does with each |*x*⟩.
 
 <div class="thm" id="thm-41-2" data-status="definition" data-uses="41.1">
-**Definition 41.2 (gate, quantum circuit).** A linear map *U* from lists of $2^k$ complex numbers to such lists is a **gate** for *k* qubits if |*Ua*| = |*a*| for every list *a*. (The usual name is **unitary** map.)
 
-A gate for *k* qubits can be used on *k* chosen qubits of a larger state. Then it works separately on each group of $2^k$ words that are equal in all other qubits.
+**Definition 41.2 (gate, quantum circuit).** A linear map *U* from lists of $`2^k`$ complex numbers to such lists is a **gate** for *k* qubits if |*Ua*| = |*a*| for every list *a*. (The usual name is **unitary** map.)
+
+A gate for *k* qubits can be used on *k* chosen qubits of a larger state. Then it works separately on each group of $`2^k`$ words that are equal in all other qubits.
 
 A **quantum circuit** is a list of gates with their places. In this book, we name five gates:
 
@@ -99,6 +104,7 @@ A **quantum circuit** is a list of gates with their places. In this book, we nam
 If nothing else is said, a circuit consists of these five.
 
 Here and in the rest of the chapter, sums of bits are modulo 2.
+
 </div>
 
 *X*, *CNOT*, and *Toffoli* only move amplitudes to other places. *T* turns some amplitudes and does not change their length. For *H*, the new pair is (*a* + *b*)/√2, (*a* − *b*)/√2, and |*a* + *b*|² + |*a* − *b*|² = 2|*a*|² + 2|*b*|². So all five are gates. On a larger state, each group keeps its length, so the whole state does, too.
@@ -113,7 +119,11 @@ The first row then says how to calculate the new amplitude of 0: multiply its en
 
 <figure>
 <img src="../figures/fig41-3.svg" width="680" alt="A state of three qubits as eight bars, before and after the gate H on the middle qubit. The gate combines four pairs of words that differ only in the middle bit.">
-<figcaption><b>Figure 41.3</b> One gate <i>H</i> on the middle qubit of three. It changes all eight amplitudes, but only within four pairs. For the colored pair, (0.60 + 0.60)/√2 = 0.85 and (0.60 − 0.60)/√2 = 0. A simulator does exactly this work: $2^n$ numbers for each gate.</figcaption>
+<figcaption>
+
+<b>Figure 41.3</b> One gate <i>H</i> on the middle qubit of three. It changes all eight amplitudes, but only within four pairs. For the colored pair, (0.60 + 0.60)/√2 = 0.85 and (0.60 − 0.60)/√2 = 0. A simulator does exactly this work: $`2^n`$ numbers for each gate.
+
+</figcaption>
 </figure>
 
 <figure>
@@ -121,22 +131,26 @@ The first row then says how to calculate the new amplitude of 0: multiply its en
 <figcaption><b>Figure 41.4</b> A circuit is read from left to right. Each line is a qubit. The dot is the control of the CNOT, and the circle is its target. Two gates make an entangled pair.</figcaption>
 </figure>
 
-Which maps keep all lengths? There is a simple test. For two lists, let ⟨*a*, *b*⟩ be the sum of all $\bar a_x b_x$. So ⟨*a*, *a*⟩ = |*a*|².
+Which maps keep all lengths? There is a simple test. For two lists, let ⟨*a*, *b*⟩ be the sum of all $`\bar a_x b_x`$. So ⟨*a*, *a*⟩ = |*a*|².
 
 <div class="thm" id="thm-41-3" data-status="proved" data-uses="27.10 41.2">
-**Theorem 41.3 (gates).** Let *U* be a linear map from lists of *N* complex numbers to such lists. Let $u_x$ = *U*|*x*⟩.
 
-(a) *U* keeps all lengths if and only if |$u_x$| = 1 for each *x*, and ⟨$u_x$, $u_y$⟩ = 0 for all *x* ≠ *y*.
+**Theorem 41.3 (gates).** Let *U* be a linear map from lists of *N* complex numbers to such lists. Let $`u_x`$ = *U*|*x*⟩.
+
+(a) *U* keeps all lengths if and only if |$`u_x`$| = 1 for each *x*, and ⟨$`u_x`$, $`u_y`$⟩ = 0 for all *x* ≠ *y*.
 
 (b) Each gate can be undone: there is a gate *V* with *VUa* = *a* for each list *a*.
+
 </div>
 <div class="proof">
-1. *(a), first direction.* Let *U* keep all lengths. Then |$u_x$| = 1, because |*x*⟩ has the length 1.
+
+1. *(a), first direction.* Let *U* keep all lengths. Then |$`u_x`$| = 1, because |*x*⟩ has the length 1.
 2. For any two lists, |*a* + *b*|² = |*a*|² + |*b*|² + ⟨*a*, *b*⟩ + ⟨*b*, *a*⟩. The last two terms are conjugates of each other, so their sum is twice the real part of ⟨*a*, *b*⟩.
-3. Use step 2 for *a* = |*x*⟩ and *b* = |*y*⟩, and for $u_x$ and $u_y$. All lengths are the same, so the real parts are the same, too: the real part of ⟨$u_x$, $u_y$⟩ is 0. Use it again with i|*y*⟩ instead of |*y*⟩. Because ⟨$u_x$, i$u_y$⟩ = i⟨$u_x$, $u_y$⟩, the other part is also 0.
-4. *(a), second direction.* Let the $u_x$ have the two properties. For *a* = $\sum_x a_x|x\rangle$, linearity gives *Ua* = $\sum_x a_xu_x$. So |*Ua*|² = $\sum_{x,y}\bar a_xa_y\langle u_x, u_y\rangle$ = $\sum_x |a_x|^2$ = |*a*|².
-5. *(b)* Let *V* be the linear map that makes from *b* the list with the entries ⟨$u_x$, *b*⟩. By (a), *V*$u_y$ is the list with 1 at the place *y* and 0 elsewhere, so *VU*|*y*⟩ = |*y*⟩. By linearity, *VUa* = *a* for each *a*. (As a matrix, *V* is the mirror image of *U*, with rows and columns exchanged, and with conjugate entries.)
+3. Use step 2 for *a* = |*x*⟩ and *b* = |*y*⟩, and for $`u_x`$ and $`u_y`$. All lengths are the same, so the real parts are the same, too: the real part of ⟨$`u_x`$, $`u_y`$⟩ is 0. Use it again with i|*y*⟩ instead of |*y*⟩. Because ⟨$`u_x`$, i$`u_y`$⟩ = i⟨$`u_x`$, $`u_y`$⟩, the other part is also 0.
+4. *(a), second direction.* Let the $`u_x`$ have the two properties. For *a* = $`\sum_x a_x|x\rangle`$, linearity gives *Ua* = $`\sum_x a_xu_x`$. So |*Ua*|² = $`\sum_{x,y}\bar a_xa_y\langle u_x, u_y\rangle`$ = $`\sum_x |a_x|^2`$ = |*a*|².
+5. *(b)* Let *V* be the linear map that makes from *b* the list with the entries ⟨$`u_x`$, *b*⟩. By (a), *V*$`u_y`$ is the list with 1 at the place *y* and 0 elsewhere, so *VU*|*y*⟩ = |*y*⟩. By linearity, *VUa* = *a* for each *a*. (As a matrix, *V* is the mirror image of *U*, with rows and columns exchanged, and with conjugate entries.)
 6. *V* keeps lengths, too. *U* maps different lists to different lists, because it has the inverse *V*. A linear map of this kind from *N* numbers to *N* numbers reaches every list (Theorem 27.10, whose proof works for complex numbers as well). So each *b* is some *Ua*, and |*Vb*| = |*VUa*| = |*a*| = |*Ua*| = |*b*|.
+
 </div>
 
 Part (b) has a surprising consequence: a quantum circuit *never forgets*. "Set this qubit to 0" is not a gate, because it maps |0⟩ and |1⟩ to the same state. Only a measurement throws information away.
@@ -144,13 +158,17 @@ Part (b) has a surprising consequence: a quantum circuit *never forgets*. "Set t
 There is a second thing that a circuit cannot do. In 1982, William Wootters and Wojciech Zurek, and independently Dennis Dieks, noticed it [2, 3].
 
 <div class="thm" id="thm-41-4" data-status="proved" data-uses="41.1 41.2">
+
 **Theorem 41.4 (no copies).** There is no quantum circuit that starts with a qubit in an unknown state *ψ* and with other qubits that are 0, and that ends with two qubits that both have the state *ψ*, for each *ψ*. This holds even if other qubits may end in any state.
+
 </div>
 <div class="proof">
-1. Suppose that *U* does this. For |0⟩ it gives |00⟩ times some state $g_0$ of the other qubits, and for |1⟩ it gives |11⟩ times some state $g_1$.
-2. *U* is linear. So for *ψ* = (|0⟩ + |1⟩)/√2, it gives (|00⟩$g_0$ + |11⟩$g_1$)/√2.
+
+1. Suppose that *U* does this. For |0⟩ it gives |00⟩ times some state $`g_0`$ of the other qubits, and for |1⟩ it gives |11⟩ times some state $`g_1`$.
+2. *U* is linear. So for *ψ* = (|0⟩ + |1⟩)/√2, it gives (|00⟩$`g_0`$ + |11⟩$`g_1`$)/√2.
 3. Measure the first two qubits of this state. The result 01 has the probability 0.
 4. But two independent qubits with the state *ψ* give 01 with the probability ½ × ½ = ¼. So the result of *U* does not consist of two copies.
+
 </div>
 
 A CNOT with the target 0 copies the *bits* 0 and 1. For ψ it makes the entangled pair of Figure 41.4 instead. So you cannot make 1,000 copies of the state before you measure, to find out the amplitudes. You must run the whole circuit 1,000 times.
@@ -158,7 +176,9 @@ A CNOT with the target 0 copies the *bits* 0 and 1. For ψ it makes the entangle
 **Is five enough?** There are infinitely many gates, already for one qubit: turns by any angle. Our five are only a selection. But they are enough in the following sense.
 
 <div class="thm" id="thm-41-5" data-status="cited" data-uses="41.2">
+
 **Theorem 41.5 (five gates are enough; Solovay and Kitaev).** For each *k*, there is a constant *c* such that the following holds for each gate *U* for *k* qubits and each *ε* < 1/2. A circuit with at most *c* × (log(1/*ε*))⁴ of our five gates, on the *k* qubits and at most one helper qubit, gives for each state a result that differs from the one of *U* by a list of length at most *ε* (up to a common factor of length 1). (For one qubit, a proof is in Appendix 3 of [4]. For more, see its Section 4.5.)
+
 </div>
 
 The proof also gives a fast method to *find* the circuit. So a computer with other gates is not essentially stronger, if there are finitely many of them, and if a program can calculate their numbers quickly to many digits. (This condition is needed. The digits of an angle could contain the answers to the halting problem.) The errors only add up: with *m* gates, let each error be 1/(100*m*).
@@ -172,7 +192,7 @@ The proof also gives a fast method to *find* the circuit. So a computer with oth
 <details><summary>Answers</summary>
 
 1. *HX*|0⟩ = *H*|1⟩ = (|0⟩ − |1⟩)/√2. *XH*|0⟩ = (|1⟩ + |0⟩)/√2. They are different: the order of the gates matters.
-2. (a) Yes. It is *T* used four times, because ω⁴ = −1. (b) No. Both lists have the length 1, but ⟨$u_0$, $u_1$⟩ = 1/√2. (c) Yes, it only moves amplitudes. (Three CNOTs do it.)
+2. (a) Yes. It is *T* used four times, because ω⁴ = −1. (b) No. Both lists have the length 1, but ⟨$`u_0`$, $`u_1`$⟩ = 1/√2. (c) Yes, it only moves amplitudes. (Three CNOTs do it.)
 3. Go backward: CNOT, then the inverse of *T*, then *H*. CNOT and *H* are their own inverses. The inverse of *T* is *T* used seven times.
 
 </details>
@@ -189,27 +209,35 @@ Yes, with helpers. The Toffoli gate with the target 0 writes *x* and *y* into th
 </figure>
 
 <div class="thm" id="thm-41-6" data-status="proved" data-uses="30.1 41.2">
+
 **Theorem 41.6 (Bennett).** Let a circuit with *s* gates "and", "or", "not", and "different" calculate a function *f* from *n* bits to *m* bits. Then there is a quantum circuit with at most 12*s* + *m* gates *X*, CNOT, and Toffoli that does the following with *s* helpers, for all words *x* and *y*:
 
-$$|x, 0^s, y\rangle \to |x, 0^s, y + f(x)\rangle .$$
+```math
+|x, 0^s, y\rangle \to |x, 0^s, y + f(x)\rangle .
+```
+
 </div>
 <div class="proof">
+
 1. *Calculate.* Give each gate of the circuit its own helper, which is 0. Go through the gates in their order, and write the value of each gate into its helper. The inputs of the gate are qubits that already have their final values.
 2. For "and", use a Toffoli gate. For "different", use two CNOTs. For "not", use a CNOT and an *X* on the helper. For "or", use *X* on both inputs, a Toffoli, *X* on both inputs again, and *X* on the helper, because *a* or *b* = not (not *a* and not *b*). If both inputs of "and" or "or" are the same signal, one CNOT is enough. So each gate needs at most 6 steps.
 3. *Copy.* For each of the *m* output signals, use a CNOT from its qubit to the bit of *y*. Now *y* has become *y* + *f*(*x*).
 4. *Clean up.* Use all gates of step 1 again, in reverse order. Each gate *X*, CNOT, and Toffoli is its own inverse. The bits of *y* are not touched. So all helpers become 0 again, and *x* is as before.
 5. The number of gates is at most 6*s* + *m* + 6*s*.
+
 </div>
 
-By linearity, this circuit also works for a superposition. If the start is $\sum_x a_x|x, 0, 0\rangle$, the result is $\sum_x a_x|x, 0, f(x)\rangle$. One calls this "to calculate *f* for all *x* at the same time". But remember what you can see of it: one measurement gives one pair (*x*, *f*(*x*)) for a random *x*. You can have this more cheaply. All the art is in what comes *between* the calculation and the measurement.
+By linearity, this circuit also works for a superposition. If the start is $`\sum_x a_x|x, 0, 0\rangle`$, the result is $`\sum_x a_x|x, 0, f(x)\rangle`$. One calls this "to calculate *f* for all *x* at the same time". But remember what you can see of it: one measurement gives one pair (*x*, *f*(*x*)) for a random *x*. You can have this more cheaply. All the art is in what comes *between* the calculation and the measurement.
 
 Now we can define the class of problems that quantum computers solve fast.
 
 <div class="thm" id="thm-41-7" data-status="definition" data-uses="19.7 41.2">
-**Definition 41.7 (BQP).** A language *L* over {0, 1} is in **BQP** if there is an ordinary program without coins that writes, for *n* signs 1, a quantum circuit $C_n$ of our five gates in polynomial time, with this property. Start $C_n$ with a word *w* with *n* bits and with helpers 0, and measure its first qubit at the end.
+
+**Definition 41.7 (BQP).** A language *L* over {0, 1} is in **BQP** if there is an ordinary program without coins that writes, for *n* signs 1, a quantum circuit $`C_n`$ of our five gates in polynomial time, with this property. Start $`C_n`$ with a word *w* with *n* bits and with helpers 0, and measure its first qubit at the end.
 
 - If *w* is in *L*, the result is 1 with a probability of at least 2/3.
 - If *w* is not in *L*, the result is 1 with a probability of at most 1/3.
+
 </div>
 
 The letters stand for *bounded-error quantum polynomial time*. Ethan Bernstein and Umesh Vazirani defined the class in 1993 [6]. As in Chapter 28, the numbers 1/3 and 2/3 are not important. First copy the word *w* with CNOTs. (This is allowed: *w* is a word, not an unknown state.) Then run *k* copies of the circuit next to each other, on different qubits, and calculate the majority of the *k* results with Theorem 41.6. The results are independent. So by Theorem 27.5, the error becomes exponentially small.
@@ -226,13 +254,13 @@ You may also measure in the middle of a circuit. It does not help: question 5 of
 
 1. The circuit has *n* − 1 "and" gates. Each needs one Toffoli. So it is 2(*n* − 1) + 1 gates and *n* − 1 helpers.
 2. If one measures immediately afterward. The probabilities of the results are the same. It is harmful if more gates follow that should make ways cancel.
-3. It is only a convention. A program that sees *w* could write a circuit for this one word, and the class would be the same. The idea: by Theorem 41.6, $C_n$ can itself calculate the list of gates for *w*, and then carry it out, with gates that are switched on and off by the bits of this list. (We leave out how to build a switched *H* and a switched *T*.)
+3. It is only a convention. A program that sees *w* could write a circuit for this one word, and the class would be the same. The idea: by Theorem 41.6, $`C_n`$ can itself calculate the list of gates for *w*, and then carry it out, with gates that are switched on and off by the bits of this list. (We leave out how to build a switched *H* and a switched *T*.)
 
 </details>
 
 ## 41.4 The price of a simulation
 
-You can simulate *n* qubits with a list of $2^n$ numbers. Your lab does this. With 16 bytes for each amplitude, 30 qubits need 16 gigabytes, and each further qubit doubles it. 50 qubits need 16 million gigabytes.
+You can simulate *n* qubits with a list of $`2^n`$ numbers. Your lab does this. With 16 bytes for each amplitude, 30 qubits need 16 gigabytes, and each further qubit doubles it. 50 qubits need 16 million gigabytes.
 
 So everything that a quantum computer can do, an ordinary computer can do, too, slowly. In particular, *quantum computers do not decide the halting problem*. The Church–Turing thesis of Chapter 12 is not touched. What is in question is only its fast version: is everything that nature computes fast in P or BPP?
 
@@ -244,28 +272,30 @@ The list needs exponential memory. Is this necessary? Surprisingly, no. Look aga
 </figure>
 
 <div class="thm" id="thm-41-8" data-status="proved" data-uses="25.1 27.1 28.1 30.5 41.6 41.7">
+
 **Theorem 41.8 (Bernstein and Vazirani).** BPP ⊆ BQP ⊆ PSPACE.
+
 </div>
 <div class="proof">
+
 *Idea.* For the first part, use gates *H* as coins. For the second part, the probability is a sum with exponentially many terms. Each term is easy to calculate, and we need to keep only eight counters.
 
 1. *BPP ⊆ BQP.* Let *L* be in BPP, with *R* and *p* as in Definition 28.1. By the proof of Theorem 30.5(a), an ordinary program writes in polynomial time a circuit that decides from *w* and *r* whether *w*#*r* is in *R*. (The proof builds the circuit from many copies of one small constant circuit.) Its gates can be made from "and", "or", and "not".
-2. The quantum circuit starts with *w*, *p* = *p*(*n*) qubits for *r*, helpers, and one qubit for the result, all 0. First, use *H* on each qubit of *r*. This gives $2^{-p/2}\sum_r |w, r, 0, 0\rangle$. Then use the circuit of Theorem 41.6.
-3. The state is now $2^{-p/2}\sum_r |w, r, 0, R(w, r)\rangle$, where *R*(*w*, *r*) is 1 if *w*#*r* is in *R*, and otherwise 0. The probability to measure 1 in the last qubit is the number of accepting *r*, divided by $2^p$. This is the probability of Definition 28.1. (Use three CNOTs to move this qubit to the first place.)
-4. *BQP ⊆ PSPACE.* Let *L* be in BQP. Given *w*, write the circuit $C_n$. Let *h* be the number of its gates *H*. A **way** is a choice of *h* bits $c_1, \dots, c_h$: they are the values of the qubit after each *H*. Start with *w* and helpers 0, and go through the gates with *one* word: *X*, CNOT, and Toffoli change the word, *T* does not change it, and the *j*-th *H* writes $c_j$ into its qubit.
+2. The quantum circuit starts with *w*, *p* = *p*(*n*) qubits for *r*, helpers, and one qubit for the result, all 0. First, use *H* on each qubit of *r*. This gives $`2^{-p/2}\sum_r |w, r, 0, 0\rangle`$. Then use the circuit of Theorem 41.6.
+3. The state is now $`2^{-p/2}\sum_r |w, r, 0, R(w, r)\rangle`$, where *R*(*w*, *r*) is 1 if *w*#*r* is in *R*, and otherwise 0. The probability to measure 1 in the last qubit is the number of accepting *r*, divided by $`2^p`$. This is the probability of Definition 28.1. (Use three CNOTs to move this qubit to the first place.)
+4. *BQP ⊆ PSPACE.* Let *L* be in BQP. Given *w*, write the circuit $`C_n`$. Let *h* be the number of its gates *H*. A **way** is a choice of *h* bits $`c_1, \dots, c_h`$: they are the values of the qubit after each *H*. Start with *w* and helpers 0, and go through the gates with *one* word: *X*, CNOT, and Toffoli change the word, *T* does not change it, and the *j*-th *H* writes $`c_j`$ into its qubit.
 5. During this, count: add 1 for each *T* whose qubit is 1, and add 4 for each *H* whose qubit was 1 and becomes 1. Let *k*(*c*) be the sum modulo 8, and let *e*(*c*) be the word at the end.
-6. *Claim:* the amplitude of each word *y* at the end is $2^{-h/2}$ times the sum of $\omega^{k(c)}$ over all ways *c* with *e*(*c*) = *y*. We show this for the first *j* gates of the circuit, for *j* = 0, 1, 2, ..., where *h* counts only the gates *H* among them. For *j* = 0, there is one way. If it holds before a gate, it holds after the gate, by linearity: *H* makes two ways from each one, with the factor 1/√2, and with the sign −1 = ω⁴ exactly for "1 becomes 1". *T* multiplies by ω exactly if the qubit is 1. The other three gates only change the word.
-7. Let *P* be the probability that the first qubit is 1 at the end. For a list of numbers, |$z_1 + \dots + z_q$|² is the sum of all $\bar z_i z_j$. The conjugate of $\omega^k$ is $\omega^{-k}$. So
+6. *Claim:* the amplitude of each word *y* at the end is $`2^{-h/2}`$ times the sum of $`\omega^{k(c)}`$ over all ways *c* with *e*(*c*) = *y*. We show this for the first *j* gates of the circuit, for *j* = 0, 1, 2, ..., where *h* counts only the gates *H* among them. For *j* = 0, there is one way. If it holds before a gate, it holds after the gate, by linearity: *H* makes two ways from each one, with the factor 1/√2, and with the sign −1 = ω⁴ exactly for "1 becomes 1". *T* multiplies by ω exactly if the qubit is 1. The other three gates only change the word.
+7. Let *P* be the probability that the first qubit is 1 at the end. For a list of numbers, |$`z_1 + \dots + z_q`$|² is the sum of all $`\bar z_i z_j`$. The conjugate of $`\omega^k`$ is $`\omega^{-k}`$. So
     
-    ```math
-    P = 2^{-h}\sum_{c, c'} \omega^{k(c') - k(c)} = 2^{-h}\sum_{j=0}^{7} N_j\, \omega^j ,
-    ```
+    $$P = 2^{-h}\sum_{c, c'} \omega^{k(c') - k(c)} = 2^{-h}\sum_{j=0}^{7} N_j\thinspace  \omega^j ,$$
 
-    where the first sum is over all pairs of ways that end in the same word with first bit 1, and $N_j$ is the number of such pairs with *k*(*c*′) − *k*(*c*) = *j* modulo 8.
+    where the first sum is over all pairs of ways that end in the same word with first bit 1, and $`N_j`$ is the number of such pairs with *k*(*c*′) − *k*(*c*) = *j* modulo 8.
 
-8. A program with polynomial space can go through all pairs (*c*, *c*′), one after the other, follow both ways, and count. The eight counters are at most $2^{2h}$, so they have at most 2*h* + 1 bits each.
-9. *P* is a real number. The real parts of 1, ω, ω², ..., ω⁷ are 1, 1/√2, 0, −1/√2, −1, −1/√2, 0, 1/√2. So $P = 2^{-h}(A + B/\sqrt2)$ with the whole numbers *A* = $N_0 - N_4$ and *B* = $N_1 + N_7 - N_3 - N_5$.
-10. The program must find out whether *P* > 1/2. This means *B*/√2 > *D* with the whole number *D* = $2^{h-1} - A$ (for *h* = 0, compare *A* with 1/2 directly). If *B* ≥ 0 and *D* < 0, the answer is yes. If *B* ≤ 0 and *D* ≥ 0, it is no. If both are positive, or *D* = 0 < *B*, it is yes if and only if *B*² > 2*D*². If both are negative, it is yes if and only if *B*² < 2*D*². So it decides *L* without any rounding.
+8. A program with polynomial space can go through all pairs (*c*, *c*′), one after the other, follow both ways, and count. The eight counters are at most $`2^{2h}`$, so they have at most 2*h* + 1 bits each.
+9. *P* is a real number. The real parts of 1, ω, ω², ..., ω⁷ are 1, 1/√2, 0, −1/√2, −1, −1/√2, 0, 1/√2. So $`P = 2^{-h}(A + B/\sqrt2)`$ with the whole numbers *A* = $`N_0 - N_4`$ and *B* = $`N_1 + N_7 - N_3 - N_5`$.
+10. The program must find out whether *P* > 1/2. This means *B*/√2 > *D* with the whole number *D* = $`2^{h-1} - A`$ (for *h* = 0, compare *A* with 1/2 directly). If *B* ≥ 0 and *D* < 0, the answer is yes. If *B* ≤ 0 and *D* ≥ 0, it is no. If both are positive, or *D* = 0 < *B*, it is yes if and only if *B*² > 2*D*². If both are negative, it is yes if and only if *B*² < 2*D*². So it decides *L* without any rounding.
+
 </div>
 
 This proof has a famous spirit. Richard Feynman described quantum physics as a sum over all ways, long before there were quantum computers.
@@ -277,17 +307,17 @@ Where is BQP exactly? Figure 41.7 shows what is known. It would be a great surpr
 <figcaption><b>Figure 41.7</b> The classes in the picture may be equal or different: no proof separates any two of them. Factoring (as a yes-no question) is in NP and in BQP, and nobody knows a fast ordinary program for it. For NP-complete problems such as SAT, nobody knows a fast quantum program.</figcaption>
 </figure>
 
-**What about NP?** The sentence "a quantum computer tries all answers at the same time" suggests that it solves SAT. Look at what really happens. After the calculation, the state is $2^{-n/2}\sum_x |x, R(x)\rangle$. If one of the $2^n$ assignments is good, you see it with probability $2^{-n}$. Guessing is as good. To do better, the wrong answers must cancel. Chapter 42 shows how far one gets if one knows nothing about *R*: from $2^n$ to about $2^{n/2}$ steps, and no further. To do *exponentially* better, one needs a *structure* that gives opposite signs to the wrong answers. For SAT, nobody knows one. In the other direction, Ran Raz and Avishay Tal showed in 2018 that in a world with a suitable oracle (Chapter 26), BQP is not even inside the polynomial hierarchy [7].
+**What about NP?** The sentence "a quantum computer tries all answers at the same time" suggests that it solves SAT. Look at what really happens. After the calculation, the state is $`2^{-n/2}\sum_x |x, R(x)\rangle`$. If one of the $`2^n`$ assignments is good, you see it with probability $`2^{-n}`$. Guessing is as good. To do better, the wrong answers must cancel. Chapter 42 shows how far one gets if one knows nothing about *R*: from $`2^n`$ to about $`2^{n/2}`$ steps, and no further. To do *exponentially* better, one needs a *structure* that gives opposite signs to the wrong answers. For SAT, nobody knows one. In the other direction, Ran Raz and Avishay Tal showed in 2018 that in a world with a suitable oracle (Chapter 26), BQP is not even inside the polynomial hierarchy [7].
 
 ### Check yourself
 
 1. A circuit has 60 qubits, 5,000 gates, and 20 of them are *H*. Which of the two simulations would you use? What if it has 25 qubits and 5,000 gates *H*?
 2. In step 7, why do we count *pairs* of ways?
-3. The proof gives time about $2^{2h}$. Can you get one amplitude with time about $2^h$?
+3. The proof gives time about $`2^{2h}`$. Can you get one amplitude with time about $`2^h`$?
 
 <details><summary>Answers</summary>
 
-1. For 60 qubits, the list is impossible, but $2^{20}$ ways are easy. (Go through them once, and keep a table of the end words with their sums. All $2^{40}$ pairs would take much longer.) For 25 qubits, the list has 32 million entries (half a gigabyte), and $2^{5000}$ ways are impossible.
+1. For 60 qubits, the list is impossible, but $`2^{20}`$ ways are easy. (Go through them once, and keep a table of the end words with their sums. All $`2^{40}`$ pairs would take much longer.) For 25 qubits, the list has 32 million entries (half a gigabyte), and $`2^{5000}`$ ways are impossible.
 2. The probability is the *square* of a sum. The square of a sum is a sum over pairs. If one adds the squares instead, one gets the result of ordinary coins, without any cancelling.
 3. Yes: go once through all ways, and add up those that end in *y*. Your lab does this in Part 6. The pairs are only needed because the last measurement looks at one qubit, and there may be exponentially many words *y*.
 
@@ -299,13 +329,16 @@ Now let us see the cancelling at work. The first example is a toy: a guessing ga
 
 The game: somebody has a function *f* from *n* bits to *m* bits. You may ask questions, and you want to learn a secret about *f*. An ordinary program sends *x* and gets *f*(*x*). For the quantum program, a **question** is one use of the map
 
-$$|x, y\rangle \to |x, y + f(x)\rangle .$$
+```math
+|x, y\rangle \to |x, y + f(x)\rangle .
+```
 
 Is this fair? Yes. If somebody can calculate *f* with a circuit, then by Theorem 41.6, they can also do this, for about 12 times the price. We count only the questions.
 
-First we need a formula for many gates *H* in a row. For two words with *n* bits, *x* · *y* is the sum of all $x_iy_i$ modulo 2, as in Chapter 27.
+First we need a formula for many gates *H* in a row. For two words with *n* bits, *x* · *y* is the sum of all $`x_iy_i`$ modulo 2, as in Chapter 27.
 
 <div class="thm" id="thm-41-9" data-status="proved" data-uses="41.2">
+
 **Theorem 41.9 (*H* on each qubit).** If one uses *H* on each of *n* qubits, |*x*⟩ becomes
 
 ```math
@@ -313,26 +346,33 @@ First we need a formula for many gates *H* in a row. For two words with *n* bits
 ```
 
 where the sum is over all words *y* with *n* bits.
+
 </div>
 <div class="proof">
-1. For one qubit, *H*|*b*⟩ = (|0⟩ + (−1)$^b$|1⟩)/√2. So the amplitude from *b* to *c* is (−1)$^{bc}$/√2.
-2. For *n* qubits, there is exactly one way from *x* to *y*: the qubit number *i* goes from $x_i$ to $y_i$. Its amplitude is the product of all $(-1)^{x_iy_i}/\sqrt2$. This is $2^{-n/2}(-1)^{x\cdot y}$.
+
+1. For one qubit, *H*|*b*⟩ = (|0⟩ + (−1)$`^b`$|1⟩)/√2. So the amplitude from *b* to *c* is (−1)$`^{bc}`$/√2.
+2. For *n* qubits, there is exactly one way from *x* to *y*: the qubit number *i* goes from $`x_i`$ to $`y_i`$. Its amplitude is the product of all $`(-1)^{x_iy_i}/\sqrt2`$. This is $`2^{-n/2}(-1)^{x\cdot y}`$.
+
 </div>
 
 <div class="thm" id="thm-41-10" data-status="proved" data-uses="27.1 41.6 41.9">
+
 **Theorem 41.10 (the hidden word; Bernstein and Vazirani).** Let *s* be a secret word with *n* bits, and *f*(*x*) = *s* · *x*.
 
 (a) A quantum program finds *s* with one question, for certain.
 
-(b) If *s* is chosen uniformly, each ordinary program that asks at most *q* questions finds *s* with a probability of at most $2^{q-n}$, even if it tosses coins.
+(b) If *s* is chosen uniformly, each ordinary program that asks at most *q* questions finds *s* with a probability of at most $`2^{q-n}`$, even if it tosses coins.
+
 </div>
 <div class="proof">
-1. *(a)* Start with *n* qubits 0 and with the last qubit 1. Use *H* on all of them. By Theorem 41.9, the state is $2^{-n/2}\sum_x |x\rangle$ times (|0⟩ − |1⟩)/√2.
-2. *The question moves the answer into the sign.* For a fixed *x*, it changes |*x*⟩(|0⟩ − |1⟩) to |*x*⟩(|*f*(*x*)⟩ − |1 + *f*(*x*)⟩). If *f*(*x*) = 0, nothing has changed. If *f*(*x*) = 1, the two terms are exchanged, and this is the same as the factor −1. So the result is $(-1)^{f(x)}|x\rangle(|0\rangle - |1\rangle)$.
-3. So the first *n* qubits have the state $2^{-n/2}\sum_x (-1)^{s\cdot x}|x\rangle$. By Theorem 41.9, this is *exactly* the state that one gets from |*s*⟩ with *H* on each qubit.
+
+1. *(a)* Start with *n* qubits 0 and with the last qubit 1. Use *H* on all of them. By Theorem 41.9, the state is $`2^{-n/2}\sum_x |x\rangle`$ times (|0⟩ − |1⟩)/√2.
+2. *The question moves the answer into the sign.* For a fixed *x*, it changes |*x*⟩(|0⟩ − |1⟩) to |*x*⟩(|*f*(*x*)⟩ − |1 + *f*(*x*)⟩). If *f*(*x*) = 0, nothing has changed. If *f*(*x*) = 1, the two terms are exchanged, and this is the same as the factor −1. So the result is $`(-1)^{f(x)}|x\rangle(|0\rangle - |1\rangle)`$.
+3. So the first *n* qubits have the state $`2^{-n/2}\sum_x (-1)^{s\cdot x}|x\rangle`$. By Theorem 41.9, this is *exactly* the state that one gets from |*s*⟩ with *H* on each qubit.
 4. *H* is its own inverse. So use *H* again on each of the *n* qubits. The state is |*s*⟩. Measure it.
-5. *(b)* Fix the coins of the program. Then its behavior depends only on the answers. Each answer is one bit, so there are at most $2^q$ different runs, and at most $2^q$ different words that it can write at the end.
-6. *s* is uniform among $2^n$ words. So it is one of these $2^q$ with a probability of at most $2^q/2^n$. This holds for all fixed coins, so also for random ones.
+5. *(b)* Fix the coins of the program. Then its behavior depends only on the answers. Each answer is one bit, so there are at most $`2^q`$ different runs, and at most $`2^q`$ different words that it can write at the end.
+6. *s* is uniform among $`2^n`$ words. So it is one of these $`2^q`$ with a probability of at most $`2^q/2^n`$. This holds for all fixed coins, so also for random ones.
+
 </div>
 
 <figure>
@@ -344,24 +384,26 @@ An ordinary program needs *n* questions (ask for 10...0, then 010...0, and so on
 
 **Simon's problem.** *f* is a function from *n* bits to *n* bits. There is a secret word *s* ≠ 0 such that for all *x* ≠ *y*: *f*(*x*) = *f*(*y*) if and only if *y* = *x* + *s*. So *f* takes each of its values exactly twice, and the two places always differ by the same *s*. Find *s*.
 
-How would you do it with an ordinary program? Ask for many values until you see one twice. Then you have *s*. As in the birthday problem (Chapter 27), this needs about $2^{n/2}$ questions.
+How would you do it with an ordinary program? Ask for many values until you see one twice. Then you have *s*. As in the birthday problem (Chapter 27), this needs about $`2^{n/2}`$ questions.
 
 <div class="thm" id="thm-41-11" data-status="proved" data-uses="27.10 27.11 41.9">
-**Theorem 41.11 (Simon).** For each *k* ≥ 0, a quantum program with *n* + *k* questions and a polynomial number of other steps finds *s* with a probability of at least $1 - 2^{-(k+1)}$.
+
+**Theorem 41.11 (Simon).** For each *k* ≥ 0, a quantum program with *n* + *k* questions and a polynomial number of other steps finds *s* with a probability of at least $`1 - 2^{-(k+1)}`$.
+
 </div>
 <div class="proof">
-1. *One round.* Start with 2*n* qubits 0. Use *H* on each of the first *n* qubits, and ask one question. The state is $2^{-n/2}\sum_x|x, f(x)\rangle$.
-2. Measure the last *n* qubits. One sees some value *z*, and exactly two words have this value: some $x_0$ and $x_0 + s$. So the first *n* qubits have the state $(|x_0\rangle + |x_0 + s\rangle)/\sqrt2$.
-3. If we measured now, we would see one of the two words. This tells us nothing, because $x_0$ is random. Instead, use *H* on each of the *n* qubits. By Theorem 41.9 and linearity, the amplitude of a word *y* is
 
-    ```math
-    2^{-(n+1)/2}\left((-1)^{x_0\cdot y} + (-1)^{(x_0+s)\cdot y}\right) = 2^{-(n+1)/2}\,(-1)^{x_0\cdot y}\left(1 + (-1)^{s\cdot y}\right).
-    ```
+1. *One round.* Start with 2*n* qubits 0. Use *H* on each of the first *n* qubits, and ask one question. The state is $`2^{-n/2}\sum_x|x, f(x)\rangle`$.
+2. Measure the last *n* qubits. One sees some value *z*, and exactly two words have this value: some $`x_0`$ and $`x_0 + s`$. So the first *n* qubits have the state $`(|x_0\rangle + |x_0 + s\rangle)/\sqrt2`$.
+3. If we measured now, we would see one of the two words. This tells us nothing, because $`x_0`$ is random. Instead, use *H* on each of the *n* qubits. By Theorem 41.9 and linearity, the amplitude of a word *y* is
 
-4. If *s* · *y* = 1, this is 0. If *s* · *y* = 0, it is ±2 × $2^{-(n+1)/2}$, and the probability is $2^{1-n}$. So the result is a uniform word among all *y* with *s* · *y* = 0. The random $x_0$ is only in the sign, and the sign disappears.
-5. *All rounds.* Do *n* + *k* rounds, each with one question. This gives equations $y_i$ · *t* = 0 with the solution *t* = *s*. If 0 and *s* are the only solutions, elimination finds *s* (Theorem 27.10).
-6. *The chance of failure.* Let *t* be a word with *t* ≠ 0 and *t* ≠ *s*. Then *s* and *t* are linearly independent. By Theorem 27.11(b), for a uniform word *y*, the pair (*s* · *y*, *t* · *y*) takes all four values equally often. So among the *y* with *s* · *y* = 0, exactly half have *t* · *y* = 0. The probability that *t* fits all *n* + *k* equations is $2^{-(n+k)}$.
-7. Because *s* · *y* = 0, the word *t* + *s* fits if and only if *t* fits. So the $2^n - 2$ words *t* come in $2^{n-1} - 1$ pairs. The probability that some pair fits is less than $2^{n-1} \times 2^{-(n+k)} = 2^{-(k+1)}$.
+    $$2^{-(n+1)/2}\left((-1)^{x_0\cdot y} + (-1)^{(x_0+s)\cdot y}\right) = 2^{-(n+1)/2}\thinspace (-1)^{x_0\cdot y}\left(1 + (-1)^{s\cdot y}\right).$$
+
+4. If *s* · *y* = 1, this is 0. If *s* · *y* = 0, it is ±2 × $`2^{-(n+1)/2}`$, and the probability is $`2^{1-n}`$. So the result is a uniform word among all *y* with *s* · *y* = 0. The random $`x_0`$ is only in the sign, and the sign disappears.
+5. *All rounds.* Do *n* + *k* rounds, each with one question. This gives equations $`y_i`$ · *t* = 0 with the solution *t* = *s*. If 0 and *s* are the only solutions, elimination finds *s* (Theorem 27.10).
+6. *The chance of failure.* Let *t* be a word with *t* ≠ 0 and *t* ≠ *s*. Then *s* and *t* are linearly independent. By Theorem 27.11(b), for a uniform word *y*, the pair (*s* · *y*, *t* · *y*) takes all four values equally often. So among the *y* with *s* · *y* = 0, exactly half have *t* · *y* = 0. The probability that *t* fits all *n* + *k* equations is $`2^{-(n+k)}`$.
+7. Because *s* · *y* = 0, the word *t* + *s* fits if and only if *t* fits. So the $`2^n - 2`$ words *t* come in $`2^{n-1} - 1`$ pairs. The probability that some pair fits is less than $`2^{n-1} \times 2^{-(n+k)} = 2^{-(k+1)}`$.
+
 </div>
 
 <figure>
@@ -372,21 +414,27 @@ How would you do it with an ordinary program? Ask for many values until you see 
 Now the other half: no ordinary program can do this.
 
 <div class="thm" id="thm-41-12" data-status="proved" data-uses="27.2">
+
 **Theorem 41.12 (ordinary programs need many questions).** Choose *s* ≠ 0 uniformly, and then choose *f* uniformly among all functions of Simon's problem with this *s*. Each ordinary program that asks *q* questions finds *s* with a probability of at most
 
-$$\frac{q(q-1)/2 + 1}{2^n - 1} .$$
+```math
+\frac{q(q-1)/2 + 1}{2^n - 1} .
+```
+
 </div>
 <div class="proof">
+
 *Idea.* As long as all answers are different, they are only random words. They say nothing about *s* except "none of the differences so far".
 
-1. Fix the coins of the program. We may assume that it never asks the same question twice, and that it asks exactly *q* questions. (For *q* > $2^n$, the bound is larger than 1, and there is nothing to show.)
-2. *Another way to choose f.* Choose *s* uniformly, and independently a random list $v_1, v_2, \dots$ of different words with *n* bits. Answer the questions like this: if the question is *x*, and *x* + *s* was asked before, repeat that answer. Otherwise, give the next word of the list. The answers have the same probabilities as with a uniform *f*, because a new pair {*x*, *x* + *s*} gets a uniform value among those that are not used yet.
-3. *A run without s.* Give the program simply $v_1, v_2, \dots, v_q$ as answers. Let $x_1, \dots, x_q$ be its questions and *g* the word that it writes at the end. All this depends only on the list, not on *s*.
-4. If *s* is not one of the sums $x_i + x_j$ with *i* < *j*, the real run is the same as the run of step 3: in no moment, *x* + *s* was asked before. Then the program is right only if *s* = *g*.
-5. So the program can be right only if *s* is one of at most *q*(*q* − 1)/2 sums, or *s* = *g*. The word *s* is independent of the list and uniform among $2^n - 1$ words. This gives the bound, for each list and for all coins.
+1. Fix the coins of the program. We may assume that it never asks the same question twice, and that it asks exactly *q* questions. (For *q* > $`2^n`$, the bound is larger than 1, and there is nothing to show.)
+2. *Another way to choose f.* Choose *s* uniformly, and independently a random list $`v_1, v_2, \dots`$ of different words with *n* bits. Answer the questions like this: if the question is *x*, and *x* + *s* was asked before, repeat that answer. Otherwise, give the next word of the list. The answers have the same probabilities as with a uniform *f*, because a new pair {*x*, *x* + *s*} gets a uniform value among those that are not used yet.
+3. *A run without s.* Give the program simply $`v_1, v_2, \dots, v_q`$ as answers. Let $`x_1, \dots, x_q`$ be its questions and *g* the word that it writes at the end. All this depends only on the list, not on *s*.
+4. If *s* is not one of the sums $`x_i + x_j`$ with *i* < *j*, the real run is the same as the run of step 3: in no moment, *x* + *s* was asked before. Then the program is right only if *s* = *g*.
+5. So the program can be right only if *s* is one of at most *q*(*q* − 1)/2 sums, or *s* = *g*. The word *s* is independent of the list and uniform among $`2^n - 1`$ words. This gives the bound, for each list and for all coins.
+
 </div>
 
-For *n* = 256, a program with $2^{100}$ questions is right with a probability of less than $2^{-56}$. The quantum program needs about 270 questions. Figure 41.10 shows smaller cases from our own experiment.
+For *n* = 256, a program with $`2^{100}`$ questions is right with a probability of less than $`2^{-56}`$. The quantum program needs about 270 questions. Figure 41.10 shows smaller cases from our own experiment.
 
 <figure>
 <img src="../figures/fig41-9.svg" width="680" alt="Average number of questions to find the secret, for 4 to 20 bits. With an ordinary program, it doubles with every two more bits. The quantum method needs a little more than n.">
@@ -399,13 +447,13 @@ For *n* = 256, a program with $2^{100}$ questions is right with a probability of
 
 1. In the proof of Theorem 41.10, the last qubit is never measured. What is its state at the end?
 2. For *n* = 3, two rounds gave *y* = 011 and *y* = 110. What is *s*?
-3. *Find the mistake.* "In step 2 of Theorem 41.11, we measured a pair $x_0$, $x_0 + s$. So we know both words, and *s* is their sum."
+3. *Find the mistake.* "In step 2 of Theorem 41.11, we measured a pair $`x_0`$, $`x_0 + s`$. So we know both words, and *s* is their sum."
 
 <details><summary>Answers</summary>
 
 1. Still (|0⟩ − |1⟩)/√2. The question changed only the sign of the whole term. So one could use the qubit again for another question.
-2. $s_2 + s_3 = 0$ and $s_1 + s_2 = 0$. So all three bits are equal, and *s* = 111.
-3. The two words are in the *state*, but we cannot read a state. A measurement gives only one of them. If we start again, we get another pair with another $x_0$, and by Theorem 41.4, we cannot copy the state.
+2. $`s_2 + s_3 = 0`$ and $`s_1 + s_2 = 0`$. So all three bits are equal, and *s* = 111.
+3. The two words are in the *state*, but we cannot read a state. A measurement gives only one of them. If we start again, we get another pair with another $`x_0`$, and by Theorem 41.4, we cannot copy the state.
 
 </details>
 
@@ -421,17 +469,17 @@ The newest story is a good exercise in reading. On July 30, 2026, IBM and the Un
 
 This is no scandal. It is the normal way to find out where the border is, and by the time you read this, the border has moved again. The task itself, a random circuit, was chosen because it is hard to simulate, not because somebody needs the answers.
 
-**Simulators.** The list of $2^n$ amplitudes is used every day: people test quantum programs on ordinary computers before they run them on a machine. The sum over ways and cleverer versions of it are the competitors in the announcements above. So Theorem 41.8 is, in a sense, the most used theorem of this chapter.
+**Simulators.** The list of $`2^n`$ amplitudes is used every day: people test quantum programs on ordinary computers before they run them on a machine. The sum over ways and cleverer versions of it are the competitors in the announcements above. So Theorem 41.8 is, in a sense, the most used theorem of this chapter.
 
 **What is not used.** Nobody needs the hidden word or Simon's problem in practice. There is one connection to security: in 2016, Marc Kaplan and others showed that Simon's method breaks several usual tags (Chapter 38), if the attacker may ask the machine with the key a question in *superposition* [16]. No real server answers such questions. The result is a warning for designers. As of December 2026, we know of no problem from daily practice that a quantum computer solves better than ordinary computers. The good candidates are the simulation of molecules and materials, as Feynman suggested, and the attack on codes in Chapter 42.
 
 ## Summary
 
-- A state of *n* qubits is a list of $2^n$ complex amplitudes. A measurement gives a word with the probability |amplitude|², and destroys the rest.
+- A state of *n* qubits is a list of $`2^n`$ complex amplitudes. A measurement gives a word with the probability |amplitude|², and destroys the rest.
 - Gates are linear and keep the length. So a quantum circuit can always be undone, and it cannot copy an unknown state.
 - Ordinary circuits become quantum circuits with a constant factor more gates: calculate, copy, clean up. Without cleaning, the garbage prevents interference.
 - BPP ⊆ BQP ⊆ PSPACE. Quantum computers solve nothing that ordinary computers cannot solve with enough time.
-- A question in superposition can put the answers into signs. Gates *H* then let the wrong words cancel. This finds a hidden word with one question, and Simon's secret with about *n* questions instead of about $2^{n/2}$.
+- A question in superposition can put the answers into signs. Gates *H* then let the wrong words cancel. This finds a hidden word with one question, and Simon's secret with about *n* questions instead of about $`2^{n/2}`$.
 - "All answers at the same time" is half of the truth. You see one of them. An algorithm must make the others cancel. For an exponential gain, this needs structure.
 
 The standard textbook is by Nielsen and Chuang [4]. It has much more about physics, noise, error correction, and information. We left out mixed states (density matrices), teleportation, and the proof of Theorem 41.5. Arora and Barak treat quantum computers in their Chapter 10. Our proof of BQP ⊆ PSPACE uses exact numbers instead of rounding.
@@ -458,7 +506,7 @@ C has complex numbers: `lab.h` includes `complex.h` and says which functions you
 
 **Part 6. Sixty qubits (40 minutes).** Write `amplitude` with the sum over ways of Theorem 41.8. *Hint:* go *backward* from the last gate, with a function that calls itself. Which words before the gate can lead to *y*? For all gates except *H*, there is only one.
 
-**Questions to answer afterward.** (a) In Part 5, you may measure the *y* part before or after the last gates *H*, or never. Why does nothing change? (b) With 20 gates *H*, your `amplitude` goes through $2^{20}$ ways. In the test, 10 of these gates come first, before all others. Which ways could a cleverer program give up early? (c) Why is your simulator no proof that quantum computers are impossible to simulate?
+**Questions to answer afterward.** (a) In Part 5, you may measure the *y* part before or after the last gates *H*, or never. Why does nothing change? (b) With 20 gates *H*, your `amplitude` goes through $`2^{20}`$ ways. In the test, 10 of these gates come first, before all others. Which ways could a cleverer program give up early? (c) Why is your simulator no proof that quantum computers are impossible to simulate?
 
 <details><summary>Solution and answers (open after trying)</summary>
 
@@ -561,9 +609,9 @@ amp amplitude(const Gate *g, int m, word x, word y) {
 }
 ```
 
-The predictions are 0 (the two ways to 1 cancel), 50 (the measurement in between destroys the interference), 16 ($2^{30}$ × 16 bytes), and 0.
+The predictions are 0 (the two ways to 1 cancel), 50 (the measurement in between destroys the interference), 16 ($`2^{30}`$ × 16 bytes), and 0.
 
-(a) The probability of a result *y* of the first part is a sum over all values *z* of the second part. The gates *H* do not touch the second part. So it does not matter when somebody looks at it, or if nobody looks. (b) Going backward, the first 10 gates come at the end. Before them, the word must be the start word 0...0. So for each of them, only one of the two choices can lead to the start. A program that notices this goes through only $2^{10}$ ways. (c) It is one method. That one method is slow says nothing about others. A proof would have to speak about all programs, as in Theorem 41.12, and there it needed the closed box.
+(a) The probability of a result *y* of the first part is a sum over all values *z* of the second part. The gates *H* do not touch the second part. So it does not matter when somebody looks at it, or if nobody looks. (b) Going backward, the first 10 gates come at the end. Before them, the word must be the start word 0...0. So for each of them, only one of the two choices can lead to the start. A program that notices this goes through only $`2^{10}`$ ways. (c) It is one method. That one method is slow says nothing about others. A proof would have to speak about all programs, as in Theorem 41.12, and there it needed the closed box.
 
 </details>
 
@@ -577,12 +625,12 @@ Allow 2 hours, on paper. Questions 3, 5, 8, and 9 are standard exercises in this
 4. Which of these are gates for one qubit? (a) |0⟩ → |1⟩, |1⟩ → |1⟩. (b) |0⟩ → i|0⟩, |1⟩ → |1⟩. (c) |0⟩ → 0.6|0⟩ + 0.8|1⟩, |1⟩ → 0.8|0⟩ − 0.6|1⟩. (d) |0⟩ → 0.6|0⟩ + 0.8|1⟩, |1⟩ → 0.8|0⟩ + 0.6|1⟩.
 5. A circuit measures a qubit in the middle, and then goes on. Replace the measurement by a CNOT from this qubit to a new qubit 0, which is never touched again. Show that all probabilities at the end stay the same.
 6. A circuit uses *H*, then *T* four times, then *H*, on one qubit that starts with 0. Find the final state with the sum over ways.
-7. *Find the mistake.* "To solve SAT, prepare all $2^n$ assignments in one state. Check all of them with one use of the circuit of Theorem 41.6. Then measure. The good assignment has the result bit 1, so we see it."
+7. *Find the mistake.* "To solve SAT, prepare all $`2^n`$ assignments in one state. Check all of them with one use of the circuit of Theorem 41.6. Then measure. The good assignment has the result bit 1, so we see it."
 8. *f* is a function from one bit to one bit. You want to know whether *f*(0) = *f*(1). How many questions does an ordinary program need, and how many a quantum program?
 9. Use *H* on a qubit that is 0. Then use a CNOT from it to a helper 0. Then use *H* on the first qubit again. What is the probability of 0 for the first qubit? Compare with Figure 41.1 and explain why Theorem 41.6 cleans up.
 10. (a) Simon's problem with *n* = 4. The rounds gave *y* = 1100, 0000, 0110, and 1010. Which secrets are possible? What do you do? (b) Make a yes-no question from Simon's problem: "Is there an *s* ≠ 0 as described, or are all values of *f* different?" How does the quantum program answer it? What does the proof of Theorem 41.12 say about ordinary programs?
 11. A friend simulates 40 qubits with a list of amplitudes with 16 bytes each. (a) How much memory is this? (b) The friend says: "Next year, my computer is twice as large. Then I can do 80 qubits." What do you answer?
-12. You read: "Our quantum computer solved in 5 minutes a problem for which a supercomputer needs $10^{25}$ years." Which four questions do you ask?
+12. You read: "Our quantum computer solved in 5 minutes a problem for which a supercomputer needs $`10^{25}`$ years." Which four questions do you ask?
 
 <details><summary>Answers</summary>
 
@@ -590,13 +638,13 @@ Allow 2 hours, on paper. Questions 3, 5, 8, and 9 are standard exercises in this
 2. (a) False: an ordinary program can simulate it with the list of all amplitudes. (b) Unknown. (c) False. The theorem is about a function in a closed box. (d) Unknown. (e) True, by Theorem 41.8 and P ⊆ BPP ⊆ BQP.
 3. (a) Split the state into the part where Ben's bit is 0 and the part where it is 1. Ada's gate works separately on each part (Definition 41.2), and it keeps the length of each part. So the sum of the squares for Ben's bit 1 stays ½. If it changed, Ada could send a message to Ben at once, faster than light. (b) She sees 0 or 1 with probability ½ each. After 1, Ben sees 1 for certain, and after 0, never. Together, this is ½ again. The results agree, but Ada cannot choose them, so there is still no message.
 4. (a) No, two states become equal. (b) Yes. (c) Yes: both lengths are 1, and 0.6 × 0.8 − 0.8 × 0.6 = 0. (d) No: 0.6 × 0.8 + 0.8 × 0.6 ≠ 0.
-5. Let the state before the measurement be the sum of a part $S_0$, where the qubit is 0, and a part $S_1$, where it is 1. The CNOT makes $S_0$|0⟩ + $S_1$|1⟩, where the last bit is the new qubit. The later gates do not touch the new qubit, so they work separately on the two parts. The probability of a result at the end is the sum of the squares from the first part plus the one from the second part. With the measurement, the state is $S_b/\sqrt{p_b}$ with probability $p_b$. The factor $p_b$ and the division by $p_b$ cancel, so we get the same sum.
+5. Let the state before the measurement be the sum of a part $`S_0`$, where the qubit is 0, and a part $`S_1`$, where it is 1. The CNOT makes $`S_0`$|0⟩ + $`S_1`$|1⟩, where the last bit is the new qubit. The later gates do not touch the new qubit, so they work separately on the two parts. The probability of a result at the end is the sum of the squares from the first part plus the one from the second part. With the measurement, the state is $`S_b/\sqrt{p_b}`$ with probability $`p_b`$. The factor $`p_b`$ and the division by $`p_b`$ cancel, so we get the same sum.
 6. *T* four times is a factor ω⁴ = −1 for the bit 1. The ways to 0: ½ × 1 (over 0) + ½ × (−1) (over 1) = 0. The ways to 1: ½ × 1 + ½ × (−1) × (−1) = 1. So the state is |1⟩ for certain.
-7. We see a *random* assignment and its result bit. For one good assignment, the result bit is 1 with probability $2^{-n}$. The measurement does not look for ones.
+7. We see a *random* assignment and its result bit. For one good assignment, the result bit is 1 with probability $`2^{-n}`$. The measurement does not look for ones.
 8. Two for an ordinary program: with *f*(0) alone, both cases are possible. One for the quantum program: use the method of Theorem 41.10. We have *f*(*x*) = *f*(0) + *s* · *x* with *s* = *f*(0) + *f*(1). The part *f*(0) gives the same sign to all terms, and this does not change any probability. So the result is *s*. (This is Deutsch's example from 1985, in a later and better form.)
 9. After the CNOT: (|00⟩ + |11⟩)/√2. After *H* on the first qubit: ½(|00⟩ + |10⟩ + |01⟩ − |11⟩). The probability of 0 is ¼ + ¼ = ½. The two ways to 1 end now in different words, 10 and 11, because the helper remembers the way. So they do not cancel.
-10. (a) The equations: $s_1 = s_2$, $s_2 = s_3$, and $s_1 = s_3$, which is only the sum of the first two. So $s_1 = s_2 = s_3$, and $s_4$ is open. Possible secrets: 0001, 1110, and 1111. Do more rounds. (Or test them with an ordinary question: *f*(0000) and *f*(0001), and so on.) (b) Do *n* + *k* rounds and calculate *s*. Then ask for *f*(0...0) and *f*(*s*). If they are equal, say yes. If all values are different, this never happens. (There, the results *y* are uniform among all words.) For ordinary programs: give it either a function with a random *s*, or a function with random different values. As long as it does not see an equal pair, both are the same for it: it sees $v_1, v_2, \dots$. So it can only notice a difference with a probability of at most *q*(*q* − 1)/2/($2^n$ − 1).
-11. (a) $2^{40} \times 2^4 = 2^{44}$ bytes, about 17.6 × $10^{12}$, or 16,384 gigabytes of $2^{30}$ bytes. (b) Twice the memory is one more qubit: 41. For 80 qubits, one needs $2^{40}$ times as much.
+10. (a) The equations: $`s_1 = s_2`$, $`s_2 = s_3`$, and $`s_1 = s_3`$, which is only the sum of the first two. So $`s_1 = s_2 = s_3`$, and $`s_4`$ is open. Possible secrets: 0001, 1110, and 1111. Do more rounds. (Or test them with an ordinary question: *f*(0000) and *f*(0001), and so on.) (b) Do *n* + *k* rounds and calculate *s*. Then ask for *f*(0...0) and *f*(*s*). If they are equal, say yes. If all values are different, this never happens. (There, the results *y* are uniform among all words.) For ordinary programs: give it either a function with a random *s*, or a function with random different values. As long as it does not see an equal pair, both are the same for it: it sees $`v_1, v_2, \dots`$. So it can only notice a difference with a probability of at most *q*(*q* − 1)/2/($`2^n`$ − 1).
+11. (a) $`2^{40} \times 2^4 = 2^{44}`$ bytes, about 17.6 × $`10^{12}`$, or 16,384 gigabytes of $`2^{30}`$ bytes. (b) Twice the memory is one more qubit: 41. For 80 qubits, one needs $`2^{40}`$ times as much.
 12. For example: Which problem was it, and does anybody need the answer? With which ordinary method was it compared, and who looked for a better one? How do they know that the result is right? How many errors did the machine make, and how did they correct them?
 
 If you missed question 1 or 9, reread Section 41.1; for 3, 4, and 5, 41.2; for 7, 41.3 and 41.4; for 2, 6, and 11, 41.4; for 8 and 10, 41.5; and for 12, "From idea to use".

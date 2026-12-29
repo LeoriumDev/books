@@ -97,17 +97,21 @@ There are two kinds of wishes here. "Never both inside" is a **safety** property
 A run of the lock is an infinite list of states. We write down for each state what is important in it. So a run becomes an infinite word.
 
 <div class="thm" id="thm-8-1" data-status="definition" data-uses="4.1">
-**Definition 8.1 (infinite word).** An **infinite word** over an alphabet Σ is an infinite list $w_0w_1w_2\ldots$ of symbols of Σ. For a word *u* and a non-empty word *v*, we write $uv^\omega$ for the infinite word *uvvv*... We call such a word a **lasso**.
+
+**Definition 8.1 (infinite word).** An **infinite word** over an alphabet Σ is an infinite list $`w_0w_1w_2\ldots`$ of symbols of Σ. For a word *u* and a non-empty word *v*, we write $`uv^\omega`$ for the infinite word *uvvv*... We call such a word a **lasso**.
+
 </div>
 
-The sign ω (omega) means "forever". For example, $a(ba)^\omega$ = *abababa*... Not every infinite word is a lasso: *abaabaaabaaaab*... with longer and longer groups is not.
+The sign ω (omega) means "forever". For example, $`a(ba)^\omega`$ = *abababa*... Not every infinite word is a lasso: *abaabaaabaaaab*... with longer and longer groups is not.
 
 An NFA accepts if it is in an accepting state *at the end*. Now there is no end. In 1960, Julius Richard Büchi proposed a simple replacement [2]: the automaton must come to an accepting state *again and again*.
 
 <div class="thm" id="thm-8-2" data-status="definition" data-uses="5.1 8.1">
+
 **Definition 8.2 (Büchi automaton).** A **Büchi automaton** consists of a finite set *Q* of states, an alphabet Σ, a set of start states, a set *F* of accepting states, and arrows, each from a state to a state and with a label from Σ. (There are no arrows with ε.)
 
-A **run** on an infinite word $w_0w_1w_2\ldots$ is an infinite list $q_0q_1q_2\ldots$ of states such that $q_0$ is a start state, and for each *i* there is an arrow with the label $w_i$ from $q_i$ to $q_{i+1}$. The run is **accepting** if $q_i$ ∈ *F* for infinitely many *i*. The automaton accepts a word if there is an accepting run on it. It is **deterministic** if it has one start state, and for each state and each symbol exactly one arrow.
+A **run** on an infinite word $`w_0w_1w_2\ldots`$ is an infinite list $`q_0q_1q_2\ldots`$ of states such that $`q_0`$ is a start state, and for each *i* there is an arrow with the label $`w_i`$ from $`q_i`$ to $`q_{i+1}`$. The run is **accepting** if $`q_i`$ ∈ *F* for infinitely many *i*. The automaton accepts a word if there is an accepting run on it. It is **deterministic** if it has one start state, and for each state and each symbol exactly one arrow.
+
 </div>
 
 <figure>
@@ -118,15 +122,19 @@ A **run** on an infinite word $w_0w_1w_2\ldots$ is an infinite list $q_0q_1q_2\l
 For finite words, Theorem 5.3 made every NFA deterministic. Here, this is impossible, and the right automaton of the figure is already an example.
 
 <div class="thm" id="thm-8-3" data-status="proved" data-uses="8.2">
+
 **Theorem 8.3 (guessing is needed).** No deterministic Büchi automaton accepts exactly the infinite words over {*a*, *b*} with only finitely many letters *a*.
+
 </div>
 <div class="proof">
+
 *Idea.* The automaton must accept soon after each *a*, because this could be the last one. We use this against it.
 
-1. Suppose that *D* is such an automaton. It must accept $b^\omega$. So its run visits an accepting state after some number $k_1$ ≥ 1 of letters *b*.
-2. It must also accept $b^{k_1}ab^\omega$. *D* is deterministic, so the run begins as before. After $b^{k_1}ab^{k_2}$, for some $k_2$ ≥ 1, it is in an accepting state again.
-3. It must accept $b^{k_1}ab^{k_2}ab^\omega$, and so on. In this way, we get numbers $k_1, k_2, k_3, \ldots$ such that *D* is in an accepting state after each of the words $b^{k_1}$, $b^{k_1}ab^{k_2}$, $b^{k_1}ab^{k_2}ab^{k_3}$, ...
-4. All of these are beginnings of one infinite word $b^{k_1}ab^{k_2}ab^{k_3}a\ldots$ The run of *D* on it visits accepting states infinitely often. So *D* accepts it. But it contains infinitely many letters *a*. This is a contradiction.
+1. Suppose that *D* is such an automaton. It must accept $`b^\omega`$. So its run visits an accepting state after some number $`k_1`$ ≥ 1 of letters *b*.
+2. It must also accept $`b^{k_1}ab^\omega`$. *D* is deterministic, so the run begins as before. After $`b^{k_1}ab^{k_2}`$, for some $`k_2`$ ≥ 1, it is in an accepting state again.
+3. It must accept $`b^{k_1}ab^{k_2}ab^\omega`$, and so on. In this way, we get numbers $`k_1, k_2, k_3, \ldots`$ such that *D* is in an accepting state after each of the words $`b^{k_1}`$, $`b^{k_1}ab^{k_2}`$, $`b^{k_1}ab^{k_2}ab^{k_3}`$, ...
+4. All of these are beginnings of one infinite word $`b^{k_1}ab^{k_2}ab^{k_3}a\ldots`$ The run of *D* on it visits accepting states infinitely often. So *D* accepts it. But it contains infinitely many letters *a*. This is a contradiction.
+
 </div>
 
 So do not try to use the subset construction here. A set of states tells us that *some* run is in an accepting state now, but it can be a different run each time.
@@ -136,25 +144,33 @@ The left automaton of Figure 8.4 shows one more surprise. It is deterministic, a
 **Two wishes at once.** Suppose we want to say "infinitely often *a*, and infinitely often *b*". One acceptance set is not enough, at least not directly. The next theorem allows several, and we will need it three times.
 
 <div class="thm" id="thm-8-4" data-status="proved" data-uses="8.2">
-**Theorem 8.4 (several sets).** Let *A* be a Büchi automaton with *n* states, but with *k* ≥ 1 sets $F_0, \ldots, F_{k-1}$ in place of *F*. A run is accepting if it visits *each* of the sets infinitely often. Then there is an ordinary Büchi automaton with *kn* states that accepts the same words.
+
+**Theorem 8.4 (several sets).** Let *A* be a Büchi automaton with *n* states, but with *k* ≥ 1 sets $`F_0, \ldots, F_{k-1}`$ in place of *F*. A run is accepting if it visits *each* of the sets infinitely often. Then there is an ordinary Büchi automaton with *kn* states that accepts the same words.
+
 </div>
 <div class="proof">
+
 *Idea.* A pointer says for which set we wait. When it comes, we wait for the next one. (For *k* = 1, there is nothing to do: take *A* itself. So let *k* ≥ 2.)
 
-1. The new states are the pairs (*q*, *i*) with a state *q* of *A* and 0 ≤ *i* < *k*. For each arrow from *q* to *p*, there is an arrow with the same label from (*q*, *i*) to (*p*, *j*). Here *j* = *i* if *q* is not in $F_i$. If *q* ∈ $F_i$, then *j* is *i* + 1, or 0 if *i* = *k* − 1.
-2. The start states are the pairs (*q*, 0) with a start state *q*. The accepting states are the pairs (*q*, 0) with *q* ∈ $F_0$.
+1. The new states are the pairs (*q*, *i*) with a state *q* of *A* and 0 ≤ *i* < *k*. For each arrow from *q* to *p*, there is an arrow with the same label from (*q*, *i*) to (*p*, *j*). Here *j* = *i* if *q* is not in $`F_i`$. If *q* ∈ $`F_i`$, then *j* is *i* + 1, or 0 if *i* = *k* − 1.
+2. The start states are the pairs (*q*, 0) with a start state *q*. The accepting states are the pairs (*q*, 0) with *q* ∈ $`F_0`$.
 3. Each run of *A* gives exactly one run of the new automaton: the pointers follow from the states.
 4. If a run of *A* visits each set infinitely often, then the pointer never stays at one place forever. So it goes around infinitely often, and each time it leaves 0 at an accepting state (*q*, 0).
-5. If the new run visits accepting states infinitely often, then the pointer leaves 0 infinitely often. Between two such moments, it goes once around. So it leaves every *i* infinitely often, and each time the state of *A* is in $F_i$.
+5. If the new run visits accepting states infinitely often, then the pointer leaves 0 infinitely often. Between two such moments, it goes once around. So it leaves every *i* infinitely often, and each time the state of *A* is in $`F_i`$.
+
 </div>
 
 <div class="thm" id="thm-8-5" data-status="proved" data-uses="4.7 8.4">
+
 **Theorem 8.5 (union and intersection).** Let *A* and *B* be Büchi automata with *n* and *m* states over the same alphabet. There is one with *n* + *m* states that accepts the words that *A* or *B* accepts, and one with 2*nm* states for the words that both accept.
+
 </div>
 <div class="proof">
+
 1. *Union.* Put both automata next to each other, with all start states and all accepting states. A run stays in one of the two parts.
 2. *Intersection.* Take pairs (*p*, *q*) of states, as in the product construction of Theorem 4.7: there is an arrow from (*p*, *q*) to (*p*′, *q*′) if *A* has one from *p* to *p*′ and *B* has one from *q* to *q*′, all with the same label. The start states are the pairs of start states. A run of this automaton is a run of *A* and a run of *B* on the same word.
-3. Use two sets: $F_0$ contains the pairs with an accepting *p*, and $F_1$ the pairs with an accepting *q*. Now use Theorem 8.4.
+3. Use two sets: $`F_0`$ contains the pairs with an accepting *p*, and $`F_1`$ the pairs with an accepting *q*. Now use Theorem 8.4.
+
 </div>
 
 Why did we not simply take the pairs in which *both* states are accepting? For finite words, this was right. Here it is wrong:
@@ -183,11 +199,15 @@ Why did we not simply take the pairs in which *both* states are accepting? For f
 Now to the main question for a program. Given a Büchi automaton: does it accept *any* word? For a finite automaton, one searches for a way from the start to an accepting state. Here, one also needs a way back.
 
 <div class="thm" id="thm-8-6" data-status="proved" data-uses="8.2">
-**Theorem 8.6 (emptiness).** A Büchi automaton with *n* states accepts some word if and only if some accepting state *f* can be reached from a start state, and also from itself by a walk with at least one arrow. In this case, it accepts a lasso $uv^\omega$ with |*u*| ≤ *n* − 1 and 1 ≤ |*v*| ≤ *n*.
+
+**Theorem 8.6 (emptiness).** A Büchi automaton with *n* states accepts some word if and only if some accepting state *f* can be reached from a start state, and also from itself by a walk with at least one arrow. In this case, it accepts a lasso $`uv^\omega`$ with |*u*| ≤ *n* − 1 and 1 ≤ |*v*| ≤ *n*.
+
 </div>
 <div class="proof">
+
 1. Take an accepting run. It visits *F* infinitely often, and *F* is finite. So one state *f* ∈ *F* appears infinitely often. The part of the run up to the first *f* is a walk from a start state to *f*, and the part between two visits is a walk from *f* to *f*.
 2. For the other direction, take a *shortest* walk from a start state to *f*, and call its labels *u*. No state appears twice in it, so it has at most *n* − 1 arrows. Take a shortest walk with at least one arrow from *f* to *f*, and call its labels *v*. No state except *f* appears twice in it, so it has at most *n* arrows. The run that goes along *u* and then around *v* forever visits *f* infinitely often.
+
 </div>
 
 <figure>
@@ -224,9 +244,12 @@ The inner searches *share* their marks. A vertex that one of them has seen is ne
 </figure>
 
 <div class="thm" id="thm-8-7" data-status="proved" data-uses="8.6">
+
 **Theorem 8.7 (nested search; Courcoubetis, Vardi, Wolper, and Yannakakis).** Call `outer(start)` for a finite graph in which some vertices are good. It reports a cycle if and only if some good vertex can be reached from the start and lies on a cycle. Until it ends, it handles each arrow at most twice.
+
 </div>
 <div class="proof">
+
 *Idea.* Suppose that marks hide a cycle. Then there would have been another cycle, earlier, that was also missed.
 
 1. If a cycle through *f* is reported, there is one, and *f* was reached from the start. For steps 2 to 7, we want to show the other direction.
@@ -237,6 +260,7 @@ The inner searches *share* their marks. A vertex that one of them has seen is ne
 6. At this moment, the calls of `outer` that have begun and not ended form a chain, in which each vertex has an arrow to the next. The last one is *g*. *y* is in this chain. So there is a walk from *y* to *g*.
 7. Together, there is a walk from *g* to *y* and back to *g*. The shortest walk with at least one arrow from *g* to *g* is a cycle. So *g* is a good vertex on a cycle, and it is finished before *f*. This contradicts step 2.
 8. *Each arrow at most twice.* `outer` is called only for vertices without the outer mark. `inner` calls itself only for vertices without the inner mark. So no vertex is entered twice in the same way, except perhaps by the first call `inner(v, v)`, which does not look at the mark. Suppose that *v* already has the inner mark at this moment. It got it from a good vertex *g* that was finished earlier, so there is a walk from *g* to *v*. As in steps 5 to 7, *g* lies on a cycle. But then some good vertex on a cycle was finished before *v*. Steps 3 to 7 show that the search from the *first* one of these reports a cycle. So the program had stopped before it came to *v*.
+
 </div>
 
 There is another good method: divide the graph into its *strongly connected components*, the largest groups of vertices that can all reach each other. Then look for a component with an arrow inside and a good vertex. Robert Tarjan's method does this in linear time, too. The nested search needs less memory for each state, and it has the bad run ready on its stack when it reports.
@@ -260,7 +284,9 @@ There is another good method: divide the graph into its *strongly connected comp
 Now we put the pieces together.
 
 <div class="thm" id="thm-8-8" data-status="definition" data-uses="8.2">
-**Definition 8.8 (system).** A **system** has a finite set of states, a start state, and arrows between states. Each state has at least one arrow. Each state *s* has a **letter** ℓ(*s*) from an alphabet Σ, which says what is true in this state. A run of the system is an infinite walk $s_0s_1s_2\ldots$ from the start state. Its word is $\ell(s_0)\ell(s_1)\ell(s_2)\ldots$
+
+**Definition 8.8 (system).** A **system** has a finite set of states, a start state, and arrows between states. Each state has at least one arrow. Each state *s* has a **letter** ℓ(*s*) from an alphabet Σ, which says what is true in this state. A run of the system is an infinite walk $`s_0s_1s_2\ldots`$ from the start state. Its word is $`\ell(s_0)\ell(s_1)\ell(s_2)\ldots`$
+
 </div>
 
 If a program can stop, give its last state an arrow to itself. For the locks, the letter says: does process 0 wait, is process 0 inside, is process 1 inside, and which of them made the last step? So there are 16 letters.
@@ -272,14 +298,18 @@ Now we write an automaton for the **bad** runs, not for the good ones. For "both
 It is not the fault of the lock. So we ask only for **fair** runs, in which each process makes steps again and again. A bad run is one in which, from some time on, process 0 waits forever, *and* both processes make steps infinitely often. This is a guess ("from now on"), and then a pointer as in Theorem 8.4. But here, who made the step is written in the letter, not in the state. So the pointer moves when it *reads* the right letter. The automaton has 4 states: before the guess, waiting for a step of process 0, waiting for a step of process 1, and both seen. You will build it in the lab.
 
 <div class="thm" id="thm-8-9" data-status="proved" data-uses="8.6 8.7 8.8">
+
 **Theorem 8.9 (model checking).** Let a system have *S* states and *T* arrows, and let *A* be a Büchi automaton with *n* states over its letters. The **product** is the graph with the vertices (*s*, *q*), in which an arrow leads from (*s*, *q*) to (*s*′, *q*′) if the system has an arrow from *s* to *s*′ and *A* has an arrow with the label ℓ(*s*) from *q* to *q*′.
 
 The system has a run whose word *A* accepts if and only if, in the product, some (*s*, *f*) with *f* ∈ *F* lies on a cycle and can be reached from some (start, *q*) with a start state *q* of *A*. A program finds out in time proportional to (*S* + *T*) × *n*², if its tables give the next states directly. If there is such a run, the program gives one in the form of a lasso.
+
 </div>
 <div class="proof">
-1. An infinite walk $(s_0, q_0)(s_1, q_1)\ldots$ in the product from a start pair is exactly a run of the system together with a run of *A* on its word: by the definition of the arrows, *A* reads $\ell(s_i)$ on the way from $q_i$ to $q_{i+1}$.
+
+1. An infinite walk $`(s_0, q_0)(s_1, q_1)\ldots`$ in the product from a start pair is exactly a run of the system together with a run of *A* on its word: by the definition of the arrows, *A* reads $`\ell(s_i)`$ on the way from $`q_i`$ to $`q_{i+1}`$.
 2. So there is a run of the system whose word *A* accepts if and only if there is an infinite walk in the product that visits vertices (*s*, *f*) with *f* ∈ *F* infinitely often. The proof of Theorem 8.6 did not use the labels. So this is the case if and only if such a vertex can be reached and lies on a cycle.
 3. The product has *Sn* vertices and at most *Tn*² arrows. Add one new vertex with arrows to the start pairs, and use Theorem 8.7. When a cycle is reported, the chain of open calls of `outer` is the part *u*, and the chain of open calls of `inner` is the part *v*.
+
 </div>
 
 *If no bad run is found, there is none.* This is a proof for all infinitely many runs, by a finite search. For Peterson's lock, the search goes through at most 40 × 4 pairs (20 states, and who made the last step), and finds nothing. For locks 1 to 4, it gives an endless wait. You have seen the one of lock 4 in Figure 8.3.
@@ -309,7 +339,7 @@ This **state explosion** is the central problem of the field. Section "From idea
 
 1. We search for *one* run with a property, and this is what a search in a graph can do. With an automaton *A* for the good runs, we would have to ask whether *all* runs are accepted. For this, we would need an automaton for the complement of *A*. Section 8.6 shows that it exists, but it can be very large.
 2. All five. In lock 5, process 0 sets its flag, and then only process 1 makes steps, at **work**.
-3. $2^{320}$. It cannot go through them. Often only few of them can be reached. Otherwise one makes the model smaller, for example by keeping only whether a number is 0 or not, and then one must check that the bad runs of the small model are real.
+3. $`2^{320}`$. It cannot go through them. Often only few of them can be reached. Otherwise one makes the model smaller, for example by keeping only whether a number is 0 or not, and then one must check that the bad runs of the small model are real.
 
 </details>
 
@@ -318,16 +348,18 @@ This **state explosion** is the central problem of the field. Section "From idea
 Automata are a good form for programs, but not for people. In 1977, Amir Pnueli proposed to write wishes about endless programs in a **temporal logic** [4]. The formulas look like those of Chapter 2, with some new words about time.
 
 <div class="thm" id="thm-8-10" data-status="definition" data-uses="8.1">
+
 **Definition 8.10 (temporal formula).** Let *P* be a finite set of **names**. Each letter is a subset of *P*: the names that are true at this moment. The formulas are the names, and with formulas *f* and *g* also `not` *f*, *f* `and` *g*, `next` *f*, and *f* `until` *g*.
 
-Let *w* = $w_0w_1w_2\ldots$ be an infinite word of such letters. We define when a formula is true **at position** *i* of *w*:
+Let *w* = $`w_0w_1w_2\ldots`$ be an infinite word of such letters. We define when a formula is true **at position** *i* of *w*:
 
-- a name *p*: if *p* ∈ $w_i$;
+- a name *p*: if *p* ∈ $`w_i`$;
 - `not` *f*: if *f* is not true at *i*; and *f* `and` *g*: if both are true at *i*;
 - `next` *f*: if *f* is true at *i* + 1;
 - *f* `until` *g*: if there is a *j* ≥ *i* such that *g* is true at *j*, and *f* is true at all positions from *i* to *j* − 1.
 
 The formula is true for *w* if it is true at position 0.
+
 </div>
 
 Note that *f* `until` *g* contains a promise: *g* must really come. Two short forms are used all the time:
@@ -340,12 +372,15 @@ So "never both inside" is `always not (in0 and in1)`. "Whoever waits gets in" is
 Now we need a machine that turns a formula into an automaton.
 
 <div class="thm" id="thm-8-11" data-status="proved" data-uses="8.4 8.10">
-**Theorem 8.11 (from formulas to automata; Vardi and Wolper).** Let *f* be a formula with *k* different subformulas (*f* itself is one of them), and let *u* of them have the form *g* `until` *h*. There is a Büchi automaton with at most max(1, *u*) × $2^k$ states that accepts exactly the infinite words for which *f* is true.
+
+**Theorem 8.11 (from formulas to automata; Vardi and Wolper).** Let *f* be a formula with *k* different subformulas (*f* itself is one of them), and let *u* of them have the form *g* `until` *h*. There is a Büchi automaton with at most max(1, *u*) × $`2^k`$ states that accepts exactly the infinite words for which *f* is true.
+
 </div>
 <div class="proof">
+
 *Idea.* At each position, the automaton guesses which subformulas are true. Each guess can be checked against the letter and against the next guess. Only the promise in `until` needs the accepting sets.
 
-1. A **guess** is a set *s* of subformulas of *f* with the following properties. For each subformula of the form `not` *g*: it is in *s* if and only if *g* is not in *s*. For each subformula of the form *g* `and` *h*: it is in *s* if and only if *g* and *h* are in *s*. There are at most $2^k$ guesses. They are the states.
+1. A **guess** is a set *s* of subformulas of *f* with the following properties. For each subformula of the form `not` *g*: it is in *s* if and only if *g* is not in *s*. For each subformula of the form *g* `and` *h*: it is in *s* if and only if *g* and *h* are in *s*. There are at most $`2^k`$ guesses. They are the states.
 2. There is an arrow with the letter *a* from *s* to *s*′ if:
 
     - for each name *p* in *f*: *p* ∈ *s* if and only if *p* ∈ *a*;
@@ -353,11 +388,12 @@ Now we need a machine that turns a formula into an automaton.
     - for each subformula *g* `until` *h*: it is in *s* if and only if *h* ∈ *s*, or both *g* ∈ *s* and (*g* `until` *h*) ∈ *s*′.
 
 3. The start states are the guesses that contain *f*. For each subformula *g* `until` *h*, there is one accepting set. It contains the guesses *s* with (*g* `until` *h*) ∉ *s* or *h* ∈ *s*. (If there is no such subformula, all states are accepting.) By Theorem 8.4, we get an ordinary automaton with the promised number of states.
-4. *If f is true for w, then w is accepted.* Let $s_i$ be the set of all subformulas that are *really* true at position *i*. These are guesses, $s_0$ contains *f*, and the conditions for the arrows hold. (For `until`: *g* `until` *h* is true at *i* if and only if *h* is true now, or *g* is true now and *g* `until` *h* is true at *i* + 1.) Suppose the set for *g* `until` *h* were visited only finitely often. Then from some position on, *g* `until` *h* would always be true and *h* never. This is impossible by the definition.
-5. *If w is accepted, then f is true for w.* Let $s_0s_1s_2\ldots$ be an accepting run. We show for every subformula *g* and every *i*: *g* ∈ $s_i$ if and only if *g* is true at position *i*. We use induction on the length of *g*. For names, `not`, `and`, and `next`, it follows from the conditions in steps 1 and 2.
-6. *The case g* `until` *h, one direction.* Let it be true at *i*. Then *h* is true at some *j* ≥ *i*, and *g* at *i*, ..., *j* − 1. By induction, *h* ∈ $s_j$, so (*g* `until` *h*) ∈ $s_j$ by the condition in step 2. Because *g* ∈ $s_{j-1}$, it is also in $s_{j-1}$, and so on, back to $s_i$.
-7. *The other direction.* Let (*g* `until` *h*) ∈ $s_i$. By the condition, either *h* ∈ $s_i$, or *g* ∈ $s_i$ and (*g* `until` *h*) ∈ $s_{i+1}$. Continue in this way. If at some *j* the first case appears, then *h* is true at *j* and *g* at all positions from *i* to *j* − 1, by induction. So *g* `until` *h* is true at *i*. If the first case never appears, then from *i* on, *g* `until` *h* is in all guesses and *h* in none. Then the run visits the accepting set of this subformula only finitely often, a contradiction.
-8. $s_0$ contains *f*. So *f* is true at position 0.
+4. *If f is true for w, then w is accepted.* Let $`s_i`$ be the set of all subformulas that are *really* true at position *i*. These are guesses, $`s_0`$ contains *f*, and the conditions for the arrows hold. (For `until`: *g* `until` *h* is true at *i* if and only if *h* is true now, or *g* is true now and *g* `until` *h* is true at *i* + 1.) Suppose the set for *g* `until` *h* were visited only finitely often. Then from some position on, *g* `until` *h* would always be true and *h* never. This is impossible by the definition.
+5. *If w is accepted, then f is true for w.* Let $`s_0s_1s_2\ldots`$ be an accepting run. We show for every subformula *g* and every *i*: *g* ∈ $`s_i`$ if and only if *g* is true at position *i*. We use induction on the length of *g*. For names, `not`, `and`, and `next`, it follows from the conditions in steps 1 and 2.
+6. *The case g* `until` *h, one direction.* Let it be true at *i*. Then *h* is true at some *j* ≥ *i*, and *g* at *i*, ..., *j* − 1. By induction, *h* ∈ $`s_j`$, so (*g* `until` *h*) ∈ $`s_j`$ by the condition in step 2. Because *g* ∈ $`s_{j-1}`$, it is also in $`s_{j-1}`$, and so on, back to $`s_i`$.
+7. *The other direction.* Let (*g* `until` *h*) ∈ $`s_i`$. By the condition, either *h* ∈ $`s_i`$, or *g* ∈ $`s_i`$ and (*g* `until` *h*) ∈ $`s_{i+1}`$. Continue in this way. If at some *j* the first case appears, then *h* is true at *j* and *g* at all positions from *i* to *j* − 1, by induction. So *g* `until` *h* is true at *i*. If the first case never appears, then from *i* on, *g* `until` *h* is in all guesses and *h* in none. Then the run visits the accepting set of this subformula only finitely often, a contradiction.
+8. $`s_0`$ contains *f*. So *f* is true at position 0.
+
 </div>
 
 <figure>
@@ -387,7 +423,7 @@ An ordinary scheduler gives weak fairness. In lock 4, process 0 is always able t
 | never both inside; the room | *mutual exclusion*; the *critical section* |
 | waiting forever although others go on | *starvation* |
 | temporal logic of Definition 8.10 | *LTL* (linear temporal logic) |
-| `next` *f*, `eventually` *f*, `always` *f*, *f* `until` *g* | X *f*, F *f*, G *f*, *f* U *g*; also $\bigcirc f$, $\Diamond f$, $\Box f$ |
+| `next` *f*, `eventually` *f*, `always` *f*, *f* `until` *g* | X *f*, F *f*, G *f*, *f* U *g*; also $`\bigcirc f`$, $`\Diamond f`$, $`\Box f`$ |
 | automaton with several accepting sets (Theorem 8.4) | *generalized Büchi automaton* |
 | model checking with states one by one, or with sets as formulas | *explicit-state*, or *symbolic* model checking |
 | all that needs polynomial memory (Chapter 25) | PSPACE |
@@ -401,7 +437,7 @@ An ordinary scheduler gives weak fairness. In lock 4, process 0 is always able t
 
 <details><summary>Answers</summary>
 
-1. (a) After every question, the answer comes at the next moment. False for {ask}{}{}... (b) From some time on, it is quiet forever. False for ({quiet}{})$^\omega$. (c) The key comes at some time, and before that, nothing is open. False for {}$^\omega$, because the key never comes, and for {open}{key}...
+1. (a) After every question, the answer comes at the next moment. False for {ask}{}{}... (b) From some time on, it is quiet forever. False for ({quiet}{})$`^\omega`$. (c) The key comes at some time, and before that, nothing is open. False for {}$`^\omega`$, because the key never comes, and for {open}{key}...
 2. The first says that *p* is true infinitely often, the second that it is false only finitely often. The second one is stronger.
 3. Three subformulas, so 8 guesses. With *q* ∈ *s*, the formula must be in *s*, and without *p* and *q*, it must not be in *s*. This leaves: *q* with or without *p* (2 guesses, with the formula), *p* without *q* (2 guesses), and neither (1 guess). So 5.
 4. (a) Yes: the beginning up to the first *q* cannot be repaired. (b) Yes: the two positions `ask` and then no `answer`. (c) No. In {ask}{}{}{}..., the answer could still come after each finite beginning.
@@ -412,37 +448,45 @@ An ordinary scheduler gives weak fairness. In lock 4, process 0 is always able t
 
 Regular languages had three descriptions: automata, expressions, and futures. For infinite words, there is also a second description. With it, we can prove Theorem 8.13.
 
-For a language *V* of non-empty words, let $V^\omega$ be the set of all infinite words $v_1v_2v_3\ldots$ with all $v_i$ ∈ *V*. For a language *U*, let $UV^\omega$ be the set of all $uv_1v_2v_3\ldots$ with *u* ∈ *U*. The $v_i$ can all be different.
+For a language *V* of non-empty words, let $`V^\omega`$ be the set of all infinite words $`v_1v_2v_3\ldots`$ with all $`v_i`$ ∈ *V*. For a language *U*, let $`UV^\omega`$ be the set of all $`uv_1v_2v_3\ldots`$ with *u* ∈ *U*. The $`v_i`$ can all be different.
 
 <div class="thm" id="thm-8-12" data-status="proved" data-uses="4.7 5.2 5.3 8.2 8.5 8.6">
-**Theorem 8.12 (Büchi).** A set of infinite words is accepted by a Büchi automaton if and only if it is a finite union of sets $UV^\omega$, where *U* and *V* are regular languages, and *V* does not contain ε.
+
+**Theorem 8.12 (Büchi).** A set of infinite words is accepted by a Büchi automaton if and only if it is a finite union of sets $`UV^\omega`$, where *U* and *V* are regular languages, and *V* does not contain ε.
+
 </div>
 <div class="proof">
-1. *From an automaton to a union.* For a start state *q* and an accepting state *f*, let $U_{qf}$ be the language of all words that lead from *q* to *f*, and let $V_f$ be the language of all non-empty words that lead from *f* to *f*. Both are regular: they are recognized by the same graph as an NFA with other start and accepting states. (For $V_f$, take away ε, by Theorem 4.7.)
-2. By the proof of Theorem 8.6, an accepting run comes to some *f* infinitely often. So its word is in $U_{qf}V_f^\omega$. The other way around, each word in $U_{qf}V_f^\omega$ has a run that visits *f* infinitely often. So the accepted words are the union of these sets over all *q* and *f*.
-3. *From a union to an automaton.* By Theorem 8.5, one set $UV^\omega$ is enough. (For a union of no sets, take an automaton without accepting states.) Take DFAs for *U* and *V*, with different states. Add a new state *p*. It is the only accepting state, and it means "a word of *V* begins here".
+
+1. *From an automaton to a union.* For a start state *q* and an accepting state *f*, let $`U_{qf}`$ be the language of all words that lead from *q* to *f*, and let $`V_f`$ be the language of all non-empty words that lead from *f* to *f*. Both are regular: they are recognized by the same graph as an NFA with other start and accepting states. (For $`V_f`$, take away ε, by Theorem 4.7.)
+2. By the proof of Theorem 8.6, an accepting run comes to some *f* infinitely often. So its word is in $`U_{qf}V_f^\omega`$. The other way around, each word in $`U_{qf}V_f^\omega`$ has a run that visits *f* infinitely often. So the accepted words are the union of these sets over all *q* and *f*.
+3. *From a union to an automaton.* By Theorem 8.5, one set $`UV^\omega`$ is enough. (For a union of no sets, take an automaton without accepting states.) Take DFAs for *U* and *V*, with different states. Add a new state *p*. It is the only accepting state, and it means "a word of *V* begins here".
 4. Add the following arrows. Whenever the DFA of *U* has an arrow into an accepting state, add an arrow with the same label from the same state to *p*. Do the same for the DFA of *V*. For each symbol *a*, *p* has the same arrows as the start state of the DFA of *V*, including the new ones into *p*.
 5. The start states are the start state of the DFA of *U*, and also *p*, if ε ∈ *U*.
-6. A walk with at least one arrow from *p* to *p* that does not visit *p* in between reads exactly a word of *V*. And a walk from the start state of *U* to its first visit of *p* reads exactly a non-empty word of *U*. So a word has a run that visits *p* infinitely often if and only if it is in $UV^\omega$.
+6. A walk with at least one arrow from *p* to *p* that does not visit *p* in between reads exactly a word of *V*. And a walk from the start state of *U* to its first visit of *p* reads exactly a non-empty word of *U*. So a word has a run that visits *p* infinitely often if and only if it is in $`UV^\omega`$.
+
 </div>
 
 Now to the complement. Theorem 8.3 closed the usual way: we cannot make the automaton deterministic. Büchi found another one. He looked at finite words only by what they do to the automaton.
 
 <div class="thm" id="thm-8-13" data-status="proved" data-uses="8.6 8.12">
+
 **Theorem 8.13 (complement; Büchi).** For every Büchi automaton *A*, there is a Büchi automaton that accepts exactly the infinite words that *A* does not accept. A program can calculate it from *A*.
+
 </div>
 <div class="proof">
+
 *Idea.* Divide the non-empty finite words into finitely many classes, such that *A* cannot see the difference between words of the same class. Every infinite word can be cut into pieces such that all pieces except the first are of one class. So *A* accepts either all words of this form or none.
 
-1. *Classes.* For a non-empty word *x* and two states *p* and *q* of *A*, write down one of three marks: 0 if no walk from *p* to *q* reads *x*; 2 if some walk from *p* to *q* reads *x* and visits an accepting state *after its first arrow or later*; and 1 otherwise. All these marks together are the **profile** of *x*. With *n* states, there are at most $3^{n^2}$ profiles. Words with the same profile form a **class**.
+1. *Classes.* For a non-empty word *x* and two states *p* and *q* of *A*, write down one of three marks: 0 if no walk from *p* to *q* reads *x*; 2 if some walk from *p* to *q* reads *x* and visits an accepting state *after its first arrow or later*; and 1 otherwise. All these marks together are the **profile** of *x*. With *n* states, there are at most $`3^{n^2}`$ profiles. Words with the same profile form a **class**.
 2. *Classes are regular.* The profile of *xa* can be calculated from the profile of *x* and the symbol *a*: for *p* and *q*, look at all states *r* in the middle, and take the best combination. So a DFA whose states are the profiles, and one start state, recognizes the class. In the same way, the profile of *xy* depends only on the profiles of *x* and *y*.
-3. *One infinite word.* Let *w* be an infinite word. For *i* < *j*, let the **color** of the pair (*i*, *j*) be the profile of the piece $w_iw_{i+1}\ldots w_{j-1}$. There are finitely many colors.
-4. *There is an infinite set of positions such that all pairs from it have the same color.* (This is *Ramsey's theorem*.) Choose $x_1$ = 1. Infinitely many positions are larger, and there are finitely many colors. So there is a color $c_1$ such that infinitely many positions *j* > $x_1$ have the color $c_1$ with $x_1$. Keep only these. Let $x_2$ be the smallest of them. Again, some color $c_2$ appears with $x_2$ and infinitely many of the positions that we have kept. Keep only these, and so on.
-5. So we get $x_1 < x_2 < x_3 < \ldots$, and the color of $(x_i, x_j)$ is $c_i$ for all *j* > *i*. Some color *c* appears infinitely often among the $c_i$. Take only the $x_i$ with $c_i$ = *c*. All pairs from this set have the color *c*.
-6. Cut *w* at these positions. The first piece is not empty. Let *U* be its class. All other pieces are in the class *V* with the profile *c*. So *w* ∈ $UV^\omega$. This shows that every infinite word is in one of the finitely many sets $UV^\omega$ with classes *U* and *V*.
-7. *All or none.* Let *w* = $uv_1v_2\ldots$ and *w*′ = $u'v_1'v_2'\ldots$ be in the same set $UV^\omega$, and let *A* accept *w*. Take an accepting run, and let $q_0$ be its first state, $q_1$ the one after *u*, $q_2$ the one after $uv_1$, and so on. *u*′ has the same profile as *u*, so there is a walk from $q_0$ to $q_1$ that reads *u*′. In the same way, there are walks from $q_i$ to $q_{i+1}$ that read $v_i'$, and if the run on $v_i$ visits an accepting state after its first arrow, we can choose a walk on $v_i'$ that does so, too. This happens for infinitely many *i*. So *A* accepts *w*′.
-8. So the words that *A* does not accept are the union of those sets $UV^\omega$ that contain no accepted word. (There may be no such set, if *A* accepts everything.) By Theorem 8.12, a Büchi automaton accepts this union.
-9. *A program can do it.* It calculates all profiles, starting with the single symbols and adding one symbol at a time, and keeps one word for each. For each pair of classes with words *u* and *v*, it tests whether *A* accepts $uv^\omega$, by the product with a small automaton for this one word and Theorem 8.6. Then it builds the automaton of Theorem 8.12.
+3. *One infinite word.* Let *w* be an infinite word. For *i* < *j*, let the **color** of the pair (*i*, *j*) be the profile of the piece $`w_iw_{i+1}\ldots w_{j-1}`$. There are finitely many colors.
+4. *There is an infinite set of positions such that all pairs from it have the same color.* (This is *Ramsey's theorem*.) Choose $`x_1`$ = 1. Infinitely many positions are larger, and there are finitely many colors. So there is a color $`c_1`$ such that infinitely many positions *j* > $`x_1`$ have the color $`c_1`$ with $`x_1`$. Keep only these. Let $`x_2`$ be the smallest of them. Again, some color $`c_2`$ appears with $`x_2`$ and infinitely many of the positions that we have kept. Keep only these, and so on.
+5. So we get $`x_1 \lt x_2 \lt x_3 \lt \ldots`$, and the color of $`(x_i, x_j)`$ is $`c_i`$ for all *j* > *i*. Some color *c* appears infinitely often among the $`c_i`$. Take only the $`x_i`$ with $`c_i`$ = *c*. All pairs from this set have the color *c*.
+6. Cut *w* at these positions. The first piece is not empty. Let *U* be its class. All other pieces are in the class *V* with the profile *c*. So *w* ∈ $`UV^\omega`$. This shows that every infinite word is in one of the finitely many sets $`UV^\omega`$ with classes *U* and *V*.
+7. *All or none.* Let *w* = $`uv_1v_2\ldots`$ and *w*′ = $`u'v_1'v_2'\ldots`$ be in the same set $`UV^\omega`$, and let *A* accept *w*. Take an accepting run, and let $`q_0`$ be its first state, $`q_1`$ the one after *u*, $`q_2`$ the one after $`uv_1`$, and so on. *u*′ has the same profile as *u*, so there is a walk from $`q_0`$ to $`q_1`$ that reads *u*′. In the same way, there are walks from $`q_i`$ to $`q_{i+1}`$ that read $`v_i'`$, and if the run on $`v_i`$ visits an accepting state after its first arrow, we can choose a walk on $`v_i'`$ that does so, too. This happens for infinitely many *i*. So *A* accepts *w*′.
+8. So the words that *A* does not accept are the union of those sets $`UV^\omega`$ that contain no accepted word. (There may be no such set, if *A* accepts everything.) By Theorem 8.12, a Büchi automaton accepts this union.
+9. *A program can do it.* It calculates all profiles, starting with the single symbols and adding one symbol at a time, and keeps one word for each. For each pair of classes with words *u* and *v*, it tests whether *A* accepts $`uv^\omega`$, by the product with a small automaton for this one word and Theorem 8.6. Then it builds the automaton of Theorem 8.12.
+
 </div>
 
 <figure>
@@ -450,13 +494,13 @@ Now to the complement. Theorem 8.3 closed the usual way: we cannot make the auto
 <figcaption><b>Figure 8.10</b> Step 6 for the right automaton of Figure 8.4. It has two states and could have up to 3<sup>4</sup> = 81 profiles, but only three appear. The word is cut such that all pieces are in the class <i>ab</i>. <i>A</i> does not accept (<i>ab</i>)<sup>ω</sup>, so it does not accept this word either.</figcaption>
 </figure>
 
-The number of classes is at most $3^{n^2}$, and it can really be $2^{n^2}$ or more: for example, if every set of arrows between the *n* states is a letter. This is far too much for practice. Shmuel Safra found a much better method in 1988, with about $2^{cn\log n}$ states for a constant *c* [6]. This is still a lot, but nobody can do much better: for some automata, every automaton for the complement needs about $(0.76n)^n$ states [16]. So the advice from Section 8.5 stays: describe the bad runs directly, or negate the formula.
+The number of classes is at most $`3^{n^2}`$, and it can really be $`2^{n^2}`$ or more: for example, if every set of arrows between the *n* states is a letter. This is far too much for practice. Shmuel Safra found a much better method in 1988, with about $`2^{cn\log n}`$ states for a constant *c* [6]. This is still a lot, but nobody can do much better: for some automata, every automaton for the complement needs about $`(0.76n)^n`$ states [16]. So the advice from Section 8.5 stays: describe the bad runs directly, or negate the formula.
 
 Büchi did not think of programs. He used these automata to answer a question of logic: is there a method that decides the truth of all sentences about the natural numbers with "the next number" and "less than", if one may also say "for all sets of numbers"? There is one. Each formula becomes an automaton. "And", "or", and "there is a set" are easy with automata, and "not" needs Theorem 8.13.
 
 ### Check yourself
 
-1. Write as a finite union of sets $UV^\omega$: (a) infinitely many *a*; (b) finitely many *a*; (c) all infinite words that begin with *ab*.
+1. Write as a finite union of sets $`UV^\omega`$: (a) infinitely many *a*; (b) finitely many *a*; (c) all infinite words that begin with *ab*.
 2. Where does the proof of Theorem 8.13 use that the profile has *three* marks and not two?
 3. Give the profiles of *a* and of *b* for the right automaton of Figure 8.4.
 
@@ -474,7 +518,7 @@ Büchi did not think of programs. He used these automata to answer a question of
 
 **SPIN.** Gerard Holzmann's program SPIN works exactly as this chapter does: it takes a system, turns a temporal formula into a Büchi automaton, builds the product during the search, and uses a nested depth-first search [9]. Around 2000, he and Margaret Smith used it at Bell Labs for the software of a new telephone switch, the PathStar. The model was taken from the C code by a program. The database had about 80 wishes, such as "whoever picks up the phone hears a dial tone, or hangs up again", and checking all of them took about 200 runs of the model checker [10].
 
-**Fighting the explosion.** In 1990, a group around Clarke and Kenneth McMillan checked a system with more than $10^{20}$ states [11]. They did not store the states one by one. They stored *sets* of states as formulas, in a compressed form. Today, many tools for hardware ask a SAT solver whether there is a bad run with at most *k* steps (Chapter 22). Another weapon is to leave out states that differ only in the order of independent steps.
+**Fighting the explosion.** In 1990, a group around Clarke and Kenneth McMillan checked a system with more than $`10^{20}`$ states [11]. They did not store the states one by one. They stored *sets* of states as formulas, in a compressed form. Today, many tools for hardware ask a SAT solver whether there is a bad run with at most *k* steps (Chapter 22). Another weapon is to leave out states that differ only in the order of independent steps.
 
 **Cloud systems.** Engineers at Amazon Web Services described in 2015 how they used the language TLA+ and its model checker for ten large systems [12]. One error needed a run with 35 steps to appear. TLA+ has temporal formulas with `always` and `eventually`. The article also contains an honest lesson about this chapter: for one system, the tool did not find an error in liveness, because nobody had asked for liveness.
 
@@ -490,7 +534,7 @@ Büchi did not think of programs. He used these automata to answer a question of
 - An automaton accepts some word if and only if an accepting state can be reached and lies on a cycle. A nested depth-first search finds such a cycle in linear time.
 - Model checking is a search in the product of the system and an automaton for the bad runs. The result is a proof, or a lasso. The proof is about the model.
 - Temporal formulas become automata by guessing which subformulas are true. The size can be exponential in the length of the formula.
-- The languages of Büchi automata are the finite unions of $UV^\omega$, and they are closed under complement.
+- The languages of Büchi automata are the finite unions of $`UV^\omega`$, and they are closed under complement.
 
 This chapter leaves out logics about *trees* of possible futures (CTL), automata with other rules for acceptance (Muller, Rabin, parity) that can be made deterministic, games, and systems with real time. The book of Christel Baier and Joost-Pieter Katoen treats most of them [14].
 
@@ -506,7 +550,7 @@ The locks are in `locks.h`, and all rules are in `lab.h`.
 
 **Part 1. Predictions (15 minutes).** Fill in `predict.h`.
 
-**Part 2. One word (40 minutes).** Write `accepts`, which says whether an automaton accepts $uv^\omega$. *Hint:* for each state, calculate where one round of *v* can lead, with and without a visit to an accepting state.
+**Part 2. One word (40 minutes).** Write `accepts`, which says whether an automaton accepts $`uv^\omega`$. *Hint:* for each state, calculate where one round of *v* can lead, with and without a visit to an accepting state.
 
 **Part 3. Two automata (30 minutes).** Write `both`, the intersection of Theorem 8.5.
 
@@ -682,13 +726,13 @@ Allow 100 minutes, on paper. The laws in question 3 and the facts in questions 7
 
 7. A word is not accepted if the only run of *D* visits accepting states only finitely often. So guess the moment after the last visit. Take two copies of *D*. In the first copy, everything is allowed, and each arrow also has a version that leads into the second copy. In the second copy, remove all states that are accepting in *D*. All that remain are the accepting states of the new automaton. A run that visits them infinitely often stays in the second copy forever.
 
-8. Let *D* be deterministic, and let *K* be the regular language of the same automaton, read as a DFA. After each beginning *x* of *w*, the run is in the state δ\*($q_0$, *x*). So it visits accepting states infinitely often if and only if infinitely many beginnings are in *K*. For the other direction, take a DFA for *K* as a Büchi automaton. For "finitely many *a*", suppose that *K* exists. As in the proof of Theorem 8.3, one finds $b^{k_1} \in K$, then $b^{k_1}ab^{k_2} \in K$, and so on, and the limit has infinitely many *a*.
+8. Let *D* be deterministic, and let *K* be the regular language of the same automaton, read as a DFA. After each beginning *x* of *w*, the run is in the state δ\*($`q_0`$, *x*). So it visits accepting states infinitely often if and only if infinitely many beginnings are in *K*. For the other direction, take a DFA for *K* as a Büchi automaton. For "finitely many *a*", suppose that *K* exists. As in the proof of Theorem 8.3, one finds $`b^{k_1} \in K`$, then $`b^{k_1}ab^{k_2} \in K`$, and so on, and the limit has infinitely many *a*.
 
 9. Suppose that *A* accepts a word that *B* does not accept. By Theorem 8.13, there is an automaton for the complement of *B*. By Theorem 8.5, there is one for the words that *A* accepts and *B* does not. It accepts something, so by Theorem 8.6, it accepts a lasso. This lasso is accepted by *A* and not by *B*.
 
-10. *G* is not empty: *abaabaaab*... is in it. If an automaton accepted exactly *G*, it would accept a lasso $uv^\omega$ by Theorem 8.6. With infinitely many *b*, *v* contains a *b*. Then no group of *a* is longer than |*u*| + 2|*v*|. So the lasso is not in *G*, a contradiction.
+10. *G* is not empty: *abaabaaab*... is in it. If an automaton accepted exactly *G*, it would accept a lasso $`uv^\omega`$ by Theorem 8.6. With infinitely many *b*, *v* contains a *b*. Then no group of *a* is longer than |*u*| + 2|*v*|. So the lasso is not in *G*, a contradiction.
 
-11. Step 5 shows that in every accepting run, $s_i$ is the set of all subformulas that are true at position *i*. So the word fixes the run. The automaton guesses, but only one guess is right in the end. It is nondeterministic because the truth now depends on the future.
+11. Step 5 shows that in every accepting run, $`s_i`$ is the set of all subformulas that are true at position *i*. So the word fixes the run. The automaton guesses, but only one guess is right in the end. It is nondeterministic because the truth now depends on the future.
 
 12. The run is not realistic, or at least not the fault of the protocol. Say what you assume about the network: if messages are sent again and again, some arrive. As a formula: (`always eventually sent` `implies` `always eventually received`) `implies` `always` (`request` `implies` `eventually answer`), with one such assumption for each kind of message that matters. Then the protocol must send its messages again after a loss, and the model checker will tell you whether it does. Also check that the assumption can be true together with your system: otherwise, the formula is true for no good reason.
 

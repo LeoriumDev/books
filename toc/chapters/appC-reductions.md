@@ -63,7 +63,7 @@ A reduction is a small invention. After twenty of them, one sees that the same f
 | any language in PSPACE | ALL-WORDS | an expression that finds the mistakes in a run | 25.12 |
 | any language in NL | PATH | situations are vertices | 25.9 |
 | any language in P | CIRCUIT-VALUE | the table of the run, built from copies of one piece | 30.10 |
-| any language in $\Sigma_k^P$ | QSAT$_k$ | the helper variables have only one right value | 26.3 |
+| any language in $`\Sigma_k^P`$ \| QSAT$`_k`$ | the helper variables have only one right value | 26.3 |
 | any function in #P | #SAT | the formula of SAT has one solution for each certificate | 29.5 |
 | #SAT | #DNF, #NFA | count the others and subtract | 29.6 |
 | CLIQUE | SHORT, with a small parameter | guess *k* letters and compare them | 24.10 |

@@ -2,7 +2,7 @@
 
 When a function in C calls another one, the computer must remember where to go on afterward. Usually, it puts the return address on the **stack**. When the function returns, the address is taken from the stack again. The last call is the first to return.
 
-A finite automaton with such a stack is called a **pushdown automaton**. In this chapter, you will see that these machines can do exactly what context-free grammars can do. That gives us two views of the same languages, and each view makes different proofs easy. Then we look for the limits. The words $a^nb^nc^n$ are already too much. At the end, we use the theory to find errors in programs with recursive functions, although such programs have infinitely many states.
+A finite automaton with such a stack is called a **pushdown automaton**. In this chapter, you will see that these machines can do exactly what context-free grammars can do. That gives us two views of the same languages, and each view makes different proofs easy. Then we look for the limits. The words $`a^nb^nc^n`$ are already too much. At the end, we use the theory to find errors in programs with recursive functions, although such programs have infinitely many states.
 
 By the end of the chapter you should be able to:
 
@@ -19,7 +19,9 @@ You need Chapters 5, 6, and 9.
 A stack is a pile of symbols. One can do only two things: put a symbol on top (in many books "push"), and take the top symbol away ("pop"). There is no limit for its height. But whoever wants to see a symbol deep in the pile must first take away everything above it.
 
 <div class="thm" id="thm-10-1" data-status="definition" data-uses="5.1">
+
 **Definition 10.1 (pushdown automaton, PDA).** A pushdown automaton has a finite, non-empty set of states with a start state and a set of accepting states, an input alphabet Σ, a finite stack alphabet Γ, and a finite set of **moves**. A move goes from a state *p* to a state *q* and is written *a*, *X* → *Y*. Here *a* is a symbol from Σ or ε, *X* is a symbol from Γ or ε, and *Y* is a word over Γ, which may be empty.
+
 </div>
 
 Read *a*, *X* → *Y* like this: "read *a*, take *X* from the stack, and put *Y* on it". The first symbol of *Y* is on top afterward. If *a* is ε, the move reads nothing. If *X* is ε, it takes nothing and does not look at the stack.
@@ -30,10 +32,12 @@ Read *a*, *X* → *Y* like this: "read *a*, take *X* from the stack, and put *Y*
 </figure>
 
 <div class="thm" id="thm-10-2" data-status="definition" data-uses="10.1">
+
 **Definition 10.2 (run, acceptance).** A **situation** of a PDA consists of its state, the rest of the input, and the stack. At the beginning, the state is the start state, the rest is the whole word, and the stack is empty. A move *a*, *X* → *Y* from *p* to *q* is possible if the state is *p*, the rest begins with *a*, and the top of the stack is *X* (if *a* and *X* are not ε). A **run** is a list of possible moves, one after the other, from the beginning. The PDA **accepts** a word if *some* run reads the whole word and ends in an accepting state. Its language is the set of the words that it accepts.
+
 </div>
 
-The stack need not be empty at the end. A machine that wants this can check it: it puts a special sign \$ on the stack at the very beginning, and at the end it looks for it.
+The stack need not be empty at the end. A machine that wants this can check it: it puts a special sign <span>$</span> on the stack at the very beginning, and at the end it looks for it.
 
 <figure>
 <img src="../figures/fig10-2.svg" width="680" alt="The stack during the run on 0011. It is empty, then it contains a dollar sign, then one A, two A, one A, only the dollar sign, and it is empty again.">
@@ -51,7 +55,7 @@ For finite automata, guessing was only a comfort, because there is always a DFA.
 
 <details><summary>Answers</summary>
 
-1. After 01, it is in state 3, and only \$ is on the stack. It can go to state 4 without reading. There, no move is possible, and the rest 10 is not read. Or it stays in state 3. The next symbol is 1, but the top is not *A*. So no run reads the whole word: it is not accepted.
+1. After 01, it is in state 3, and only <span>$</span> is on the stack. It can go to state 4 without reading. There, no move is possible, and the rest 10 is not read. Or it stays in state 3. The next symbol is 1, but the top is not *A*. So no run reads the whole word: it is not accepted.
 2. Make the start state accepting, too. The run without any move then reads the empty word completely.
 
 </details>
@@ -61,17 +65,21 @@ For finite automata, guessing was only a comfort, because there is always a DFA.
 Can a machine with a stack find out whether a grammar produces a word? Yes, and three states are enough. The stack contains the part of the row that is still to do. (The constructions in this section and the next one follow the usual ones, as in [11], Section 2.2.)
 
 <div class="thm" id="thm-10-3" data-status="proved" data-uses="9.1 9.3 10.2 3.1">
+
 **Theorem 10.3 (from grammars to machines).** For every context-free grammar there is a PDA with three states for the same language.
+
 </div>
 <div class="proof">
+
 *Idea.* Guess a leftmost derivation. What is on the left of the first variable is compared with the input at once.
 
-1. *The machine.* The states are 1, 2, and 3. State 1 is the start state, and 3 is accepting. The stack symbols are the variables, the characters, and a new sign \$. The moves are: from 1 to 2 with ε, ε → *S*\$, where *S* is the start variable. From 2 to 2 with ε, *A* → α for each rule *A* → α ("replace"). From 2 to 2 with *a*, *a* → ε for each character *a* ("compare"). From 2 to 3 with ε, \$ → ε.
-2. *It accepts nothing wrong.* Look at a run in state 2. Let *x* be the part of the input that has been read, and let α\$ be the stack. *Claim:* *S* has a derivation of the row *x*α. At first, *x* = ε and α = *S*. A compare move takes a character from the front of α and adds it to the end of *x*, so the row *x*α is the same. A replace move changes the first symbol of α, a variable, by one of its rules. This is a step of a derivation. So the claim is true by induction.
-3. A run that accepts goes to state 3 with \$, so α is empty. It has read the whole word *w*, because in state 3 no move reads anything. By the claim, *S* has a derivation of *w*.
-4. *It accepts everything.* Let *w* have a derivation. By Theorem 9.3, it has a leftmost derivation. Each of its rows, except the last one, has the form *xAβ* with a word *x*, the first variable *A*, and the rest β. *Claim:* for each such row, the machine has a run that has read *x* and has *Aβ*\$ on the stack.
-5. For the first row *S*, this is the first move. Now let the claim be true for *xAβ*, and let the next step use the rule *A* → γ. The machine makes the replace move and has γβ\$ on the stack. If there is a variable in γβ, let *y* be the word in front of it. The next row begins with *xy*. Leftmost steps never change what stands before the first variable. So *w* begins with *xy*, and the next characters of the input are just *y*. The machine compares them. Then the claim is true for the next row.
-6. In the last step, γβ has no variable. Then *w* = *x*γβ, the machine compares all the rest, finds \$, and accepts.
+1. *The machine.* The states are 1, 2, and 3. State 1 is the start state, and 3 is accepting. The stack symbols are the variables, the characters, and a new sign <span>$</span>. The moves are: from 1 to 2 with ε, ε → *S*<span>$</span>, where *S* is the start variable. From 2 to 2 with ε, *A* → α for each rule *A* → α ("replace"). From 2 to 2 with *a*, *a* → ε for each character *a* ("compare"). From 2 to 3 with ε, <span>$</span> → ε.
+2. *It accepts nothing wrong.* Look at a run in state 2. Let *x* be the part of the input that has been read, and let α<span>$</span> be the stack. *Claim:* *S* has a derivation of the row *x*α. At first, *x* = ε and α = *S*. A compare move takes a character from the front of α and adds it to the end of *x*, so the row *x*α is the same. A replace move changes the first symbol of α, a variable, by one of its rules. This is a step of a derivation. So the claim is true by induction.
+3. A run that accepts goes to state 3 with <span>$</span>, so α is empty. It has read the whole word *w*, because in state 3 no move reads anything. By the claim, *S* has a derivation of *w*.
+4. *It accepts everything.* Let *w* have a derivation. By Theorem 9.3, it has a leftmost derivation. Each of its rows, except the last one, has the form *xAβ* with a word *x*, the first variable *A*, and the rest β. *Claim:* for each such row, the machine has a run that has read *x* and has *Aβ*<span>$</span> on the stack.
+5. For the first row *S*, this is the first move. Now let the claim be true for *xAβ*, and let the next step use the rule *A* → γ. The machine makes the replace move and has γβ<span>$</span> on the stack. If there is a variable in γβ, let *y* be the word in front of it. The next row begins with *xy*. Leftmost steps never change what stands before the first variable. So *w* begins with *xy*, and the next characters of the input are just *y*. The machine compares them. Then the claim is true for the next row.
+6. In the last step, γβ has no variable. Then *w* = *x*γβ, the machine compares all the rest, finds <span>$</span>, and accepts.
+
 </div>
 
 **Table 10.1** The accepting run for (()) with the grammar *S* → (*S*)*S* | ε. (The top of the stack is on the left.)
@@ -104,7 +112,7 @@ The machine does the same as a person who reads the grammar from the start varia
 
 <details><summary>Answers</summary>
 
-1. Each time *S* is on top. With ε instead of (*S*)*S* at the beginning, it finds \$ and goes to state 3 without having read anything. With (*S*)*S* when the next character is ")", it cannot compare "(".
+1. Each time *S* is on top. With ε instead of (*S*)*S* at the beginning, it finds <span>$</span> and goes to state 3 without having read anything. With (*S*)*S* when the next character is ")", it cannot compare "(".
 2. It always replaces *S* by *S* + *a*, so *S* is on top again, and the stack grows. For the definition, this does no harm: another run accepts. For a real program, it would be bad.
 
 </details>
@@ -123,12 +131,15 @@ For each pair of states, we make a variable [*p q*] that produces exactly these 
 </figure>
 
 <div class="thm" id="thm-10-4" data-status="proved" data-uses="9.1 9.3 10.2 3.3">
+
 **Theorem 10.4 (from machines to grammars).** The language of every PDA is context-free. So, together with Theorem 10.3, a language is context-free if and only if some PDA recognizes it.
+
 </div>
 <div class="proof">
+
 *Idea.* Cut the run where the stack comes back to its first height.
 
-1. *A simple form.* We first change the machine without changing its language, so that (a) it has only one accepting state *f*, and it can accept only with an empty stack; and (b) each move puts exactly one symbol or takes exactly one symbol. For (a): add a new start state, from which a move puts a new sign \$ on the stack. From each old accepting state, add a move ε, ε → ε to a new state *d*. In *d*, moves without reading take away all symbols except \$. Then a move ε, \$ → ε leads to *f*. For (b): a move *a*, *X* → *Y* becomes a chain of moves through new states. First take *X*, if there is one. Then put the symbols of *Y*, the last one first, so that the first one is on top at the end. The first move of the chain reads *a*, the others read nothing. A move that does nothing with the stack becomes two moves: put a new symbol, and take it away.
+1. *A simple form.* We first change the machine without changing its language, so that (a) it has only one accepting state *f*, and it can accept only with an empty stack; and (b) each move puts exactly one symbol or takes exactly one symbol. For (a): add a new start state, from which a move puts a new sign <span>$</span> on the stack. From each old accepting state, add a move ε, ε → ε to a new state *d*. In *d*, moves without reading take away all symbols except <span>$</span>. Then a move ε, <span>$</span> → ε leads to *f*. For (b): a move *a*, *X* → *Y* becomes a chain of moves through new states. First take *X*, if there is one. Then put the symbols of *Y*, the last one first, so that the first one is on top at the end. The first move of the chain reads *a*, the others read nothing. A move that does nothing with the stack becomes two moves: put a new symbol, and take it away.
 2. *The grammar.* The variables are [*p q*] for all states *p* and *q*. The start variable is [*s f*], where *s* is the start state. The rules are:
     - [*p p*] → ε for each state *p*;
     - [*p q*] → [*p r*] [*r q*] for all states *p*, *q*, *r*;
@@ -139,6 +150,7 @@ For each pair of states, we make a variable [*p q*] that produces exactly these 
 6. *Case 1: this is the last move.* Then *r* = *q*. Between the first and the last move, *X* was not touched. So this part is a run from *s'* to *t* of the kind in the claim, with fewer moves. By the hypothesis, [*s' t*] produces its word *u*. The rule of the third kind gives *w* = *aub*.
 7. *Case 2: there are more moves after it.* When *X* has just been taken, the stack is as at the beginning. So the parts before and after this moment are runs of the kind in the claim, from *p* to *r* and from *r* to *q*. Both have fewer moves. By the hypothesis and the rule [*p q*] → [*p r*] [*r q*], the claim follows.
 8. The machine begins with an empty stack in *s*. It accepts *w* if and only if it can go to *f* with an empty stack while reading *w*. By the claim, this is so if and only if [*s f*] produces *w*.
+
 </div>
 
 So far, we have two descriptions of the same languages. From now on, we choose the one that is more comfortable.
@@ -160,18 +172,22 @@ So far, we have two descriptions of the same languages. From now on, we choose t
 For finite automata, a long word had to visit some state twice. For grammars, a long word must have some variable twice on one path in its parse tree. Question 10 of Chapter 9 used this already.
 
 <div class="thm" id="thm-10-5" data-status="proved" data-uses="9.3 9.9 3.10">
-**Theorem 10.5 (pumping lemma for context-free languages).** Let *L* be a context-free language. Then there is a number *p* ≥ 1 such that every word *w* ∈ *L* with |*w*| ≥ *p* can be cut into five parts, *w* = *uvxyz*, with these properties: (a) *v* and *y* are not both empty; (b) |*vxy*| ≤ *p*; (c) for every *i* ≥ 0, the word $uv^ixy^iz$ is in *L*.
+
+**Theorem 10.5 (pumping lemma for context-free languages).** Let *L* be a context-free language. Then there is a number *p* ≥ 1 such that every word *w* ∈ *L* with |*w*| ≥ *p* can be cut into five parts, *w* = *uvxyz*, with these properties: (a) *v* and *y* are not both empty; (b) |*vxy*| ≤ *p*; (c) for every *i* ≥ 0, the word $`uv^ixy^iz`$ is in *L*.
+
 </div>
 <div class="proof">
+
 *Idea.* A variable that contains itself can be repeated.
 
-1. Take a grammar for *L* in normal form (Theorem 9.9). Let *n* be the number of its variables, and *p* = $2^n$.
-2. In normal form, each variable in a tree has either two variables below it or one character. So if no path from the root of a tree to a leaf contains more than *k* ≥ 1 variables, the tree has at most $2^{k-1}$ leaves: with *k* = 1, it has one leaf, and each further variable on the paths at most doubles the number.
-3. Let *w* ∈ *L* with |*w*| ≥ $2^n$. Take a parse tree of *w*, and a longest path from the root to a leaf. By step 2, it contains at least *n* + 1 variables. Look only at the *n* + 1 lowest variables on it. By the pigeonhole principle, two of them are the same variable *A*.
+1. Take a grammar for *L* in normal form (Theorem 9.9). Let *n* be the number of its variables, and *p* = $`2^n`$.
+2. In normal form, each variable in a tree has either two variables below it or one character. So if no path from the root of a tree to a leaf contains more than *k* ≥ 1 variables, the tree has at most $`2^{k-1}`$ leaves: with *k* = 1, it has one leaf, and each further variable on the paths at most doubles the number.
+3. Let *w* ∈ *L* with |*w*| ≥ $`2^n`$. Take a parse tree of *w*, and a longest path from the root to a leaf. By step 2, it contains at least *n* + 1 variables. Look only at the *n* + 1 lowest variables on it. By the pigeonhole principle, two of them are the same variable *A*.
 4. Let *vxy* be the word of the subtree of the upper *A*, where *x* is the word of the lower *A*. Let *u* and *z* be the parts of *w* before and after it. So *w* = *uvxyz*.
 5. (a) The rule at the upper *A* has two variables on its right side. The lower *A* is below one of them, or is one of them. The other one produces at least one character, because only the start variable can produce ε, and it is on no right side. This character is in *v* or in *y*.
-6. (b) The path is a longest one in the whole tree. So its lower part, from the upper *A* on, is a longest one in the subtree of the upper *A*. It contains at most *n* + 1 variables. By step 2, |*vxy*| ≤ $2^n$ = *p*.
+6. (b) The path is a longest one in the whole tree. So its lower part, from the upper *A* on, is a longest one in the subtree of the upper *A*. It contains at most *n* + 1 variables. By step 2, |*vxy*| ≤ $`2^n`$ = *p*.
 7. (c) Below the upper *A* and below the lower *A*, any tree with the root *A* is allowed. If we put the lower subtree in the place of the upper one, we get a tree for *uxz*. This is *i* = 0. If we put a copy of the upper subtree in the place of the lower one, we get a tree for *uvvxyyz*. Repeat this for each larger *i*.
+
 </div>
 
 <figure>
@@ -179,21 +195,25 @@ For finite automata, a long word had to visit some state twice. For grammars, a 
 <figcaption><b>Figure 10.4</b> Pumping. The part of the tree between the two <i>A</i> can be left out or used several times. It always brings a <i>v</i> on the left <i>and</i> a <i>y</i> on the right. (One of them may be empty.)</figcaption>
 </figure>
 
-In Chapter 6, one part was pumped. Now there are two, and they grow together. This is just what $0^n1^n$ needs. But there are only *two*. Three parts such as $a^n$, $b^n$, and $c^n$ are too many.
+In Chapter 6, one part was pumped. Now there are two, and they grow together. This is just what $`0^n1^n`$ needs. But there are only *two*. Three parts such as $`a^n`$, $`b^n`$, and $`c^n`$ are too many.
 
 The lemma helps in one direction only. If a language has no such cuts, it is not context-free. If it has them, we know nothing: some languages that are not context-free can be pumped, too.
 
 <div class="thm" id="thm-10-6" data-status="proved" data-uses="10.5">
-**Theorem 10.6 (two languages that are not context-free).** (a) The language of all $a^nb^nc^n$ with *n* ≥ 0 is not context-free. (b) The language of all words *ww* with *w* over {*a*, *b*} is not context-free.
+
+**Theorem 10.6 (two languages that are not context-free).** (a) The language of all $`a^nb^nc^n`$ with *n* ≥ 0 is not context-free. (b) The language of all words *ww* with *w* over {*a*, *b*} is not context-free.
+
 </div>
 <div class="proof">
+
 *Idea.* The window *vxy* is too short to reach all places that must change together.
 
-1. (a) Suppose that the language is context-free. Take *p* from Theorem 10.5 and the word $a^pb^pc^p$. Let *uvxyz* be any cut with the properties (a) to (c). Between the last *a* and the first *c* there are *p* letters *b*. So *vxy*, with at most *p* characters, cannot contain both an *a* and a *c*.
-2. Take *i* = 0. The word *uxz* has fewer characters than $a^pb^pc^p$. But it still has *p* letters *a*, or it still has *p* letters *c*. A word in the language with *p* letters *a* (or *c*) has the length 3*p*. So *uxz* is not in the language, a contradiction.
-3. (b) Suppose that it is context-free, and take *p*. Let *q* = *p* + 1, and take the word $a^qb^qa^qb^q$, which consists of four blocks. The window *vxy* has at most *p* < *q* characters. So it touches at most two blocks, and these are neighbors.
-4. Take *i* = 0. At most *p* characters are removed, so each block keeps at least one. We get $a^cb^da^eb^f$ with *c*, *d*, *e*, *f* ≥ 1. At least one block has become shorter. Blocks 1 and 3 are not neighbors, and blocks 2 and 4 are not. So if a block has become shorter, its partner has not. So *c* ≠ *e* or *d* ≠ *f*.
-5. Is this word perhaps still of the form *ww*? It begins with *a* and ends with *b*. So *w* does, too. So in *ww*, there is a place where *b* is followed by *a* in the middle. There is only one such place in $a^cb^da^eb^f$. So the cut between the two *w* is there, and *w* = $a^cb^d$ = $a^eb^f$. So *c* = *e* and *d* = *f*, a contradiction to step 4.
+1. (a) Suppose that the language is context-free. Take *p* from Theorem 10.5 and the word $`a^pb^pc^p`$. Let *uvxyz* be any cut with the properties (a) to (c). Between the last *a* and the first *c* there are *p* letters *b*. So *vxy*, with at most *p* characters, cannot contain both an *a* and a *c*.
+2. Take *i* = 0. The word *uxz* has fewer characters than $`a^pb^pc^p`$. But it still has *p* letters *a*, or it still has *p* letters *c*. A word in the language with *p* letters *a* (or *c*) has the length 3*p*. So *uxz* is not in the language, a contradiction.
+3. (b) Suppose that it is context-free, and take *p*. Let *q* = *p* + 1, and take the word $`a^qb^qa^qb^q`$, which consists of four blocks. The window *vxy* has at most *p* < *q* characters. So it touches at most two blocks, and these are neighbors.
+4. Take *i* = 0. At most *p* characters are removed, so each block keeps at least one. We get $`a^cb^da^eb^f`$ with *c*, *d*, *e*, *f* ≥ 1. At least one block has become shorter. Blocks 1 and 3 are not neighbors, and blocks 2 and 4 are not. So if a block has become shorter, its partner has not. So *c* ≠ *e* or *d* ≠ *f*.
+5. Is this word perhaps still of the form *ww*? It begins with *a* and ends with *b*. So *w* does, too. So in *ww*, there is a place where *b* is followed by *a* in the middle. There is only one such place in $`a^cb^da^eb^f`$. So the cut between the two *w* is there, and *w* = $`a^cb^d`$ = $`a^eb^f`$. So *c* = *e* and *d* = *f*, a contradiction to step 4.
+
 </div>
 
 <figure>
@@ -205,8 +225,8 @@ Part (b) has a practical side. In C, a variable must be declared before it is us
 
 ### Check yourself
 
-1. Where does the proof of (a) fail for the language of all $a^nb^n$?
-2. Is the language of all $a^nb^nc^m$ with any *n* and *m* context-free?
+1. Where does the proof of (a) fail for the language of all $`a^nb^n`$?
+2. Is the language of all $`a^nb^nc^m`$ with any *n* and *m* context-free?
 
 <details><summary>Answers</summary>
 
@@ -218,26 +238,34 @@ Part (b) has a practical side. In C, a variable must be declared before it is us
 ## 10.5 What works, and what does not
 
 <div class="thm" id="thm-10-7" data-status="proved" data-uses="10.3 10.4 4.1">
+
 **Theorem 10.7 (intersection with a regular language).** If *L* is context-free and *R* is regular, then *L* ∩ *R* is context-free.
+
 </div>
 <div class="proof">
+
 *Idea.* Let both machines run at the same time. Only one of them needs the stack.
 
 1. Let *M* be a PDA for *L*, and *D* a DFA for *R*, over the same alphabet. (If the alphabets differ, add the missing symbols to both. *D* sends new symbols to a trap state.)
 2. We build a PDA whose states are pairs (*p*, *q*) of a state of *M* and a state of *D*. For each move *a*, *X* → *Y* of *M* from *p* to *p'* and each state *q* of *D*, there is a move *a*, *X* → *Y* from (*p*, *q*) to (*p'*, *q'*). If *a* = ε, then *q'* = *q*. Otherwise, *q'* is the state to which *D* goes from *q* with *a*. The start state is the pair of the start states. A pair is accepting if both parts are.
 3. A run of the new machine is a run of *M*, and in the second part it stores the state of *D* after the characters that have been read. And because *D* has exactly one next state for each character, each run of *M* also gives a run of the new machine. So it accepts *w* if and only if *M* has an accepting run on *w* and *D* accepts *w*.
+
 </div>
 
 Why does this not work for two PDAs? Because the pair would need *two* stacks, and each could be at a different height. This is not only a problem of this construction:
 
 <div class="thm" id="thm-10-8" data-status="proved" data-uses="9.12 10.6">
+
 **Theorem 10.8 (two operations that fail).** The context-free languages are not closed under intersection, and they are not closed under complement.
+
 </div>
 <div class="proof">
+
 *Idea.* Each of two languages compares only two numbers. Together, they compare all three.
 
-1. *Intersection.* The languages *K* = {$a^nb^nc^m$ : *n*, *m* ≥ 0} and *L* = {$a^mb^nc^n$ : *n*, *m* ≥ 0} are context-free. Their intersection is the set of all $a^nb^nc^n$. It is not context-free by Theorem 10.6(a).
+1. *Intersection.* The languages *K* = {$`a^nb^nc^m`$ : *n*, *m* ≥ 0} and *L* = {$`a^mb^nc^n`$ : *n*, *m* ≥ 0} are context-free. Their intersection is the set of all $`a^nb^nc^n`$. It is not context-free by Theorem 10.6(a).
 2. *Complement.* Suppose that the context-free languages were closed under complement. They are closed under union by Theorem 9.12. The intersection of *K* and *L* is the complement of the union of the two complements. So they would be closed under intersection, too. This contradicts step 1.
+
 </div>
 
 **Table 10.2** Closure properties so far.
@@ -253,15 +281,19 @@ Why does this not work for two PDAs? Because the pair would need *two* stacks, a
 Which questions can a program decide? In Chapter 9, we saw two: whether a word is in the language (Theorem 9.11), and whether the language is empty (Theorem 9.8). The pumping lemma gives a third.
 
 <div class="thm" id="thm-10-9" data-status="proved" data-uses="9.9 9.11 10.5">
+
 **Theorem 10.9 (finite or infinite).** A program can decide for each context-free grammar whether its language is finite. Let *p* be the number from the proof of Theorem 10.5. The language is infinite if and only if it contains a word *w* with *p* ≤ |*w*| < 2*p*.
+
 </div>
 <div class="proof">
+
 *Idea.* A long word can be pumped up, and a very long one can be pumped down in small steps.
 
-1. If there is such a word, it can be pumped by Theorem 10.5. The words $uv^ixy^iz$ are in the language, and they get longer and longer. So the language is infinite.
+1. If there is such a word, it can be pumped by Theorem 10.5. The words $`uv^ixy^iz`$ are in the language, and they get longer and longer. So the language is infinite.
 2. Suppose that the language is infinite. Then it contains words with at least 2*p* characters, or it contains a word with a length from *p* to 2*p* − 1, because there are only finitely many shorter words. In the second case, we are done.
 3. In the first case, take a *shortest* word *w* of the language with at least 2*p* characters. By Theorem 10.5 with *i* = 0, *uxz* is also in the language. It is shorter than *w*, but by at most *p* characters, because |*vxy*| ≤ *p*. So it has at least *p* characters. Because *w* was a shortest one with at least 2*p*, the word *uxz* has fewer than 2*p*. This is the word that we wanted.
 4. The program transforms the grammar into normal form, which gives *p*. Then it tests all words with these lengths by Theorem 9.11. (This is slow, but it is a decision. Question 9 has a fast method.)
+
 </div>
 
 Other questions sound just as simple: Do two grammars have the same language? Is a grammar ambiguous? Does it produce *every* word? For these, no program can exist. We prove it in Chapter 14.
@@ -294,9 +326,12 @@ But the program is a PDA. A state is a line together with the information whethe
 If we forgot the stack, and let a return go to *any* line behind a call, we would get a false alarm. The first call of *g* could then "return" to line 3 with a free lock, and `unlock()` would be an error. The real program never does this, because the stack remembers the right line.
 
 <div class="thm" id="thm-10-10" data-status="proved" data-uses="5.3 10.2 3.1">
+
 **Theorem 10.10 (what a machine with a stack can reach).** Let a PDA have *n* states, and let each move put one symbol, or take one symbol, or leave the stack as it is. We ignore what it reads. (a) A program can decide in a time that is a polynomial in the size of the PDA whether a state can be reached from the start. (b) The set of all stacks that can occur, read from the bottom to the top, is a regular language.
+
 </div>
 <div class="proof">
+
 *Idea.* As in Section 10.3, ask from where to where the machine can go without touching the old stack. There are only *n*² such pairs.
 
 1. We collect pairs of states. [*x y*] shall mean: the machine can enter *x*, and from *x* it can go to *y* without touching the stack that was there when it entered *x*. We begin with [*s s*] for the start state *s*. Then we use the following rules until they give nothing new:
@@ -304,10 +339,11 @@ If we forgot the stack, and let a return go to *any* line behind a call, we woul
     - If [*x y*], and a move from *y* to *z* puts *X*, then [*z z*]. We draw an arrow with the label *X* from *x* to *z*.
     - If [*x y*], a move from *y* to *z* puts *X*, [*z t*], and a move from *t* to *r* takes *X*, then [*x r*].
 2. *The rules tell the truth.* Each rule describes something that the machine can do, if its assumptions are true. So by induction, each collected pair is true. In the same way, an arrow *X* from *x* to *z* means: if the machine has just entered *x* with some stack, it can come to *z* with *X* put on this stack.
-3. *Nothing is missing.* Claim: if a run ends in the state *q* with the stack $X_1 \ldots X_k$ (bottom first), then there are states $x_0 = s, x_1, \ldots, x_k$ such that there is an arrow $X_i$ from $x_{i-1}$ to $x_i$ for each *i*, and [$x_k$ *q*] has been collected. We use induction on the number of moves. Without a move, *k* = 0 and *q* = *s*, and we have [*s s*].
-4. *Step.* Let the claim be true before the last move, from *q* to *r*. If the move leaves the stack as it is, the first rule gives [$x_k$ *r*]. If it puts *X*, the second rule gives an arrow *X* from $x_k$ to *r*, and [*r r*]. So take $x_{k+1}$ = *r*. If it takes $X_k$: the arrow $X_k$ from $x_{k-1}$ to $x_k$ was drawn because of some pair [$x_{k-1}$ *y*] and a move from *y* to $x_k$ that puts $X_k$. Together with [$x_k$ *q*] and the last move, the third rule gives [$x_{k-1}$ *r*]. So the claim is true with the states $x_0, \ldots, x_{k-1}$.
+3. *Nothing is missing.* Claim: if a run ends in the state *q* with the stack $`X_1 \ldots X_k`$ (bottom first), then there are states $`x_0 = s, x_1, \ldots, x_k`$ such that there is an arrow $`X_i`$ from $`x_{i-1}`$ to $`x_i`$ for each *i*, and [$`x_k`$ *q*] has been collected. We use induction on the number of moves. Without a move, *k* = 0 and *q* = *s*, and we have [*s s*].
+4. *Step.* Let the claim be true before the last move, from *q* to *r*. If the move leaves the stack as it is, the first rule gives [$`x_k`$ *r*]. If it puts *X*, the second rule gives an arrow *X* from $`x_k`$ to *r*, and [*r r*]. So take $`x_{k+1}`$ = *r*. If it takes $`X_k`$: the arrow $`X_k`$ from $`x_{k-1}`$ to $`x_k`$ was drawn because of some pair [$`x_{k-1}`$ *y*] and a move from *y* to $`x_k`$ that puts $`X_k`$. Together with [$`x_k`$ *q*] and the last move, the third rule gives [$`x_{k-1}`$ *r*]. So the claim is true with the states $`x_0, \ldots, x_{k-1}`$.
 5. (a) A state *q* can be reached if and only if some pair [*x q*] is collected. There are at most *n*² pairs and at most *n*² arrows for each stack symbol. So the rules give something new only a polynomial number of times, and to look for a rule that gives something new takes polynomial time, too.
 6. (b) Take the states *x* with [*x x*], the arrows, and the start state *s*, and let all states be accepting. This is an NFA. By the claim, it accepts each stack that occurs. And each stack that it accepts occurs, by step 2. By Theorem 5.3, the language is regular.
+
 </div>
 
 For the program in Figure 10.6, the result is: the error state cannot be reached, and the possible stacks are given by the regular expression (1 | 3)7\* or the empty stack. The lock is free with 1 at the bottom, and held with 3 at the bottom. Now suppose that a programmer sometimes leaves out line 1. Then the error state is found.
@@ -342,7 +378,7 @@ This is a remarkable result. The machine has infinitely many situations. And sti
 
 - A pushdown automaton is a nondeterministic finite automaton with a stack.
 - Pushdown automata and context-free grammars describe the same languages. From a grammar to a machine: the stack holds what is still to do. From a machine to a grammar: one variable for each pair of states.
-- In a long word of a context-free language, two parts can be pumped together. So $a^nb^nc^n$ and *ww* are not context-free.
+- In a long word of a context-free language, two parts can be pumped together. So $`a^nb^nc^n`$ and *ww* are not context-free.
 - The context-free languages are closed under intersection with regular languages, but not under intersection and not under complement.
 - A program can decide whether a grammar produces a word, whether its language is empty, and whether it is finite.
 - For a machine with one stack, a program can decide which states can be reached. The possible stacks form a regular language.
@@ -473,15 +509,15 @@ Allow 90 minutes, on paper. Questions 2, 3, and 5 to 11 are well-known exercises
 
 2. Describe a PDA for the words over {*a*, *b*} with as many *a* as *b*. Can you do it so that at most one move is possible in each situation?
 
-3. Describe a PDA for the language of all $a^ib^jc^k$ with *i* = *j* or *j* = *k*.
+3. Describe a PDA for the language of all $`a^ib^jc^k`$ with *i* = *j* or *j* = *k*.
 
 4. Write down the accepting run of the machine of Theorem 10.3 for *S* → *aSb* | ε and the word *aabb*, as in Table 10.1.
 
-5. Prove that the language of all $a^n$ where *n* is a square number is not context-free.
+5. Prove that the language of all $`a^n`$ where *n* is a square number is not context-free.
 
 6. Which of these sets are context-free for every context-free language *L* and every regular language *R*? Give a proof or a counterexample. (a) *L* \ *R* (the words of *L* that are not in *R*). (b) *R* \ *L*.
 
-7. Show that the complement of {$a^nb^nc^n$ : *n* ≥ 0} is context-free. What does this say about complements?
+7. Show that the complement of {$`a^nb^nc^n`$ : *n* ≥ 0} is context-free. What does this say about complements?
 
 8. Show that the complement of the language {*ww*} over {*a*, *b*} is context-free. *Hint:* a word of even length is not of this form if and only if some letter in the first half is different from the letter at the same place in the second half. Think of the word as two pieces of odd length, with these letters in the middle.
 
@@ -495,25 +531,25 @@ Allow 90 minutes, on paper. Questions 2, 3, and 5 to 11 are well-known exercises
 
 <details><summary>Answers</summary>
 
-1. (1, 001, empty), (2, 001, \$), (2, 01, *A*\$), (2, 1, *AA*\$), (3, ε, *A*\$). Now the word has been read, but state 3 is not accepting. A move to state 4 is not possible, because the top of the stack is *A*.
+1. (1, 001, empty), (2, 001, <span>$</span>), (2, 01, *A*<span>$</span>), (2, 1, *AA*<span>$</span>), (3, ε, *A*<span>$</span>). Now the word has been read, but state 3 is not accepting. A move to state 4 is not possible, because the top of the stack is *A*.
 
-2. The stack stores the surplus: only letters *a* if there were more *a* so far, only letters *b* otherwise. Begin with \$ on the stack. For the letter *a*: if the top is *b*, take it; otherwise put *a*. For *b* the same with exchanged roles. In our notation: *a*, *b* → ε; *a*, *a* → *aa*; *a*, \$ → *a*\$. These moves are never possible at the same time. The word is accepted if \$ is on top after the last letter. To make this visible in the state: use a state "equal" (accepting) and a state "not equal". To know when to go back to "equal", mark the lowest letter in the stack, for example as *a'* or *b'*. Then at most one move is possible in each situation.
+2. The stack stores the surplus: only letters *a* if there were more *a* so far, only letters *b* otherwise. Begin with <span>$</span> on the stack. For the letter *a*: if the top is *b*, take it; otherwise put *a*. For *b* the same with exchanged roles. In our notation: *a*, *b* → ε; *a*, *a* → *aa*; *a*, <span>$</span> → *a*<span>$</span>. These moves are never possible at the same time. The word is accepted if <span>$</span> is on top after the last letter. To make this visible in the state: use a state "equal" (accepting) and a state "not equal". To know when to go back to "equal", mark the lowest letter in the stack, for example as *a'* or *b'*. Then at most one move is possible in each situation.
 
 3. At the beginning, guess which condition holds. For *i* = *j*: put a symbol for each *a*, take one for each *b*, check that the bottom is reached, and read any number of *c*. For *j* = *k*: read all *a* without the stack, then put a symbol for each *b* and take one for each *c*.
 
-4. The stacks: *S*\$, then replace: *aSb*\$, compare *a*: *Sb*\$, replace: *aSbb*\$, compare *a*: *Sbb*\$, replace by ε: *bb*\$, compare *b*: *b*\$, compare *b*: \$, and take \$. Together with the first move, these are 1 + 3 + 4 + 1 = 9 moves.
+4. The stacks: *S*<span>$</span>, then replace: *aSb*<span>$</span>, compare *a*: *Sb*<span>$</span>, replace: *aSbb*<span>$</span>, compare *a*: *Sbb*<span>$</span>, replace by ε: *bb*<span>$</span>, compare *b*: *b*<span>$</span>, compare *b*: <span>$</span>, and take <span>$</span>. Together with the first move, these are 1 + 3 + 4 + 1 = 9 moves.
 
-5. Suppose that it is, and take *p* and *w* = $a^{p^2}$. Let *k* = |*vy*|, so 1 ≤ *k* ≤ *p*. For *i* = 2, we get a word with *p*² + *k* letters. But *p*² < *p*² + *k* ≤ *p*² + *p* < (*p* + 1)². So this is not a square number, a contradiction.
+5. Suppose that it is, and take *p* and *w* = $`a^{p^2}`$. Let *k* = |*vy*|, so 1 ≤ *k* ≤ *p*. For *i* = 2, we get a word with *p*² + *k* letters. But *p*² < *p*² + *k* ≤ *p*² + *p* < (*p* + 1)². So this is not a square number, a contradiction.
 
 6. (a) Always context-free. *L* \ *R* = *L* ∩ (complement of *R*), and the complement of a regular language is regular. Use Theorem 10.7. (b) Not always. Take *R* = Σ\*. Then *R* \ *L* is the complement of *L*. By Theorem 10.8, some complement is not context-free.
 
-7. A word is in the complement if it does not have the form *a*\**b*\**c*\*, or if it has the form $a^ib^jc^k$ with *i* ≠ *j* or with *j* ≠ *k*. The first set is regular. The words $a^ib^jc^k$ with *i* ≠ *j* are the concatenation of {$a^ib^j$ : *i* ≠ *j*}, which is context-free by question 2 of Chapter 9, and *c*\*. The third set is similar. The union is context-free by Theorem 9.12. So here a language is context-free, and *its* complement, the set of all $a^nb^nc^n$, is not. This is a direct example for Theorem 10.8.
+7. A word is in the complement if it does not have the form *a*\**b*\**c*\*, or if it has the form $`a^ib^jc^k`$ with *i* ≠ *j* or with *j* ≠ *k*. The first set is regular. The words $`a^ib^jc^k`$ with *i* ≠ *j* are the concatenation of {$`a^ib^j`$ : *i* ≠ *j*}, which is context-free by question 2 of Chapter 9, and *c*\*. The third set is similar. The union is context-free by Theorem 9.12. So here a language is context-free, and *its* complement, the set of all $`a^nb^nc^n`$, is not. This is a direct example for Theorem 10.8.
 
 8. Words of odd length are a regular set. Now let the length be 2*n*, and suppose that the letters number *i* and *n* + *i* are different, for some *i* from 1 to *n*. Cut the word into a first piece of length 2*i* − 1, with letter number *i* in its middle, and the rest, of length 2*n* − 2*i* + 1. The middle of the rest is letter number (2*i* − 1) + (*n* − *i* + 1) = *n* + *i* of the word. So the word is a piece of odd length with *a* in the middle, followed by one with *b* in the middle, or the other way around. The grammar: *S* → *AB* | *BA*, *A* → *XAX* | *a*, *B* → *XBX* | *b*, *X* → *a* | *b*. Conversely, take two such pieces of lengths 2*i* − 1 and 2*j* − 1. Then *n* = *i* + *j* − 1, and the middle of the second piece is number 2*i* − 1 + *j* = *n* + *i*. So the letters *i* and *n* + *i* are different. Add the regular set of the words of odd length by a union.
 
 9. Transform the grammar into normal form. Keep only the variables that can produce some word (Theorem 9.8), and that can be reached from the start variable. Draw an arrow from *A* to *B* if there is a rule with *A* on the left and *B* on the right side. The language is infinite if and only if there is a circle. If there is one, *A* can produce *vAy*. Here *v* and *y* are not both empty after all variables are replaced by words, because no variable on a right side produces ε. So one can pump. If there is no circle, no path in a tree contains a variable twice. So there are only finitely many trees. All steps take polynomial time.
 
-10. Let *p* be the number of the pumping lemma, and *m* = *p*! = 1 × 2 × ... × *p*. Let $a^n$ ∈ *L* with *n* ≥ *p*. Then *k* = |*vy*| is between 1 and *p*, and $a^{n+jk}$ ∈ *L* for all *j* ≥ 0. Because *k* divides *m*, also $a^{n+m}$ ∈ *L*. So for each remainder *r* from 0 to *m* − 1: if there is a word in *L* with length *n* ≥ *p* and remainder *r* modulo *m*, take the shortest such $n_r$. Then *L* contains exactly the lengths $n_r, n_r + m, n_r + 2m, \ldots$ among the lengths ≥ *p* with this remainder. This is the regular set $a^{n_r}(a^m)$\*. So *L* is the union of at most *m* such sets and finitely many words with fewer than *p* letters. It is regular.
+10. Let *p* be the number of the pumping lemma, and *m* = *p*! = 1 × 2 × ... × *p*. Let $`a^n`$ ∈ *L* with *n* ≥ *p*. Then *k* = |*vy*| is between 1 and *p*, and $`a^{n+jk}`$ ∈ *L* for all *j* ≥ 0. Because *k* divides *m*, also $`a^{n+m}`$ ∈ *L*. So for each remainder *r* from 0 to *m* − 1: if there is a word in *L* with length *n* ≥ *p* and remainder *r* modulo *m*, take the shortest such $`n_r`$. Then *L* contains exactly the lengths $`n_r, n_r + m, n_r + 2m, \ldots`$ among the lengths ≥ *p* with this remainder. This is the regular set $`a^{n_r}(a^m)`$\*. So *L* is the union of at most *m* such sets and finitely many words with fewer than *p* letters. It is regular.
 
 11. Take a PDA *M* for *L*. Make two copies of it. The first one works as *M*. From each of its states there is a move ε, ε → ε to the same state in the second copy. In the second copy, each move that would read a symbol *a* is replaced by the same move with ε. Accepting are the copies of the accepting states of *M* in the second copy. A run in the first copy reads *x*. Then the second copy guesses the rest *y*. It accepts exactly if *xy* ∈ *L* for some *y*.
 

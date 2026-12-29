@@ -23,11 +23,13 @@ You need Chapters 12, 13, and 14. In this chapter, "number" means a whole number
 ## 16.1 Only for loops
 
 <div class="thm" id="thm-16-1" data-status="definition" data-uses="">
+
 **Definition 16.1 (loop program).** A **loop program** uses finitely many registers *X*, *Y*, *Z*, ..., each of which contains a number. It is a list of instructions of four kinds:
 
 `X = 0`;  `X = X + 1`;  `X = Y`;  and `loop X { ... }`, where the dots are again a list of instructions.
 
 `loop X` reads *X* once, at the beginning, and then executes its list as many times as this number says. (It does not matter if the list changes *X*.) The program **computes** a function *f* of *k* numbers if the following holds: when it starts with the arguments in the first *k* registers and 0 in all others, *f* of these arguments is in the register *Z* at the end. (*Z* is only for the result. It is never one of the first *k* registers.)
+
 </div>
 
 There is no subtraction, no `if`, and no `while`. Here is multiplication, and next to it a little trick:
@@ -54,13 +56,17 @@ Every loop program stops. The reason: a loop repeats a list that stops, and the 
 **The same functions, without registers.** Mathematicians had described these functions long before there were programs, as follows.
 
 <div class="thm" id="thm-16-2" data-status="definition" data-uses="">
+
 **Definition 16.2 (primitive recursive).** The following functions are **primitive recursive**, and no others. (A function may also have 0 arguments. Then it is a constant.)
 
 1. the constant 0; the function that adds 1; and for 1 ≤ *i* ≤ *k*, the function of *k* arguments that returns the *i*-th one;
-2. *putting functions into a function*: if *g* (with *m* arguments) and $h_1, \ldots, h_m$ (with *k* arguments) are primitive recursive, then so is $f(\bar x) = g(h_1(\bar x), \ldots, h_m(\bar x))$, where $\bar x$ is short for the *k* arguments;
+2. *putting functions into a function*: if *g* (with *m* arguments) and $`h_1, \ldots, h_m`$ (with *k* arguments) are primitive recursive, then so is $`f(\bar x) = g(h_1(\bar x), \ldots, h_m(\bar x))`$, where $`\bar x`$ is short for the *k* arguments;
 3. *simple recursion*: if *g* and *h* are primitive recursive, then so is the function *f* with
 
-$$f(0, \bar y) = g(\bar y), \qquad f(n + 1, \bar y) = h(n, f(n, \bar y), \bar y).$$
+```math
+f(0, \bar y) = g(\bar y), \qquad f(n + 1, \bar y) = h(n, f(n, \bar y), \bar y).
+```
+
 </div>
 
 For example, *x* + *y* is given by 0 + *y* = *y* and (*n* + 1) + *y* = (*n* + *y*) + 1. Multiplication uses addition: 0 · *y* = 0 and (*n* + 1) · *y* = *n* · *y* + *y*. "Minus one" is *p*(0) = 0 and *p*(*n* + 1) = *n*. Here *h* throws its second argument away. This is the trick of Figure 16.1 again.
@@ -68,32 +74,40 @@ For example, *x* + *y* is given by 0 + *y* = *y* and (*n* + 1) + *y* = (*n* + *y
 A loop changes many registers at the same time, but a simple recursion makes only one number. So we first pack several numbers into one.
 
 <div class="thm" id="thm-16-3" data-status="proved" data-uses="16.2">
+
 **Theorem 16.3 (pairs).** Let *T*(*n*) = 0 + 1 + 2 + ... + *n*, and pair(*a*, *b*) = *T*(*a* + *b*) + *b*. Every number *p* is pair(*a*, *b*) for exactly one pair of numbers. The function pair and the two functions left(*p*) = *a* and right(*p*) = *b* are primitive recursive.
+
 </div>
 <div class="proof">
+
 1. *T*(*s* + 1) = *T*(*s*) + *s* + 1. So for each *p*, there is exactly one *s* with *T*(*s*) ≤ *p* < *T*(*s* + 1), and then *p* = *T*(*s*) + *b* with 0 ≤ *b* ≤ *s*. So *p* = pair(*s* − *b*, *b*). If *p* = pair(*a*, *b*), then *T*(*a* + *b*) ≤ *p* < *T*(*a* + *b* + 1), so *a* + *b* is this *s*. So there is only one pair.
 2. Addition, "minus one", and *x* ∸ *y* are primitive recursive: *x* ∸ 0 = *x*, and *x* ∸ (*n* + 1) = *p*(*x* ∸ *n*). (Here the recursion is over the second argument. Rule 2 allows us to change the order of arguments.) *T* is, too: *T*(0) = 0 and *T*(*n* + 1) = *T*(*n*) + *n* + 1. So pair is primitive recursive.
 3. The number 1 ∸ (*x* ∸ *y*) is 1 if *x* ≤ *y*, and otherwise 0.
 4. Let *w*(*p*) be the number *s* of step 1. We have *w*(0) = 0. From *p* to *p* + 1, it grows by 0 or 1: *T*(*w*(*p*) + 1) ≥ *p* + 1, and the next number of the form *T*(*s*) is at least 2 larger, so it is more than *p* + 1. So *w*(*p* + 1) = *w*(*p*) + (1 ∸ (*T*(*w*(*p*) + 1) ∸ (*p* + 1))). This is a simple recursion.
 5. right(*p*) = *p* ∸ *T*(*w*(*p*)), and left(*p*) = *w*(*p*) ∸ right(*p*).
+
 </div>
 
 For more numbers, use pairs of pairs: pair(*a*, pair(*b*, *c*)), and so on. So a list with a fixed length is one number.
 
 <div class="thm" id="thm-16-4" data-status="proved" data-uses="16.1 16.2 16.3">
+
 **Theorem 16.4 (loops and recursion; Meyer and Ritchie, 1967 [23]).** A function is computed by a loop program if and only if it is primitive recursive.
+
 </div>
 <div class="proof">
+
 1. *From functions to programs.* We show that each primitive recursive function has a loop program that also leaves its arguments as they were. For this, it copies them first, and it sets all its helper registers to 0. For the three functions of rule 1, one or two instructions are enough.
-2. For rule 2, calculate $h_1(\bar x), \ldots, h_m(\bar x)$ one after the other, store them in new registers, and then calculate *g* from these.
-3. For rule 3, with the first argument in *N*: calculate *F* = $g(\bar y)$, set *I* = 0, and then `loop N { F = h(I, F, y); I = I + 1 }`. After *i* rounds, *I* = *i* and *F* = $f(i, \bar y)$.
-4. *From programs to functions.* Let the program have the registers $X_1, \ldots, X_r$. We show for each list of instructions: there is a primitive recursive function that takes the pack of all register values before, and returns the pack of all values after it. The *pack* is the one number of Theorem 16.3, and unpacking is primitive recursive.
+2. For rule 2, calculate $`h_1(\bar x), \ldots, h_m(\bar x)`$ one after the other, store them in new registers, and then calculate *g* from these.
+3. For rule 3, with the first argument in *N*: calculate *F* = $`g(\bar y)`$, set *I* = 0, and then `loop N { F = h(I, F, y); I = I + 1 }`. After *i* rounds, *I* = *i* and *F* = $`f(i, \bar y)`$.
+4. *From programs to functions.* Let the program have the registers $`X_1, \ldots, X_r`$. We show for each list of instructions: there is a primitive recursive function that takes the pack of all register values before, and returns the pack of all values after it. The *pack* is the one number of Theorem 16.3, and unpacking is primitive recursive.
 5. For the three simple instructions: unpack, change one value, and pack again. The empty list changes nothing. For two lists one after the other, put one function into the other.
 6. For `loop X { P }`, let *h* be the function for *P*. The function *f*(0, *s*) = *s* and *f*(*n* + 1, *s*) = *h*(*f*(*n*, *s*)) gives the pack after *n* rounds. The loop makes the pack *s* into *f*(*x*, *s*), where *x* is the value of *X* in *s*.
 7. For the whole program: pack the arguments and the zeros, use this function, and unpack *Z*.
+
 </div>
 
-Which functions of everyday life are of this kind? Nearly all. Sorting a list, testing whether a number is prime, multiplying matrices, checking a proof: for all of these, one can say before each loop how many rounds are enough. More generally, if a program needs at most $2^n$ steps, or $2^{2^n}$, then a loop program can do its work: it calculates this number first, and then simulates so many steps. (The simulation is in the proof of Theorem 16.7.)
+Which functions of everyday life are of this kind? Nearly all. Sorting a list, testing whether a number is prime, multiplying matrices, checking a proof: for all of these, one can say before each loop how many rounds are enough. More generally, if a program needs at most $`2^n`$ steps, or $`2^{2^n}`$, then a loop program can do its work: it calculates this number first, and then simulates so many steps. (The simulation is in the proof of Theorem 16.7.)
 
 ### Check yourself
 
@@ -116,11 +130,15 @@ Which functions of everyday life are of this kind? Nearly all. Sorting a list, t
 Is there a function that a program can calculate, but no loop program can? Yes, and there are two proofs. The first one is short and works for *every* language of this kind.
 
 <div class="thm" id="thm-16-5" data-status="proved" data-uses="">
+
 **Theorem 16.5 (a language that always stops misses something).** Let *L* be a programming language in which every program takes one number and stops with one number. Let its programs be numbered 0, 1, 2, ..., and suppose that there is an interpreter *U*: a program in some other language that stops for all *p* and *n*, with *U*(*p*, *n*) = the result of program number *p* for the input *n*. Then the function *D*(*n*) = *U*(*n*, *n*) + 1 can be calculated by a program that always stops, but not by any program in *L*.
+
 </div>
 <div class="proof">
+
 1. *U* always stops, so the program for *D* does, too.
 2. Suppose that program number *d* of *L* computes *D*. Then *D*(*d*) = *U*(*d*, *d*), by the definition of *U*. But *D*(*d*) = *U*(*d*, *d*) + 1. This is a contradiction.
+
 </div>
 
 <figure>
@@ -134,7 +152,9 @@ Why does the argument not break languages such as C? There, *U*(*d*, *d*) can ru
 
 **A natural example.** The function *D* is artificial. In 1928, Wilhelm Ackermann found a function that simply grows too fast [1]. We use a simpler version with two arguments. It goes back to Rózsa Péter, 1935 [2], and the first line in this form to Raphael Robinson, 1948 [21]:
 
-$$A(0, n) = n + 1, \quad A(m + 1, 0) = A(m, 1), \quad A(m + 1, n + 1) = A(m, A(m + 1, n)).$$
+```math
+A(0, n) = n + 1, \quad A(m + 1, 0) = A(m, 1), \quad A(m + 1, n + 1) = A(m, A(m + 1, n)).
+```
 
 It has a value for all *m* and *n*, by induction on *m*, and for each *m* by induction on *n*: the first line needs nothing, the second one only a smaller *m*, and in the third one, the inner value has the same *m* and a smaller *n*, and the outer one has a smaller *m*.
 
@@ -151,11 +171,14 @@ It has a value for all *m* and *n*, by induction on *m*, and for each *m* by ind
 The figure gives the idea. Now the proof.
 
 <div class="thm" id="thm-16-6" data-status="proved" data-uses="16.1 16.4">
+
 **Theorem 16.6 (Ackermann).** (a) For each loop program *P*, there is a number *m* with this property: if all registers contain numbers ≤ *t* at the beginning, then they contain numbers ≤ *A*(*m*, *t*) at the end, for every *t*.
 
 (b) So the functions *A*(*n*, *n*) and *A*(*m*, *n*) are not primitive recursive.
+
 </div>
 <div class="proof">
+
 *Idea.* A loop climbs at most two rows in the table, and so does "one list after the other". A program has only finitely many parts.
 
 1. *For all m and n: A(m, n) > n and A(m, n + 1) > A(m, n).* We use induction on *m*. For *m* = 0, it says *n* + 1 > *n* and *n* + 2 > *n* + 1. Now let it be true for *m*. We have *A*(*m* + 1, *n* + 1) = *A*(*m*, *A*(*m* + 1, *n*)) > *A*(*m* + 1, *n*), by the first part for *m*. So row *m* + 1 grows with each step. It begins with *A*(*m* + 1, 0) = *A*(*m*, 1) > 1. A row of whole numbers that begins above 0 and grows with each step has values greater than *n* at place *n*.
@@ -163,9 +186,10 @@ The figure gives the idea. Now the proof.
 3. *A(a, A(b, n)) ≤ A(c + 2, n) for c = the larger one of a and b.* By steps 1 and 2, the left side is at most *A*(*c*, *A*(*c* + 1, *n*)) = *A*(*c* + 1, *n* + 1) ≤ *A*(*c* + 2, *n*).
 4. *Now (a), by induction on the program.* One simple instruction (or an empty list) gives at most *t* + 1 = *A*(0, *t*).
 5. *Two lists one after the other*, with the numbers *b* and *a*: the values are at most *A*(*b*, *t*) after the first list, and so at most *A*(*a*, *A*(*b*, *t*)) after the second one. By step 3, there is a number for both together.
-6. *A loop* `loop X { P }`, where *P* has the number *a*. Let $B_0$ = *t* and $B_{k+1}$ = *A*(*a*, $B_k$). After *k* rounds, all values are at most $B_k$. We show $B_k$ ≤ *A*(*a* + 1, *t* + *k*) by induction: $B_0$ = *t* < *A*(*a* + 1, *t*), and $B_{k+1}$ = *A*(*a*, $B_k$) ≤ *A*(*a*, *A*(*a* + 1, *t* + *k*)) = *A*(*a* + 1, *t* + *k* + 1).
+6. *A loop* `loop X { P }`, where *P* has the number *a*. Let $`B_0`$ = *t* and $`B_{k+1}`$ = *A*(*a*, $`B_k`$). After *k* rounds, all values are at most $`B_k`$. We show $`B_k`$ ≤ *A*(*a* + 1, *t* + *k*) by induction: $`B_0`$ = *t* < *A*(*a* + 1, *t*), and $`B_{k+1}`$ = *A*(*a*, $`B_k`$) ≤ *A*(*a*, *A*(*a* + 1, *t* + *k*)) = *A*(*a* + 1, *t* + *k* + 1).
 7. There are at most *t* rounds, because *X* ≤ *t*. So all values are at most *A*(*a* + 1, 2*t*). This is at most *A*(*a* + 2, *t*), so the loop has the number *a* + 2. For *t* = 0, this is step 2. For *t* ≥ 1, *A*(*a* + 2, *t*) = *A*(*a* + 1, *A*(*a* + 2, *t* − 1)), and *A*(*a* + 2, *t* − 1) ≥ *A*(2, *t* − 1) = 2(*t* − 1) + 3 > 2*t*. (Row 2 is 2*n* + 3: *A*(1, 0) = 2, and each step adds 1, so *A*(1, *n*) = *n* + 2. Then *A*(2, 0) = 3, and each step adds 2.)
 8. *(b)* Suppose that a loop program computes *A*(*n*, *n*). By (a), there is an *m* with *A*(*n*, *n*) ≤ *A*(*m*, *n*) for all *n*. But for *n* = *m* + 1, this says *A*(*m* + 1, *m* + 1) ≤ *A*(*m*, *m* + 1), and step 2 says the opposite. By Theorem 16.4, *A*(*n*, *n*) is not primitive recursive. If *A*(*m*, *n*) were, we could put *n* in both places.
+
 </div>
 
 A C program for *A* has three lines, or one stack and one `while` loop. With the stack, it needs (a step is one round of the loop, and the stack contains the values of *m* that still wait):
@@ -199,18 +223,23 @@ Now we add the missing instruction: `while X { ... }` repeats its list as long a
 
 For the functions of Definition 16.2, Kleene added one more rule in 1936 [4], and in 1938 also for functions that do not always have a value [22]. It is the **search**:
 
-$$f(\bar y) = \text{the smallest } n \text{ with } g(n, \bar y) = 0.$$
+```math
+f(\bar y) = \text{the smallest } n \text{ with } g(n, \bar y) = 0.
+```
 
 It tries *n* = 0, 1, 2, ... If there is no such *n*, or if some *g*(*n*, ȳ) on the way has no value, then *f*(ȳ) has no value. (Also in rules 2 and 3, the result now has a value only if all values on the way have one, even those that are thrown away.) The functions that we get with this rule are called **recursive** (some books say *partial recursive*, or *μ-recursive*).
 
 Third, we have the counter programs of Theorem 12.10. As a program for a function, such a program starts with the arguments in its first counters and 0 in all others. The value is in the first counter when it stops.
 
 <div class="thm" id="thm-16-7" data-status="proved" data-uses="12.4 12.10 16.1 16.2 16.3 16.4">
+
 **Theorem 16.7 (one while loop is enough; Kleene).** Let *f* be a function with *k* numbers as arguments, which may have no value for some of them. The following are equivalent:
 
 (a) a while program computes *f*; (b) a counter program computes *f*; (c) *f* is recursive; (d) a while program with exactly one `while` instruction computes *f*; (e) a Turing machine computes *f*, if numbers are written in binary, and runs forever where *f* has no value.
+
 </div>
 <div class="proof">
+
 *Idea.* The situation of a program is a line and a few numbers. One step is a small calculation, without any loop that could run forever. Only the question "did it stop?" needs the `while`.
 
 1. *(a) → (b).* Replace the instructions one by one. `X = 0`: subtract 1 until *X* is 0. `X = Y`: set *X* and a helper to 0, move *Y* to both of them one by one, and then move the helper back to *Y*. (For `X = X`, do nothing.) `while X {P}`: "if *X* is 0, go to the line behind the loop, otherwise go on", then *P*, then go back. (To test without changing, subtract 1 and add it again.) `loop X {P}`: copy *X* to a new counter *C*, and then do `while C {C = C − 1; P}`. At the end, set the first counter to 0, and move *Z* to it.
@@ -220,6 +249,7 @@ Third, we have the counter programs of Theorem 12.10. As a program for a functio
 5. *(c) → (a).* For the rules of Definition 16.2, do as in the proof of Theorem 16.4. If a function in the middle has no value, the program runs forever, and this is right. For the search: set *N* = 0 and calculate *V* = *g*(*N*, ȳ). Then `while V { N = N + 1; V = g(N, y) }`.
 6. *(b) → (e).* Write the counters on different tapes in binary. Adding and subtracting 1 is easy (Figure 12.2). By Theorem 12.4, one tape is enough.
 7. *(e) → (b).* Steps 1 to 3 in the proof of Theorem 12.10 simulate a Turing machine with counters, with a number *R* for the tape. With a few more counters, a counter program can also calculate this number *R* from the arguments at the beginning, and the value from it at the end. For this, it needs only the multiplications and divisions of step 3 there. For example, the last binary digit of *x* is the remainder for 2.
+
 </div>
 
 <figure>
@@ -250,6 +280,7 @@ Third, we have the counter programs of Theorem 12.10. As a program for a functio
 Now we throw away the registers, the numbers, and the loops. What remains is this: one can write a function, and one can call it. In Python, `lambda x: x` is a function without a name. In the same way, Church wrote $`\lambda x.\,x`$. (λ is the Greek letter *lambda*.)
 
 <div class="thm" id="thm-16-8" data-status="definition" data-uses="">
+
 **Definition 16.8 (term).** A **term** of the lambda calculus is one of the following:
 
 - a variable, such as *x*;
@@ -258,14 +289,15 @@ Now we throw away the registers, the numbers, and the loops. What remains is thi
 
 In λ*x*. *B*, each *x* in *B* is **bound** by this λ, if no other λ*x* inside *B* is nearer to it. A variable that is bound by no λ is **free**. A term without free variables is **closed**.
 
-$B[x := V]$ is the term that we get if we replace every free *x* in *B* by the term *V*. We will use this only for closed terms *V*.
+$`B[x := V]`$ is the term that we get if we replace every free *x* in *B* by the term *V*. We will use this only for closed terms *V*.
+
 </div>
 
 Two short forms save brackets. *M* *N* *K* means (*M* *N*) *K*: first call *M* with *N*, and then call the result with *K*. And λ*x* *y*. *B* means λ*x*. λ*y*. *B*: a function that takes *x* and returns a function that takes *y*. So each function has one argument. A function with two arguments is a function that returns a function. In Python: `lambda x: lambda y: x`, and the call is `f(3)(4)`. The body of a λ goes as far to the right as possible.
 
 The *names* of bound variables are not important: λ*x*. *x* and λ*y*. *y* are the same function, and we treat them as the same term.
 
-**Only one rule.** A call (λ*x*. *B*) *V* becomes $B[x := V]$. This is what "call a function" means.
+**Only one rule.** A call (λ*x*. *B*) *V* becomes $`B[x := V]`$. This is what "call a function" means.
 
 <figure>
 <img src="../figures/fig16-5.svg" width="680" alt="The term (lambda x. x x) (lambda y. y) as a tree. A step puts a copy of the argument in the place of each x.">
@@ -277,13 +309,15 @@ The *names* of bound variables are not important: λ*x*. *x* and λ*y*. *y* are 
 If there are several calls in a term, which one comes first? We fix it.
 
 <div class="thm" id="thm-16-9" data-status="definition" data-uses="16.8">
+
 **Definition 16.9 (evaluation).** A **value** is a closed term of the form λ*x*. *B*. A closed term that is no value is a call *M* *N*, and its **next step** is:
 
 1. if *M* is not a value: the next step in *M*;
 2. if *M* is a value, but *N* is not: the next step in *N*;
-3. if *M* = λ*x*. *B* and *N* are values: replace the whole call by $B[x := N]$.
+3. if *M* = λ*x*. *B* and *N* are values: replace the whole call by $`B[x := N]`$.
 
 To **evaluate** a term means to make steps until it is a value, its **result**. We write *M* ⇒ *N* if zero or more steps lead from *M* to *N*.
+
 </div>
 
 After each step, the term is closed again. (Why is a closed term either a function or a call? A variable alone is not closed.) So a closed term has either one next step, or it is a value. This order is named **call by value**: first the function, then the argument, then the call. Python, Java, and JavaScript do it like this. (C also evaluates the arguments before the call, but it does not fix the order among the parts.) A step of the form 3 has the name *β-step* in the literature.
@@ -299,9 +333,11 @@ Does every evaluation end? Look at Ω = (λ*x*. *x* *x*) (λ*x*. *x* *x*). One s
 <figcaption><b>Figure 16.7</b> The numbers of Dana Scott. A number takes two arguments, one for the case 0 and one for the other case.</figcaption>
 </figure>
 
-We define $\bar 0$ = λ*z*. λ*s*. *z*, and $\overline{n+1}$ = λ*z*. λ*s*. *s* $\bar n$. If the bar is not needed, we leave it out. For values *a* and *b*, two steps give
+We define $`\bar 0`$ = λ*z*. λ*s*. *z*, and $`\overline{n+1}`$ = λ*z*. λ*s*. *s* $`\bar n`$. If the bar is not needed, we leave it out. For values *a* and *b*, two steps give
 
-$$\bar 0\ a\ b \Rightarrow a, \qquad \overline{n+1}\ a\ b \Rightarrow b\ \bar n.$$
+```math
+\bar 0\ a\ b \Rightarrow a, \qquad \overline{n+1}\ a\ b \Rightarrow b\ \bar n.
+```
 
 SUCC = λ*n*. λ*z*. λ*s*. *s* *n* adds 1, in one step. And the predecessor of *n* is *n* 0 (λ*p*. *p*).
 
@@ -316,11 +352,15 @@ The body of a function waits until the function is called. You know this trick f
 **Recursion without names.** A function wants to call itself, but it has no name. The solution is in Ω: a function can get *itself* as an argument.
 
 <div class="thm" id="thm-16-10" data-status="proved" data-uses="16.8 16.9">
+
 **Theorem 16.10 (recursion).** Let *F* be a value. Let *W* = λ*x*. *F* (λ*v*. *x* *x* *v*), and REC *F* = λ*v*. *W* *W* *v*. Then for every value *V*, exactly two steps lead from (REC *F*) *V* to *F* (REC *F*) *V*.
+
 </div>
 <div class="proof">
+
 1. *F* is closed, so *W* and REC *F* are values. The first step puts *V* in the place of *v*: (λ*v*. *W* *W* *v*) *V* becomes *W* *W* *V*.
 2. This is (*W* *W*) *V*. The function part *W* *W* is not a value, so it comes first. It is a call of *W* with the value *W*. We must replace the free *x* in *F* (λ*v*. *x* *x* *v*). *F* has none. So we get *F* (λ*v*. *W* *W* *v*), and this is *F* (REC *F*).
+
 </div>
 
 So if *F* has the form λ*r*. λ*n*. *B*, then in *B*, the variable *r* is the function itself. For example:
@@ -353,28 +393,30 @@ There is no `def`, no loop, and no function that uses its own name.
 **How much can one say in this way?** Everything.
 
 <div class="thm" id="thm-16-11" data-status="proved" data-uses="12.4 12.10 16.7 16.9 16.10">
-**Theorem 16.11 (functions are enough).** (a) For every counter program *P* with *k* counters, one can write a closed term *C* such that for all numbers $n_1, \ldots, n_k$: if *P*, started with these numbers, stops with the number *m* in its first counter, then $C\ \bar n_1 \ldots \bar n_k$ ⇒ $\bar m$. If *P* runs forever, the evaluation never ends. There is a constant *c* for *P* such that *t* steps of *P* need at most *c* × (*t* + 1) steps of evaluation.
+
+**Theorem 16.11 (functions are enough).** (a) For every counter program *P* with *k* counters, one can write a closed term *C* such that for all numbers $`n_1, \ldots, n_k`$: if *P*, started with these numbers, stops with the number *m* in its first counter, then $`C\ \bar n_1 \ldots \bar n_k`$ ⇒ $`\bar m`$. If *P* runs forever, the evaluation never ends. There is a constant *c* for *P* such that *t* steps of *P* need at most *c* × (*t* + 1) steps of evaluation.
 
 (b) A Turing machine can evaluate terms: it gets a closed term as a text, and stops with its result if the evaluation ends.
 
 So a function from numbers to numbers can be written as a term if and only if a Turing machine computes it.
+
 </div>
 <div class="proof">
-1. *(a) The term.* The lines of *P* are 0, 1, ..., *q*. We write a function *R* that takes the number of a line and the values of the counters, does this line, and calls itself: *R* = REC (λ*r*. λ*l*. λ*c*₁ ... *c*ₖ. *B*). And *C* = *R* $\bar 0$, if the program begins in line 0.
-2. *The three kinds of lines.* For "add 1 to counter *i*, go to line *m*", let the term be *r* $\bar m$ *c*₁ ... (SUCC *c*ᵢ) ... *c*ₖ. For "if counter *i* is 0, go to *m*, otherwise subtract 1 and go to *m*′", take
 
-    ```math
-    c_i\ (\lambda d.\ r\ \bar m\ c_1 \ldots c_k)\ (\lambda p.\,\lambda d.\ r\ \bar m'\ c_1 \ldots p \ldots c_k)\ I,
-    ```
+1. *(a) The term.* The lines of *P* are 0, 1, ..., *q*. We write a function *R* that takes the number of a line and the values of the counters, does this line, and calls itself: *R* = REC (λ*r*. λ*l*. λ*c*₁ ... *c*ₖ. *B*). And *C* = *R* $`\bar 0`$, if the program begins in line 0.
+2. *The three kinds of lines.* For "add 1 to counter *i*, go to line *m*", let the term be *r* $`\bar m`$ *c*₁ ... (SUCC *c*ᵢ) ... *c*ₖ. For "if counter *i* is 0, go to *m*, otherwise subtract 1 and go to *m*′", take
+
+    $$c_i\ (\lambda d.\ r\ \bar m\ c_1 \ldots c_k)\ (\lambda p.\thinspace \lambda d.\ r\ \bar m'\ c_1 \ldots p \ldots c_k)\ I,$$
 
     where *p* stands in the place of *c*ᵢ. For a stop, take *c*₁.
 
-3. *The body B* must choose the right line. Let $T_0, \ldots, T_q$ be the terms of the lines. *B* asks "is *l* = 0?" Then it is $T_0$. Otherwise, it asks the same about the predecessor and $T_1$, and so on: *B* = *l* (λ*d*. $T_0$) (λ*l*. λ*d*. $B_1$) I, where $B_1$ is the same for $T_1, \ldots, T_q$. The last one, $T_q$, needs no question.
-4. *One step of P.* Let *P* be in line *l* with the counters $n_1, \ldots, n_k$. We evaluate *R* $\bar l\ \bar n_1 \ldots \bar n_k$. By Theorem 16.10, two steps give (λ*r* *l* ...) *R* $\bar l$, and *k* + 2 calls later we have *B* with *R* and all numbers put in. At most *q* questions with at most four steps each lead to $T_l$.
-5. If line *l* is a stop, $T_l$ is now $\bar n_1$, the right result. Otherwise, after at most four more steps, we have a call of *R* with the number of the next line and the new counter values, where one of them may still be SUCC $\bar n_i$. This one needs one step when its turn comes, because arguments are evaluated before the call. (The calls of *R* with the first arguments may already begin before that. This does not matter: they only put in values, and *B* waits for the last argument.) So we are in the same situation as in step 4, with the next line of *P*.
+3. *The body B* must choose the right line. Let $`T_0, \ldots, T_q`$ be the terms of the lines. *B* asks "is *l* = 0?" Then it is $`T_0`$. Otherwise, it asks the same about the predecessor and $`T_1`$, and so on: *B* = *l* (λ*d*. $`T_0`$) (λ*l*. λ*d*. $`B_1`$) I, where $`B_1`$ is the same for $`T_1, \ldots, T_q`$. The last one, $`T_q`$, needs no question.
+4. *One step of P.* Let *P* be in line *l* with the counters $`n_1, \ldots, n_k`$. We evaluate *R* $`\bar l\ \bar n_1 \ldots \bar n_k`$. By Theorem 16.10, two steps give (λ*r* *l* ...) *R* $`\bar l`$, and *k* + 2 calls later we have *B* with *R* and all numbers put in. At most *q* questions with at most four steps each lead to $`T_l`$.
+5. If line *l* is a stop, $`T_l`$ is now $`\bar n_1`$, the right result. Otherwise, after at most four more steps, we have a call of *R* with the number of the next line and the new counter values, where one of them may still be SUCC $`\bar n_i`$. This one needs one step when its turn comes, because arguments are evaluated before the call. (The calls of *R* with the first arguments may already begin before that. This does not matter: they only put in values, and *B* waits for the last argument.) So we are in the same situation as in step 4, with the next line of *P*.
 6. So each step of *P* costs at least one step of evaluation, and at most a constant number that depends on *q* and *k*. If *P* stops, the evaluation ends with the right number. If *P* runs forever, so does the evaluation.
 7. *(b)* Definition 16.9 is an algorithm: find the next call in the text, copy the argument to all places of the variable, and repeat. A machine with several tapes can do this: it finds the ends of *M* and *N* by counting brackets, writes the new text on a second tape with a copy of *N* for each free *x*, and copies the text back. By Theorem 12.4, one tape is enough.
 8. *The last sentence.* If a Turing machine computes the function, a counter program does, by Theorem 16.7, and (a) gives a term *C* that takes values for all counters of the program. The additional ones begin with 0. So for one argument, take λ*x*. *C* *x* 0 ... 0. For the other direction, a Turing machine writes the term with its arguments, evaluates it by (b), and counts how often the result contains "one more".
+
 </div>
 
 <figure>
@@ -385,11 +427,15 @@ So a function from numbers to numbers can be written as a term if and only if a 
 So Church's language with one rule can do everything that Turing's machine can do. And therefore, it has the same limits:
 
 <div class="thm" id="thm-16-12" data-status="proved" data-uses="14.2 14.6 16.11">
+
 **Theorem 16.12 (questions about terms).** The following questions are undecidable: (a) given a closed term, does its evaluation end? (b) Given two closed terms, do both evaluations end, with the same result?
+
 </div>
 <div class="proof">
+
 1. *(a)* By Theorem 14.6, no program can decide whether a given program with two counters stops if both counters are 0 at the beginning. Translate this program into the term *C* of Theorem 16.11(a). The evaluation of *C* 0 0 ends if and only if the counter program stops. The translation is computable. So the question of (a) is undecidable, by Theorem 14.2.
 2. *(b)* Let *M* be a closed term. Compare the terms (λ*x*. I) *M* and I, where I = λ*x*. *x*. If the evaluation of *M* ends, both have the result I. If it does not, the first one has no result. So whoever can answer (b) can answer (a).
+
 </div>
 
 In April 1936, some months before Turing's paper, Church published a proof that no algorithm can answer the question "can these two terms be turned into each other?" [8]. When Turing heard of it, he added an appendix to his own paper, which shows in outline that the two definitions agree. In 1937, he gave the full proof [9].
@@ -415,9 +461,11 @@ In April 1936, some months before Turing's paper, Church published a proof that 
 What happens if we allow a step at *any* place of a term, also inside functions that have not been called, and with arguments that are not values? (Then one must rename bound variables where needed.) Such a term can have many next steps. Do they lead to different results?
 
 <div class="thm" id="thm-16-13" data-status="cited" data-uses="16.8">
-**Theorem 16.13 (Church and Rosser; Tait).** Allow steps at any place of a term. (a) If a term *M* can be turned into $N_1$ and also into $N_2$, then there is a term *K* such that both can be turned into *K* [10].
+
+**Theorem 16.13 (Church and Rosser; Tait).** Allow steps at any place of a term. (a) If a term *M* can be turned into $`N_1`$ and also into $`N_2`$, then there is a term *K* such that both can be turned into *K* [10].
 
 (b) Give each variable a *type*, and allow a call only if the type of the argument fits. (These are the *simple types*, explained below.) Then no term has an endless list of steps, in any order [6]. (The method of the proof is Tait's [7].)
+
 </div>
 
 Part (a) says that the order can decide *whether* we come to an end, but never *which* end. If two orders both lead to terms without any further step, these terms are equal: from them, one can only reach themselves. (Proofs of both parts are in the book of Barendregt [6].)
@@ -446,14 +494,18 @@ K\,a\,b \to a, \qquad S\,a\,b\,c \to a\,c\,(b\,c).
 As terms, *K* is λ*a* *b*. *a*, and *S* is λ*a* *b* *c*. *a* *c* (*b* *c*). *K* throws something away. *S* gives *c* to two parts. A **combinator term** is a term made of *S*, *K*, and perhaps variables, by calls only. There is no λ.
 
 <div class="thm" id="thm-16-14" data-status="proved" data-uses="16.8">
-**Theorem 16.14 (removing a variable).** Let *M* be a combinator term and *x* a variable. There is a combinator term [*x*]*M* without *x* such that for every combinator term *N*, steps with the two rules lead from ([*x*]*M*) *N* to $M[x := N]$.
+
+**Theorem 16.14 (removing a variable).** Let *M* be a combinator term and *x* a variable. There is a combinator term [*x*]*M* without *x* such that for every combinator term *N*, steps with the two rules lead from ([*x*]*M*) *N* to $`M[x := N]`$.
+
 </div>
 <div class="proof">
+
 We use induction on the length of *M*. There are three cases.
 
 1. *M is x.* Let [*x*]*x* = *S* *K* *K*. Then *S* *K* *K* *N* → *K* *N* (*K* *N*) → *N*.
 2. *M is S, K, or another variable.* Let [*x*]*M* = *K* *M*. Then *K* *M* *N* → *M*, and there is no *x* to replace.
-3. *M is a call A B.* Let \[*x*\](*A* *B*) = *S* ([*x*]*A*) ([*x*]*B*). Then *S* ([*x*]*A*) ([*x*]*B*) *N* → ([*x*]*A*) *N* (([*x*]*B*) *N*). By induction, steps lead from this to $A[x := N]\ B[x := N]$, which is $M[x := N]$. In no case does the new term contain *x*.
+3. *M is a call A B.* Let \[*x*\](*A* *B*) = *S* ([*x*]*A*) ([*x*]*B*). Then *S* ([*x*]*A*) ([*x*]*B*) *N* → ([*x*]*A*) *N* (([*x*]*B*) *N*). By induction, steps lead from this to $`A[x := N]\ B[x := N]`$, which is $`M[x := N]`$. In no case does the new term contain *x*.
+
 </div>
 
 So every closed λ-term has a translation. Begin with the innermost λ, and replace λ*x*. *M* by [*x*]*M*. (The two rules never look at a variable. So the steps stay right if one later replaces a variable by a term everywhere.) For example, λ*x*. λ*y*. *y* *x*, which exchanges two things, becomes a term with 18 signs (we count only *S*, *K*, and variables, not brackets). If one always takes the leftmost step first, *b* *a* comes after 15 steps. This is a good test for your lab.
@@ -516,7 +568,7 @@ The terms are explained in `term.h`, and all rules are in `lab.h`. A variable ha
 
 **Part 1. Predictions (15 minutes).** Fill in `predict.h`.
 
-**Part 2. Evaluation (70 minutes).** Write `put` for $B[x := V]$, and `eval`. *Hint:* when `put` goes into one more λ, the number of the variable that it looks for grows by 1.
+**Part 2. Evaluation (70 minutes).** Write `put` for $`B[x := V]`$, and `eval`. *Hint:* when `put` goes into one more λ, the number of the variable that it looks for grows by 1.
 
 **Part 3. Numbers (20 minutes).** Write `numeral` and `number`.
 
@@ -637,7 +689,7 @@ Allow 100 minutes, on paper. The facts in questions 6, 7, and 9 are standard in 
 
 8. Why is there no simple type for REC? Point to the exact place in the term.
 
-9. Let *k* ≥ 1. The function that takes *k* arguments and returns them in the opposite order, λ$x_1 \ldots x_k$. $x_k \ldots x_1$, is translated by the method of Theorem 16.14. Prove that the result has exactly $k \cdot 3^k$ signs.
+9. Let *k* ≥ 1. The function that takes *k* arguments and returns them in the opposite order, λ$`x_1 \ldots x_k`$. $`x_k \ldots x_1`$, is translated by the method of Theorem 16.14. Prove that the result has exactly $`k \cdot 3^k`$ signs.
 
 10. Give a computable function that has a value for every input and grows faster than *A*(*n*, *n*). Then explain why there is no "fastest" computable function.
 

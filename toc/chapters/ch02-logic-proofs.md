@@ -61,11 +61,11 @@ One more word: "*a* **if and only if** *b*" means that both are true or both are
 
 ### Worlds
 
-A pattern such as "*a* and not *b*", with letters in place of statements, is called a **formula**. By itself it is neither true nor false, because the letters are open. A **world** fixes for each letter whether it is true or false. Then the formula becomes a statement. For two letters there are four worlds, the four lines of the table. For *n* letters there are $2^n$. (Many books say *truth assignment* in place of "world".)
+A pattern such as "*a* and not *b*", with letters in place of statements, is called a **formula**. By itself it is neither true nor false, because the letters are open. A **world** fixes for each letter whether it is true or false. Then the formula becomes a statement. For two letters there are four worlds, the four lines of the table. For *n* letters there are $`2^n`$. (Many books say *truth assignment* in place of "world".)
 
 The formula (*a* ⇒ *b*) or (*b* ⇒ *a*) is true in *every* world. Try to make it false: then *a* ⇒ *b* must be false, so *a* is true and *b* is false. But then *b* ⇒ *a* is true. A formula that is true in every world is called a **tautology**. A formula that is true in at least one world is called **satisfiable**. For example, *a* and *b* is satisfiable, but *a* and not *a* is not.
 
-Two formulas are **equivalent** if they have the same value in every world. This is something a program can check: try all worlds. For 3 letters there are 8 of them. For 100 letters there are more than $10^{30}$, and this way of checking is hopeless. Whether there is a much better way is an open question to which a later part of the book is devoted.
+Two formulas are **equivalent** if they have the same value in every world. This is something a program can check: try all worlds. For 3 letters there are 8 of them. For 100 letters there are more than $`10^{30}`$, and this way of checking is hopeless. Whether there is a much better way is an open question to which a later part of the book is devoted.
 
 ### Check yourself
 
@@ -77,7 +77,7 @@ Two formulas are **equivalent** if they have the same value in every world. This
 
 1. Only where *a* and *b* are both false. So it is equivalent to "*a* or *b*".
 2. No. The first part is false, so the implication is true.
-3. $2^6$ = 64.
+3. $`2^6`$ = 64.
 
 </details>
 
@@ -86,9 +86,12 @@ Two formulas are **equivalent** if they have the same value in every world. This
 Many proofs begin with replacing a statement by an equivalent one that is easier to handle. Two such rules are used again and again.
 
 <div class="thm" id="thm-2-1" data-status="proved" data-uses="">
+
 **Theorem 2.1 (De Morgan's laws).** For all statements *a* and *b*: "not (*a* and *b*)" is equivalent to "(not *a*) or (not *b*)", and "not (*a* or *b*)" is equivalent to "(not *a*) and (not *b*)".
+
 </div>
 <div class="proof">
+
 *Idea.* Compare when each side is false or true.
 
 1. "not (*a* and *b*)" is false exactly if "*a* and *b*" is true, that is, if both *a* and *b* are true.
@@ -96,6 +99,7 @@ Many proofs begin with replacing a statement by an equivalent one that is easier
 3. By steps 1 and 2, the two statements are false in the same worlds. So they are true in the same worlds, too, and they are equivalent.
 4. "not (*a* or *b*)" is true exactly if "*a* or *b*" is false, that is, if both *a* and *b* are false.
 5. "(not *a*) and (not *b*)" is true exactly if both parts are true, that is, if both *a* and *b* are false. So these two are equivalent as well.
+
 </div>
 
 In words: to negate an *and*, negate the parts and write *or*, and the other way around. "The file is not both open and writable" means that it is not open *or* not writable. In C, `!(p != NULL && n > 0)` is the same as `p == NULL || n <= 0`.
@@ -112,14 +116,18 @@ From *a* ⇒ *b* you can make two other implications:
 They look similar, but one of them says the same as the original, and the other does not.
 
 <div class="thm" id="thm-2-2" data-status="proved" data-uses="">
+
 **Theorem 2.2 (contrapositive).** For all statements *a* and *b*, the implication *a* ⇒ *b* is equivalent to its contrapositive (not *b*) ⇒ (not *a*).
+
 </div>
 <div class="proof">
+
 *Idea.* An implication is false in one case only, so we compare these cases.
 
 1. *a* ⇒ *b* is false exactly if *a* is true and *b* is false.
 2. (not *b*) ⇒ (not *a*) is false exactly if "not *b*" is true and "not *a*" is false. That means that *b* is false and *a* is true.
 3. These are the same worlds. So both implications have the same value in every world.
+
 </div>
 
 The converse is a different statement. Here is an example with numbers.
@@ -223,15 +231,19 @@ Turn the quantifiers around, and you get: "for every string *w* there is a progr
 When is "every test passes" false? It is not necessary that all tests fail. One failure is enough.
 
 <div class="thm" id="thm-2-3" data-status="proved" data-uses="">
+
 **Theorem 2.3 (negation of quantifiers).** For every predicate *P* and every collection of values: "not (for every *x*, *P*(*x*))" is equivalent to "there is an *x* with not *P*(*x*)". And "not (there is an *x* with *P*(*x*))" is equivalent to "for every *x*, not *P*(*x*)".
+
 </div>
 <div class="proof">
+
 *Idea.* We only have to look at what the words mean.
 
 1. "For every *x*, *P*(*x*)" is true if *P*(*x*) is true for each value. So it is false exactly if there is at least one value *x* for which *P*(*x*) is false.
 2. That *P*(*x*) is false means that "not *P*(*x*)" is true for this *x*. So the negation says exactly: there is an *x* with not *P*(*x*). This is the first part.
 3. "There is an *x* with *P*(*x*)" is true if at least one value has a true *P*(*x*). So it is false exactly if no value has one, that is, if *P*(*x*) is false for each value.
 4. That says: for every *x*, not *P*(*x*). This is the second part.
+
 </div>
 
 So a negation moves through a row of quantifiers from left to right. It turns each ∀ into ∃ and each ∃ into ∀, and at the end it negates the predicate. An example with the definition above:
@@ -282,9 +294,12 @@ For the complement we must know what "everything" is. For languages over {0, 1},
 Two sets are equal if they have the same elements. So a proof of *A* = *B* shows for every *x*: *x* ∈ *A* if and only if *x* ∈ *B*. Here is an example.
 
 <div class="thm" id="thm-2-4" data-status="proved" data-uses="2.1">
+
 **Theorem 2.4 (De Morgan for sets).** For all sets *A* and *B* of elements of a set *U*, the complement of *A* ∪ *B* is the intersection of the complements of *A* and *B*. And the complement of *A* ∩ *B* is the union of their complements.
+
 </div>
 <div class="proof">
+
 *Idea.* Translate to logic, use Theorem 2.1, and translate back.
 
 1. Let *x* be any element of *U*. Then *x* is in the complement of *A* ∪ *B* exactly if not (*x* ∈ *A* or *x* ∈ *B*).
@@ -292,6 +307,7 @@ Two sets are equal if they have the same elements. So a proof of *A* = *B* shows
 3. That says that *x* is in the complement of *A* and in the complement of *B*, so *x* is in the intersection of the complements.
 4. Steps 1 to 3 hold for every *x* in *U*, so the two sets have the same elements. They are equal.
 5. The second part is the same with *and* in place of *or*: *x* is not in *A* ∩ *B* exactly if not (*x* ∈ *A* and *x* ∈ *B*), exactly if (not *x* ∈ *A*) or (not *x* ∈ *B*), exactly if *x* is in the union of the complements.
+
 </div>
 
 <figure>
@@ -324,14 +340,18 @@ We use whole numbers for the examples, because everybody knows them. An integer 
 Start with the assumption, use the definitions, and calculate until the claim appears.
 
 <div class="thm" id="thm-2-5" data-status="proved" data-uses="">
+
 **Lemma 2.5 (odd products).** If *m* and *n* are odd integers, then *m* × *n* is odd.
+
 </div>
 <div class="proof">
+
 *Idea.* Write both numbers in the form of the definition, and multiply.
 
 1. Since *m* and *n* are odd, there are integers *j* and *k* with *m* = 2*j* + 1 and *n* = 2*k* + 1.
 2. Then *m* × *n* = (2*j* + 1)(2*k* + 1) = 4*jk* + 2*j* + 2*k* + 1 = 2(2*jk* + *j* + *k*) + 1.
 3. The number 2*jk* + *j* + *k* is an integer. So *m* × *n* is of the form 2 × (integer) + 1, and by definition it is odd.
+
 </div>
 
 Two details in step 1 are important. The lemma says something about *all* odd numbers, so we may not choose *m* and *n*. We take arbitrary ones and use only that they are odd. And there are two letters, *j* and *k*, because the two numbers may be different.
@@ -341,15 +361,19 @@ Two details in step 1 are important. The lemma says something about *all* odd nu
 Sometimes the assumption gives you nothing to calculate with. Then try the contrapositive. By Theorem 2.2, it says the same.
 
 <div class="thm" id="thm-2-6" data-status="proved" data-uses="2.2 2.5">
-**Lemma 2.6 (even squares).** If *n* is an integer and $n^2$ is even, then *n* is even.
+
+**Lemma 2.6 (even squares).** If *n* is an integer and $`n^2`$ is even, then *n* is even.
+
 </div>
 <div class="proof">
-*Idea.* From "$n^2$ is even" it is hard to get to *n*, because we would have to take a root. The other direction is a multiplication.
 
-1. The contrapositive is: if *n* is not even, then $n^2$ is not even.
-2. An integer that is not even is odd. So we have to show: if *n* is odd, then $n^2$ is odd.
+*Idea.* From "$`n^2`$ is even" it is hard to get to *n*, because we would have to take a root. The other direction is a multiplication.
+
+1. The contrapositive is: if *n* is not even, then $`n^2`$ is not even.
+2. An integer that is not even is odd. So we have to show: if *n* is odd, then $`n^2`$ is odd.
 3. This is Lemma 2.5 with *m* = *n*.
 4. By Theorem 2.2, the original statement is true as well.
+
 </div>
 
 ### Proof by contradiction
@@ -357,17 +381,21 @@ Sometimes the assumption gives you nothing to calculate with. Then try the contr
 Assume that the claim is false. Show that then two things would be true that cannot both be true. So the assumption was wrong, and the claim holds. The proof of the halting theorem was of this kind. Here is another one: the diagonal of a square with side 1 has the length √2, and no fraction is equal to it.
 
 <div class="thm" id="thm-2-7" data-status="proved" data-uses="2.6">
-**Theorem 2.7 (√2 is irrational).** There are no integers *p* and *q*, with *q* not 0, for which $(p/q)^2$ is equal to 2.
+
+**Theorem 2.7 (√2 is irrational).** There are no integers *p* and *q*, with *q* not 0, for which $`(p/q)^2`$ is equal to 2.
+
 </div>
 <div class="proof">
+
 *Idea.* If there were such a fraction, we could take a shortened one. But then we could divide by 2 once more.
 
 1. Assume that there are such integers. As long as both are even, divide both by 2. The fraction *p*/*q* does not change, *q* does not become 0, and the process ends, because *q* gets closer to 0 each time. So we may assume that *p* and *q* are not both even.
-2. From $(p/q)^2 = 2$ we get $p^2 = 2q^2$. So $p^2$ is even.
+2. From $`(p/q)^2 = 2`$ we get $`p^2 = 2q^2`$. So $`p^2`$ is even.
 3. By Lemma 2.6, *p* is even. So *p* = 2*k* for an integer *k*.
-4. Then $4k^2 = 2q^2$, and so $q^2 = 2k^2$. So $q^2$ is even.
+4. Then $`4k^2 = 2q^2`$, and so $`q^2 = 2k^2`$. So $`q^2`$ is even.
 5. By Lemma 2.6, *q* is even.
 6. By steps 3 and 5, both are even. This contradicts step 1. So the assumption was wrong, and there are no such integers.
+
 </div>
 
 A real number that is not a fraction of integers is called **irrational**. No `double` can hold √2 exactly, because every finite `double` is a fraction.
@@ -383,15 +411,19 @@ Divide the situation into cases, and prove the claim in each. You must show that
 A claim of the form "there is an *x* with *P*(*x*)" is proved best by showing such an *x*. The proof is then a recipe. The next statement is about strings.
 
 <div class="thm" id="thm-2-8" data-status="proved" data-uses="">
+
 **Lemma 2.8 (a border).** Every string over {0, 1} that begins with 0 and ends with 1 contains the two symbols 01 next to each other.
+
 </div>
 <div class="proof">
+
 *Idea.* Go to the first 1, and look one place back.
 
 1. The string ends with 1, so it contains a 1. Take the *first* one, counted from the left.
 2. The string begins with 0. So the first 1 is not at the first place, and there is a symbol directly before it.
 3. This symbol is not a 1, because we took the first 1. So it is a 0.
 4. This 0 and the first 1 stand next to each other, and they are 01.
+
 </div>
 
 <figure>
@@ -406,17 +438,21 @@ The trick of step 1, to take the *first* or the *smallest* thing of a kind, is w
 The next proof puts several moves together. It is more than two thousand years old, from Euclid's *Elements*.
 
 <div class="thm" id="thm-2-9" data-status="proved" data-uses="">
+
 **Theorem 2.9 (primes never end).** For every finite list of prime numbers, there is a prime number that is not in the list. So there are infinitely many primes.
+
 </div>
 <div class="proof">
+
 *Idea.* Multiply the primes of the list and add 1. No prime of the list divides the result, but some prime does.
 
-1. Let the list be $p_1, \ldots, p_k$. Let *N* be their product plus 1. (If the list is empty, let the product be 1.) Then *N* ≥ 2.
+1. Let the list be $`p_1, \ldots, p_k`$. Let *N* be their product plus 1. (If the list is empty, let the product be 1.) Then *N* ≥ 2.
 2. *N* has a divisor larger than 1, for example *N* itself. Let *d* be the *smallest* divisor of *N* that is larger than 1.
 3. *d* is a prime number. Otherwise *d* had a divisor *e* with 1 < *e* < *d*. Then *e* would also divide *N*, and *d* would not be the smallest.
-4. *d* is not in the list. If *d* were one of the $p_i$, then *N* − 1, the product, would be a multiple of *d*. Then *N* would have the remainder 1 when divided by *d*, but *d* divides *N* without a remainder. This is a contradiction.
+4. *d* is not in the list. If *d* were one of the $`p_i`$, then *N* − 1, the product, would be a multiple of *d*. Then *N* would have the remainder 1 when divided by *d*, but *d* divides *N* without a remainder. This is a contradiction.
 5. So *d* is a prime that is not in the list.
 6. If there were only finitely many primes, we could put all of them on a list. By step 5, one would be missing. So there are infinitely many.
+
 </div>
 
 <figure>
@@ -440,13 +476,13 @@ The next proof puts several moves together. It is more than two thousand years o
 ### Check yourself
 
 1. Prove: the sum of two odd numbers is even.
-2. Prove: if $n^2$ + 5 is odd, then *n* is even.
+2. Prove: if $`n^2`$ + 5 is odd, then *n* is even.
 3. In the proof of Theorem 2.7, where do we use that *p* and *q* are not both even?
 
 <details><summary>Answers</summary>
 
 1. Let the numbers be 2*j* + 1 and 2*k* + 1 with integers *j* and *k*. The sum is 2*j* + 2*k* + 2 = 2(*j* + *k* + 1), which is even.
-2. The contrapositive: if *n* is odd, then $n^2$ + 5 is even. By Lemma 2.5, $n^2$ is odd. 5 is odd. By question 1, the sum is even.
+2. The contrapositive: if *n* is odd, then $`n^2`$ + 5 is even. By Lemma 2.5, $`n^2`$ is odd. 5 is odd. By question 1, the sum is even.
 3. In step 6, for the contradiction. Without it, steps 2 to 5 would only show that both numbers are even, and that alone is not impossible.
 
 </details>
@@ -459,7 +495,7 @@ A false proof usually looks good. Its errors come from a small number of familie
 
 | error | example | why it is wrong |
 |---|---|---|
-| examples as a proof | "$2^{2^n}+1$ is prime for *n* = 0, 1, 2, 3, 4 (3, 5, 17, 257, 65537), so it is always prime." Fermat believed this. | For *n* = 5 it is 4,294,967,297 = 641 × 6,700,417, as Euler found. |
+| examples as a proof | "$`2^{2^n}+1`$ is prime for *n* = 0, 1, 2, 3, 4 (3, 5, 17, 257, 65537), so it is always prime." Fermat believed this. | For *n* = 5 it is 4,294,967,297 = 641 × 6,700,417, as Euler found. |
 | using the converse | "Correct programs pass the tests. Mine passes. So it is correct." | The implication goes in the other direction. |
 | assuming the claim | "Suppose the claim holds. Then 1 = 1, which is true. So the claim holds." | From a false statement one can get true ones: −1 = 1, squared, gives 1 = 1. |
 | exchanged quantifiers | "Every program that halts needs some number of steps. So there is a number of steps that is enough for all." | The number may depend on the program. |
@@ -481,7 +517,7 @@ Every proof of a false claim contains an error. But a proof of a *true* claim ca
 
 ### Check yourself
 
-1. Find the error: "Let *x* = 1. Then $x^2 = x$. So $x^2 - 1 = x - 1$, that is, (*x* + 1)(*x* − 1) = *x* − 1. So *x* + 1 = 1 and *x* = 0."
+1. Find the error: "Let *x* = 1. Then $`x^2 = x`$. So $`x^2 - 1 = x - 1`$, that is, (*x* + 1)(*x* − 1) = *x* − 1. So *x* + 1 = 1 and *x* = 0."
 2. Someone proves "for every *n*, *P*(*n*)" and begins: "Let *n* be a number, for example 6." What is wrong?
 
 <details><summary>Answers</summary>
@@ -534,9 +570,12 @@ accepted: line 7 follows from the 3 given lines
 The checker does not understand servers. It does not even know what "true" means. For each line it compares the shape of some formulas. Why can we trust the last line?
 
 <div class="thm" id="thm-2-10" data-status="proved" data-uses="2.1">
+
 **Theorem 2.10 (the checker is sound).** Suppose a list of formulas in which each line is either given or made from *earlier* lines by a rule of Table 2.5. Then in every world in which all given lines are true, every line is true.
+
 </div>
 <div class="proof">
+
 *Idea.* Look at the first false line. It cannot be given, and it cannot come from a rule.
 
 1. Each rule of Table 2.5 is truth-preserving. The last column of the table gives the reason. For `dm`, it is Theorem 2.1. The formulas *p*, *q*, and *r* may be long, but only their truth values matter.
@@ -545,6 +584,7 @@ The checker does not understand servers. It does not even know what "true" means
 4. So line *n* was made by a rule from one or two earlier lines. These come before the first false line, so they are true.
 5. The rule is truth-preserving, by step 1. So line *n* is true. This contradicts step 2.
 6. So no line is false in this world. Since the world was arbitrary among those in which the given lines are true, the statement holds.
+
 </div>
 
 <figure>
@@ -556,7 +596,7 @@ A system of rules with the property of Theorem 2.10 is called **sound**: it prov
 
 ### Checking and finding
 
-Notice the difference between two tasks. To *check* a proof, the program goes through the list once. That is fast. To *find* a proof is another matter. For formulas with *n* letters, we could try all $2^n$ worlds to see whether something follows. For 7 lines and 3 letters, both are easy. For thousands of letters, checking stays easy, and trying all worlds becomes impossible.
+Notice the difference between two tasks. To *check* a proof, the program goes through the list once. That is fast. To *find* a proof is another matter. For formulas with *n* letters, we could try all $`2^n`$ worlds to see whether something follows. For 7 lines and 3 letters, both are easy. For thousands of letters, checking stays easy, and trying all worlds becomes impossible.
 
 This difference between checking and finding is one of the great themes of this book. It will come back under the name P and NP.
 
@@ -705,7 +745,7 @@ The predictions are 16, 3, 5, 1, and 0. For the third one: (*a* > *b*) > *c* is 
 | 9 | 0 | correct |
 | 10 | 2 | one letter for two things. Counterexample: 2 + 4 = 6 |
 
-(a) Claim 8 is true. A correct proof reads the lines in the opposite order: begin with $(a-b)^2 \ge 0$, which is always true, add 2*ab* on both sides, and divide by *ab*, which is allowed because *ab* is positive. All the other claims with a wrong proof are false. (b) For three letters, there is no need. But `follows` tries $2^n$ worlds for *n* letters, and a proof can be checked in one pass. A proof also shows a person *why* something is true. (c) For formulas with the letters *a* to *f*, it is sound, by the definition of "follows", and complete for the same reason: everything that follows is accepted. With other letters, our `follows` would be wrong, because it never tries worlds in which *g* is true. The price is time: for *n* letters, one needs $2^n$ worlds.
+(a) Claim 8 is true. A correct proof reads the lines in the opposite order: begin with $`(a-b)^2 \ge 0`$, which is always true, add 2*ab* on both sides, and divide by *ab*, which is allowed because *ab* is positive. All the other claims with a wrong proof are false. (b) For three letters, there is no need. But `follows` tries $`2^n`$ worlds for *n* letters, and a proof can be checked in one pass. A proof also shows a person *why* something is true. (c) For formulas with the letters *a* to *f*, it is sound, by the definition of "follows", and complete for the same reason: everything that follows is accepted. With other letters, our `follows` would be wrong, because it never tries worlds in which *g* is true. The price is time: for *n* letters, one needs $`2^n`$ worlds.
 
 </details>
 
@@ -727,7 +767,7 @@ Allow 75 minutes, on paper.
 
 7. Find the first wrong step, and give a counterexample to the claim. *Claim: if a program halts on every input, then there is a number N such that it halts on every input after at most N steps.* (1) Let *M* be a program that halts on every input. (2) So for every input *x* there is a number *N* such that *M* halts on *x* after at most *N* steps. (3) So there is a number *N* such that for every input *x*, *M* halts on *x* after at most *N* steps.
 
-8. Prove that there are no positive integers *p* and *q* with $2^p = 3^q$. The *logarithm of 3 to the base 2* is the number *y* with $2^y = 3$, about 1.585. Conclude that it is not a fraction of integers.
+8. Prove that there are no positive integers *p* and *q* with $`2^p = 3^q`$. The *logarithm of 3 to the base 2* is the number *y* with $`2^y = 3`$, about 1.585. Conclude that it is not a fraction of integers.
 
 9. Prove or give a counterexample, for arbitrary predicates *P* and *Q*: (a) If (for every *x*, *P*(*x*)) or (for every *x*, *Q*(*x*)), then for every *x*, *P*(*x*) or *Q*(*x*). (b) The converse of (a). (c) If there is an *x* with *P*(*x*) and there is an *x* with *Q*(*x*), then there is an *x* with *P*(*x*) and *Q*(*x*).
 
@@ -735,7 +775,7 @@ Allow 75 minutes, on paper.
 
 11. Prove: for every positive integer *n*, there are *n* consecutive integers none of which is prime. Use a construction. *Hint:* 4! = 1 × 2 × 3 × 4 = 24, and look at 26, 27, 28.
 
-12. Prove that there are irrational numbers *x* and *y* such that $x^y$ is an integer. *Hint:* let *x* = √3, and let *y* be the logarithm of 4 to the base 3, that is, the number with $3^y = 4$. You must show that both are irrational.
+12. Prove that there are irrational numbers *x* and *y* such that $`x^y`$ is an integer. *Hint:* let *x* = √3, and let *y* be the logarithm of 4 to the base 3, that is, the number with $`3^y = 4`$. You must show that both are irrational.
 
 <details><summary>Answers</summary>
 
@@ -753,7 +793,7 @@ Allow 75 minutes, on paper.
 
 7. Step 3. It exchanges the quantifiers: in step 2, *N* may depend on *x*. Counterexample: a program that reads its input to the end and then halts. It halts on every input, but for each *N* there is an input with more than *N* symbols, and there it needs more than *N* steps. (We assume that it reads one symbol per step.)
 
-8. Suppose there are such *p* and *q*. *p* ≥ 1, so $2^p$ is even. $3^q$ is a product of *q* threes, with *q* ≥ 1. We multiply them one after the other: 3 is odd, and by Lemma 2.5 each further product is odd. So $3^q$ is odd. A number cannot be both, a contradiction. Now suppose that the logarithm is a fraction *p*/*q*. It is positive, because $2^0 = 1 < 3$, so we may take *p* and *q* positive. Then $2^{p/q} = 3$, and so $2^p = 3^q$, which is impossible.
+8. Suppose there are such *p* and *q*. *p* ≥ 1, so $`2^p`$ is even. $`3^q`$ is a product of *q* threes, with *q* ≥ 1. We multiply them one after the other: 3 is odd, and by Lemma 2.5 each further product is odd. So $`3^q`$ is odd. A number cannot be both, a contradiction. Now suppose that the logarithm is a fraction *p*/*q*. It is positive, because $`2^0 = 1 \lt 3`$, so we may take *p* and *q* positive. Then $`2^{p/q} = 3`$, and so $`2^p = 3^q`$, which is impossible.
 
 9. (a) True. Suppose the first part holds, say *P*(*x*) for every *x*. Then for every *x*, the statement "*P*(*x*) or *Q*(*x*)" is true. The other case is the same with *Q*. (b) False. For the integers, let *P*(*x*) be "*x* is even" and *Q*(*x*) "*x* is odd". Every integer is even or odd, but not every integer is even, and not every integer is odd. (c) False, with the same example. There is an even number, and there is an odd number, but no number is both.
 
@@ -761,7 +801,7 @@ Allow 75 minutes, on paper.
 
 11. Let *m* = (*n* + 1)!, the product of all integers from 1 to *n* + 1. Look at the *n* numbers *m* + 2, *m* + 3, ..., *m* + (*n* + 1). Let *m* + *k* be one of them, with 2 ≤ *k* ≤ *n* + 1. Then *k* is one of the factors of *m*, so *k* divides *m*, and *k* divides *m* + *k*. Also 1 < *k* < *m* + *k*. So *m* + *k* has a divisor that is neither 1 nor the number itself, and it is not prime. For *n* = 3, this gives 26, 27, and 28.
 
-12. $x^y = (3^{1/2})^y = (3^y)^{1/2} = 4^{1/2} = 2$, an integer. *y is irrational:* suppose *y* = *p*/*q* with integers. *y* is positive, because $3^0 = 1 < 4$, so we may take *p* and *q* positive. Then $3^p = 4^q$. The left side is odd, as in question 8, and the right side is even, a contradiction. *x is irrational:* suppose $(p/q)^2 = 3$ with integers, not both divisible by 3 (divide by 3 as long as both are). Then $p^2 = 3q^2$. If *p* were not divisible by 3, then $p^2$ would have the remainder 1 when divided by 3 (proof 9 of the lab), but it is divisible by 3. So *p* = 3*k*. Then $9k^2 = 3q^2$, so $q^2 = 3k^2$, and in the same way *q* is divisible by 3. This is a contradiction.
+12. $`x^y = (3^{1/2})^y = (3^y)^{1/2} = 4^{1/2} = 2`$, an integer. *y is irrational:* suppose *y* = *p*/*q* with integers. *y* is positive, because $`3^0 = 1 \lt 4`$, so we may take *p* and *q* positive. Then $`3^p = 4^q`$. The left side is odd, as in question 8, and the right side is even, a contradiction. *x is irrational:* suppose $`(p/q)^2 = 3`$ with integers, not both divisible by 3 (divide by 3 as long as both are). Then $`p^2 = 3q^2`$. If *p* were not divisible by 3, then $`p^2`$ would have the remainder 1 when divided by 3 (proof 9 of the lab), but it is divisible by 3. So *p* = 3*k*. Then $`9k^2 = 3q^2`$, so $`q^2 = 3k^2`$, and in the same way *q* is divisible by 3. This is a contradiction.
 
 If you missed question 1, reread Section 2.1. For 2, 4, 7, and 9, reread 2.3; for 3, 2.2; for 5, 2.4; for 6, 8, 11, and 12, 2.5; and for 10, 2.7.
 

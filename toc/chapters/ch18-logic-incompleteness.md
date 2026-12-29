@@ -24,16 +24,19 @@ Take the sentence "for every task there is a machine that can run it". And now t
 ∀*x* ∃*y* *R*(*x*, *y*)  and  ∃*y* ∀*x* *R*(*x*, *y*).
 
 <div class="thm" id="thm-18-1" data-status="definition" data-uses="">
+
 **Definition 18.1 (formula).** A **term** is a variable, or a name for a fixed thing such as *c*, or a function name with terms, such as *f*(*x*, *c*). An **atomic formula** is a relation name with terms, such as *R*(*x*, *f*(*c*)). **Formulas** are atomic formulas, and everything that one builds from formulas *A* and *B* with
 
 ¬*A* (not), *A* ∧ *B* (and), *A* ∨ *B* (or), *A* → *B* (if *A*, then *B*), ∀*x* *A* (for every *x*), ∃*x* *A* (there is an *x*).
 
 A variable *x* in *A* is **bound** if it belongs to a ∀*x* or ∃*x* around it. Otherwise it is **free**. A formula or term without free variables is **closed**. We write *A*[*x* := *t*] for *A* with the term *t* in the place of the free *x*. (Here *t* is always closed.)
+
 </div>
 
 A formula has no meaning until we say what the names stand for.
 
 <div class="thm" id="thm-18-2" data-status="definition" data-uses="18.1">
+
 **Definition 18.2 (world, truth).** A **world** consists of a set that is not empty (its **elements**), an element for each name, a function on the elements for each function name, and for each relation name a table that says for which elements it is true. In a world, each closed term has an element as its **value**, and each closed formula is true or false:
 
 - An atomic formula is true if the table says so for the values of its terms.
@@ -41,6 +44,7 @@ A formula has no meaning until we say what the names stand for.
 - ∀*x* *A* is true if *A* is true for every element in the place of *x*. ∃*x* *A* is true if *A* is true for at least one element in the place of *x*.
 
 A closed formula is **valid** if it is true in every world. A formula *F* **follows** from the formulas in a list *T* if *F* is true in every world in which all formulas of *T* are true.
+
 </div>
 
 Logicians say *structure* or *model* for what we call a world. The language is named **first-order logic**. "First-order" means: the quantifiers speak about elements, not about sets of elements.
@@ -69,6 +73,7 @@ In Chapter 2, one could test a formula in all worlds, because there were only fi
 To keep the rules few, we first bring each formula into a **simple form**: the sign ¬ stands only directly before atomic formulas, and there is no →. This is always possible, with laws from Chapter 2. We replace *A* → *B* by ¬*A* ∨ *B*, and we move each ¬ to the inside: ¬(*A* ∧ *B*) becomes ¬*A* ∨ ¬*B*, ¬∀*x* *A* becomes ∃*x* ¬*A*, ¬¬*A* becomes *A*, and so on (Theorems 2.1 and 2.3). The new formula is true in the same worlds. From now on, if *A* is in simple form, then ¬*A* means the simple form of its negation.
 
 <div class="thm" id="thm-18-3" data-status="definition" data-uses="2.1 2.3 18.1">
+
 **Definition 18.3 (goal, proof).** A **goal** is a finite list of closed formulas in simple form. We read it as "at least one of these formulas is true". A **proof** of a goal is a finite tree that one builds with five rules. Γ stands for the other formulas of the goal.
 
 1. **close**: a goal that contains *A* and ¬*A* for an atomic formula *A* is proved.
@@ -78,6 +83,7 @@ To keep the rules few, we first bring each formula into a **simple form**: the s
 5. **term**: for Γ, ∃*x* *A*, prove Γ, ∃*x* *A*, *A*[*x* := *t*], for some closed term *t*.
 
 A proof of a formula *F* is a proof of the goal that contains only its simple form.
+
 </div>
 
 These are the steps that people use. To prove "for every *x*", we say "let *c* be any element". We know nothing else about it, so the name must be new. To prove "there is an *x*", we show one. In rule 5, the formula with ∃ stays in the list, because we may need a second example.
@@ -90,9 +96,12 @@ These are the steps that people use. To prove "for every *x*", we say "let *c* b
 In rule 4, the word "new" is important. Without it, one could go from the goal ∀*x* *P*(*x*), ¬*P*(*a*) to *P*(*a*), ¬*P*(*a*), and this would be proved. But the first goal is false in a world in which *P* is true only for *a*.
 
 <div class="thm" id="thm-18-4" data-status="proved" data-uses="18.2 18.3">
+
 **Theorem 18.4 (the rules are sound).** If a goal has a proof, then in every world, at least one of its formulas is true. In particular, a formula with a proof is valid.
+
 </div>
 <div class="proof">
+
 *Idea.* Go through the tree from the ends to the root. We use induction on the number of steps in the proof.
 
 1. *close.* In every world, *A* or ¬*A* is true.
@@ -100,31 +109,36 @@ In rule 4, the word "new" is important. Without it, one could go from the goal �
 3. *and.* Suppose that in some world, all formulas in Γ are false. Then *A* is true (first new goal), and *B* is true (second one). So *A* ∧ *B* is true.
 4. *name.* Suppose that in some world, all formulas in Γ are false. Let *e* be any element. Change the world so that the name *c* stands for *e*. Because *c* does not appear in Γ, all formulas in Γ are still false. The new goal has a proof, so by induction, one of its formulas is true in the changed world, and this must be *A*[*x* := *c*]. So *A* is true for *e*. Since *c* does not appear in *A* either, *A* means the same in both worlds, so it is true for *e* in the old one, too. And *e* was arbitrary. So ∀*x* *A* is true.
 5. *term.* If *A*[*x* := *t*] is true in a world, then *A* is true for the value of *t*, so ∃*x* *A* is true.
+
 </div>
 
 Now the opposite direction. It is much more surprising: these five rules miss *nothing*. Kurt Gödel proved this in 1929 for another system of rules [1].
 
 <div class="thm" id="thm-18-5" data-status="proved" data-uses="18.2 18.3 18.4">
-**Theorem 18.5 (completeness; Gödel, 1930 [1]).** Let $A_1, A_2, \ldots$ be a finite or infinite list of closed formulas (the *axioms*), and *F* a closed formula. If *F* follows from the axioms, then there is a number *n* such that the goal ¬$A_1$, ..., ¬$A_n$, *F* has a proof.
+
+**Theorem 18.5 (completeness; Gödel, 1930 [1]).** Let $`A_1, A_2, \ldots`$ be a finite or infinite list of closed formulas (the *axioms*), and *F* a closed formula. If *F* follows from the axioms, then there is a number *n* such that the goal ¬$`A_1`$, ..., ¬$`A_n`$, *F* has a proof.
 
 In particular (without axioms), every valid formula has a proof.
+
 </div>
 <div class="proof">
+
 *Idea.* Search in a systematic way. If the search never succeeds, then it has built a world in which the axioms are true and *F* is false.
 
 1. *The search.* All formulas are in simple form. Begin with the goal *F*, and work in rounds. In round *m*:
-    - Add ¬$A_m$ to the goal, if there is an *m*-th axiom.
+    - Add ¬$`A_m`$ to the goal, if there is an *m*-th axiom.
     - Use *close*, *or*, *and*, and *name* as long as possible. This ends, because each time, a formula is replaced by shorter ones. After the rule *and*, the search goes on in each of the two new goals. For *name*, choose names that appear nowhere else, not in any axiom either. (If the axioms use up all names, add new ones to the language.)
     - Look at the goal as it is now. For each formula ∃*x* *A* in it, and each closed term *t* that has appeared so far on the way to this goal (also inside other terms), use *term*, if this was not done before. If no term has appeared at all, take one new name. (Terms and formulas that appear during this step wait for the next round. So each round ends.)
-2. *If the search ends with all branches closed*, then only finitely many axioms were used, say up to $A_n$. Put ¬$A_1$, ..., ¬$A_n$ into the goal from the beginning. The same steps give a proof. (Additional formulas do no harm: the new names do not appear in them.)
+2. *If the search ends with all branches closed*, then only finitely many axioms were used, say up to $`A_n`$. Put ¬$`A_1`$, ..., ¬$`A_n`$ into the goal from the beginning. The same steps give a proof. (Additional formulas do no harm: the new names do not appear in them.)
 3. *Otherwise*, call a goal *hopeless* if the search below it never ends with all branches closed. The first goal is hopeless. If a goal is hopeless, then after each rule, one of the new goals is hopeless, too. (If the search below each of them ended with all branches closed, so would the search below the old goal.) So we can follow hopeless goals from the first one on, without end, or until nothing is left to do. Let *H* be the set of all formulas that appear on this way. Then:
     - *H* does not contain both *A* and ¬*A* for an atomic *A*. For no rule removes such formulas from a goal. So at some time, both would be there, and *close* could be used.
     - If *A* ∨ *B* is in *H*, so are *A* and *B*. If *A* ∧ *B* is in *H*, so is *A* or *B*.
     - If ∀*x* *A* is in *H*, so is *A*[*x* := *c*] for some name *c*.
     - If ∃*x* *A* is in *H*, so is *A*[*x* := *t*] for *every* closed term *t* that appears in *H*. For formulas with ∃ never leave the goal, and at the latest in the round after both have appeared, the rule is used.
-4. *The world.* Its elements are the closed terms that appear in *H*, also inside other terms. There is at least one. (The only exception: all relation names in *H* have no terms, and there is no ∃. Then take any one element. Nothing in *H* depends on it.) Each name stands for itself. The value of *f* for the elements $t_1, \ldots, t_k$ is the term *f*($t_1, \ldots, t_k$) if it appears in *H*, and otherwise any fixed element. (Names that do not appear in *H* also stand for a fixed element.) So each term in *H* has itself as its value. And we say: an atomic formula *A* with elements as its terms is true if and only if ¬*A* is in *H*.
+4. *The world.* Its elements are the closed terms that appear in *H*, also inside other terms. There is at least one. (The only exception: all relation names in *H* have no terms, and there is no ∃. Then take any one element. Nothing in *H* depends on it.) Each name stands for itself. The value of *f* for the elements $`t_1, \ldots, t_k`$ is the term *f*($`t_1, \ldots, t_k`$) if it appears in *H*, and otherwise any fixed element. (Names that do not appear in *H* also stand for a fixed element.) So each term in *H* has itself as its value. And we say: an atomic formula *A* with elements as its terms is true if and only if ¬*A* is in *H*.
 5. *Every formula in H is false in this world.* We use induction on the number of signs ∧, ∨, ∀, ∃. If ¬*A* is in *H*, then *A* is true, so ¬*A* is false. If the atomic formula *A* is in *H*, then ¬*A* is not (step 3), so *A* is false. For *A* ∨ *B*, both parts are in *H* and so false. For *A* ∧ *B*, one part is. For ∀*x* *A*, *A*[*x* := *c*] is false. For ∃*x* *A*: each element is a term *t* that appears in *H*, and *A*[*x* := *t*] is in *H* and so false. So *A* is false for every element.
-6. *F* is in *H*, so it is false. Each ¬$A_i$ is in *H*, so each axiom is true. So *F* does not follow from the axioms.
+6. *F* is in *H*, so it is false. Each ¬$`A_i`$ is in *H*, so each axiom is true. So *F* does not follow from the axioms.
+
 </div>
 
 <figure>
@@ -139,15 +153,19 @@ So the search is useful in both cases: it finds a proof, or it describes a count
 **Two consequences.** First, a chain that you will use without noticing: if a statement follows from infinitely many axioms, then already from finitely many of them. (This is named *compactness*.) Second, validity can be recognized:
 
 <div class="thm" id="thm-18-6" data-status="proved" data-uses="13.5 13.8 18.4 18.5">
+
 **Theorem 18.6 (following is recognizable).** The set of all valid formulas is recognizable. More generally: if a program can list the axioms in *T*, then the set of all closed formulas that follow from *T* is recognizable.
+
 </div>
 <div class="proof">
+
 *Idea.* Proofs are finite texts, and a program can check them.
 
-1. For a closed formula *F*, a program goes through all pairs (*n*, *text*), one after the other. It lists the first *n* axioms (if the list has so many) and checks whether the text is a proof of the goal ¬$A_1$, ..., ¬$A_n$, *F*. If yes, it accepts.
-2. If it accepts, *F* follows from *T*, by Theorem 18.4: in a world in which the axioms are true, all ¬$A_i$ are false, so *F* is true.
+1. For a closed formula *F*, a program goes through all pairs (*n*, *text*), one after the other. It lists the first *n* axioms (if the list has so many) and checks whether the text is a proof of the goal ¬$`A_1`$, ..., ¬$`A_n`$, *F*. If yes, it accepts.
+2. If it accepts, *F* follows from *T*, by Theorem 18.4: in a world in which the axioms are true, all ¬$`A_i`$ are false, so *F* is true.
 3. If *F* follows from *T*, it accepts at some time, by Theorem 18.5.
 4. One detail: to list the first *n* axioms may take forever, if the list is shorter. So the program works on all pairs at the same time, as in Theorem 13.8.
+
 </div>
 
 ### Check yourself
@@ -167,9 +185,12 @@ So the search is useful in both cases: it finds a proof, or it describes a count
 In 1928, David Hilbert and Wilhelm Ackermann called this the main problem of mathematical logic: find a method that decides for each formula whether it is valid. In German, it is the *Entscheidungsproblem*, the "decision problem". It is the question for which Alan Turing invented his machines. Alonzo Church and he answered it independently in 1936 [2, 3].
 
 <div class="thm" id="thm-18-7" data-status="proved" data-uses="14.2 15.1 15.2 18.2">
+
 **Theorem 18.7 (Church, Turing).** The set of all valid formulas is undecidable.
+
 </div>
 <div class="proof">
+
 *Idea.* Write the steps of a system of rules (Chapter 15) as formulas.
 
 1. We give a reduction from this question, which is undecidable by Theorem 15.2: given a system of rules and two words *v* and *w*, can *v* be turned into *w*?
@@ -181,6 +202,7 @@ In 1928, David Hilbert and Wilhelm Ackermann called this the main problem of mat
 4. Let *F* be the formula "(all axioms, connected with ∧) → *T*(*v*(*e*), *w*(*e*))". A program can write it. We show: *F* is valid if and only if *v* can be turned into *w*.
 5. *If v can be turned into w.* Take a world in which the axioms are true. One step of the system turns *slt* into *srt*, for some words *s* and *t*. By the first axiom with *z* = *t*(*e*), *T* is true for *l*(*t*(*e*)) and *r*(*t*(*e*)). By the second one, used for each letter of *s*, it is true for *slt* and *srt*. The last two axioms connect several steps, or no step. So *T*(*v*(*e*), *w*(*e*)) is true, and *F* is true in every world.
 6. *If F is valid.* Look at one special world: its elements are all words, *e* is the empty word, the function *a* puts the letter *a* in front of a word, and *T*(*s*, *t*) is true if and only if the word *s* can be turned into the word *t*. All axioms are true there. Since *F* is true, *T*(*v*(*e*), *w*(*e*)) is true. So *v* can be turned into *w*.
+
 </div>
 
 <figure>
@@ -207,7 +229,9 @@ So the valid formulas are like the programs that stop: one can recognize them, b
 So far, we asked about all worlds. Now we fix one world: the numbers 0, 1, 2, ... with + and ×, and with = and <.
 
 <div class="thm" id="thm-18-8" data-status="definition" data-uses="18.2">
+
 **Definition 18.8 (arithmetic).** A **formula about numbers** uses the names 0 and 1, the functions + and ×, and the relations = and <. Its elements are the whole numbers 0, 1, 2, ..., and all names have their usual meaning. (Other numbers and signs are short forms: 3 is 1 + 1 + 1, *x* ≤ *y* is *x* < *y* + 1.) Let TRUE be the set of all closed formulas about numbers that are true.
+
 </div>
 
 One can say a lot in this language. "*p* is a prime number" is
@@ -222,20 +246,24 @@ Goldbach's conjecture (Section 17.3) is one line. So it would be nice to have a 
 </figure>
 
 <div class="thm" id="thm-18-9" data-status="proved" data-uses="4.6 4.7 5.3 18.8">
+
 **Theorem 18.9 (addition is decidable; Presburger).** There is a program that decides for each closed formula about numbers without × whether it is true.
+
 </div>
 <div class="proof">
+
 *Idea.* For each part of the formula, build an automaton that accepts exactly the numbers for which this part is true.
 
-1. *Numbers as words.* Let $x_1, \ldots, x_k$ be all variables of the formula. (We give different names to variables of different quantifiers.) A letter is a column of *k* bits. A word is a list of columns. Row *i* is the number $x_i$ in binary, with the last digit first. Zeros at the end of a row do not change the number. We say that an automaton *fits* a formula *A* if it accepts a word if and only if *A* is true for the numbers in the rows. So additional zero columns at the end never change its answer.
-2. *Atomic formulas.* Bring all variables to the left side. Then we have $a_1x_1 + \ldots + a_kx_k = c$ or $\le c$, where the $a_i$ and *c* are whole numbers, perhaps negative. (*s* < *t* is *s* + 1 ≤ *t*.) The state of the automaton is a whole number *s*: "the rest must be = *s*", or "≤ *s*". It begins with *c*.
-3. Suppose that it reads the column $b_1, \ldots, b_k$. Let $s' = s - (a_1b_1 + \ldots + a_kb_k)$. Since $x_i = b_i + 2x_i'$, where $x_i'$ is the number in the remaining digits, the condition becomes $a_1x_1' + \ldots + a_kx_k' = s'/2$, or $\le s'/2$. For =, go to the state *s*′/2 if *s*′ is even. If *s*′ is odd, go to a dead state that never accepts. For ≤, go to ⌊*s*′/2⌋.
-4. If nothing remains, all $x_i'$ are 0. So the state *s* accepts if *s* = 0, or if 0 ≤ *s*.
-5. There are only finitely many states. Let *m* be the largest one of |*c*| and $|a_1| + \ldots + |a_k|$. If |*s*| ≤ *m*, then |*s*′| ≤ 2*m*, so the new state is again between −*m* and *m*.
+1. *Numbers as words.* Let $`x_1, \ldots, x_k`$ be all variables of the formula. (We give different names to variables of different quantifiers.) A letter is a column of *k* bits. A word is a list of columns. Row *i* is the number $`x_i`$ in binary, with the last digit first. Zeros at the end of a row do not change the number. We say that an automaton *fits* a formula *A* if it accepts a word if and only if *A* is true for the numbers in the rows. So additional zero columns at the end never change its answer.
+2. *Atomic formulas.* Bring all variables to the left side. Then we have $`a_1x_1 + \ldots + a_kx_k = c`$ or $`\le c`$, where the $`a_i`$ and *c* are whole numbers, perhaps negative. (*s* < *t* is *s* + 1 ≤ *t*.) The state of the automaton is a whole number *s*: "the rest must be = *s*", or "≤ *s*". It begins with *c*.
+3. Suppose that it reads the column $`b_1, \ldots, b_k`$. Let $`s' = s - (a_1b_1 + \ldots + a_kb_k)`$. Since $`x_i = b_i + 2x_i'`$, where $`x_i'`$ is the number in the remaining digits, the condition becomes $`a_1x_1' + \ldots + a_kx_k' = s'/2`$, or $`\le s'/2`$. For =, go to the state *s*′/2 if *s*′ is even. If *s*′ is odd, go to a dead state that never accepts. For ≤, go to ⌊*s*′/2⌋.
+4. If nothing remains, all $`x_i'`$ are 0. So the state *s* accepts if *s* = 0, or if 0 ≤ *s*.
+5. There are only finitely many states. Let *m* be the largest one of |*c*| and $`|a_1| + \ldots + |a_k|`$. If |*s*| ≤ *m*, then |*s*′| ≤ 2*m*, so the new state is again between −*m* and *m*.
 6. *¬, ∧, ∨, →.* Exchange accepting and other states (Theorem 4.6), or use the product construction (Theorem 4.7).
-7. *∃$x_i$ A.* Take the automaton that fits *A*, and erase row *i* from all letters. Now one letter can lead to several states: we have an NFA that guesses the digits of $x_i$. But the number $x_i$ may have more digits than all other numbers. So we also make each state accepting from which one can come to an accepting state by columns in which all rows except row *i* are 0. Then the subset construction (Theorem 5.3) gives a DFA. (Put row *i* back into the letters. The automaton ignores it. So all automata have the same letters, and step 6 always works.) It accepts the word if and only if there is a number $x_i$ for which *A* is true.
-8. *∀$x_i$ A* is ¬∃$x_i$ ¬*A*.
+7. *∃$`x_i`$ A.* Take the automaton that fits *A*, and erase row *i* from all letters. Now one letter can lead to several states: we have an NFA that guesses the digits of $`x_i`$. But the number $`x_i`$ may have more digits than all other numbers. So we also make each state accepting from which one can come to an accepting state by columns in which all rows except row *i* are 0. Then the subset construction (Theorem 5.3) gives a DFA. (Put row *i* back into the letters. The automaton ignores it. So all automata have the same letters, and step 6 always works.) It accepts the word if and only if there is a number $`x_i`$ for which *A* is true.
+8. *∀$`x_i`$ A* is ¬∃$`x_i`$ ¬*A*.
 9. The closed formula has an automaton, too. Its answer does not depend on any row. So look only whether the start state accepts: this is the answer for the empty word, where all rows are 0.
+
 </div>
 
 <figure>
@@ -256,7 +284,7 @@ This speaks about infinitely many *n*. The program from the lab proves it in a m
 <figcaption><b>Figure 18.7</b> The number of states on the way to the whole formula, after removing unnecessary states. In between, the automata grow. At the end, one state is left.</figcaption>
 </figure>
 
-**The price.** The subset construction can make an automaton exponentially larger. With many quantifiers, one might fear a tower of powers. It is not that bad: with some care, the automata have at most about $2^{2^{2^{n}}}$ states for a formula with *n* signs (with a constant factor at the *n*) [5]. But it cannot be good: Michael Fischer and Michael Rabin showed in 1974 that every method needs at least about $2^{2^{n}}$ steps for some formula of each large length [6] (again with a constant factor at the *n*, a small one). So this problem is decidable, and nevertheless too hard in the worst case. In practice, one uses it for formulas with few quantifiers, and there it is very useful.
+**The price.** The subset construction can make an automaton exponentially larger. With many quantifiers, one might fear a tower of powers. It is not that bad: with some care, the automata have at most about $`2^{2^{2^{n}}}`$ states for a formula with *n* signs (with a constant factor at the *n*) [5]. But it cannot be good: Michael Fischer and Michael Rabin showed in 1974 that every method needs at least about $`2^{2^{n}}`$ steps for some formula of each large length [6] (again with a constant factor at the *n*, a small one). So this problem is decidable, and nevertheless too hard in the worst case. In practice, one uses it for formulas with few quantifiers, and there it is very useful.
 
 **Real numbers.** For the real numbers, the situation is different again: there, formulas with + *and* × can be decided. Alfred Tarski proved this around 1930, and published it in 1948. The method of George Collins from 1975 [7] is built into computer algebra systems. So the multiplication alone does not make the trouble. It is multiplication in a world in which one can describe the *whole* numbers. (In the world of all fractions, one can do this with + and ×. So there, truth is undecidable, too, as Julia Robinson showed in 1949 [20].)
 
@@ -277,20 +305,24 @@ This speaks about infinitely many *n*. The program from the lab proves it in a m
 Now we allow × again. Then the formulas are strong enough to speak about programs. This is Gödel's great idea from 1931 [8]: a statement about numbers can have a second meaning, as a statement about texts, proofs, or programs.
 
 <div class="thm" id="thm-18-10" data-status="proved" data-uses="2.9 12.10 14.6 18.8">
-**Theorem 18.10 (programs in arithmetic).** There is a computable function that gives for each code *p* a closed formula Stops(*p*) about numbers. It is true if and only if the machine $M_p$ stops on the empty word.
+
+**Theorem 18.10 (programs in arithmetic).** There is a computable function that gives for each code *p* a closed formula Stops(*p*) about numbers. It is true if and only if the machine $`M_p`$ stops on the empty word.
+
 </div>
 <div class="proof">
+
 *Idea.* A run is a table with one column for each moment. Read each row of the table as the digits of one large number. "There is a run that stops" becomes "there are numbers such that ...".
 
-1. By the proof of Theorem 14.6, we can calculate from *p* a program *P* with two counters *A* and *B* that begins with 0 in both, and stops if and only if $M_p$ stops on the empty word. We number its lines from 0, and it begins with line 0.
-2. Suppose that *P* stops after *h* steps. For each moment *t* from 0 to *h*, there are three numbers: the line and the two counters. Choose a prime number *p* that is larger than all of them. There is one, by Theorem 2.9. Let the number *L* have the digit "line at the moment *t*" at the place *t* in base *p*. (The place 0 is the last digit.) In the same way, *A* and *B* are the numbers for the counters. And let $q = p^h$.
+1. By the proof of Theorem 14.6, we can calculate from *p* a program *P* with two counters *A* and *B* that begins with 0 in both, and stops if and only if $`M_p`$ stops on the empty word. We number its lines from 0, and it begins with line 0.
+2. Suppose that *P* stops after *h* steps. For each moment *t* from 0 to *h*, there are three numbers: the line and the two counters. Choose a prime number *p* that is larger than all of them. There is one, by Theorem 2.9. Let the number *L* have the digit "line at the moment *t*" at the place *t* in base *p*. (The place 0 is the last digit.) In the same way, *A* and *B* are the numbers for the counters. And let $`q = p^h`$.
 3. So we want to say in our language: "there are numbers *p*, *q*, *L*, *A*, *B* such that *p* is prime, *q* is a power of *p*, and the digits describe a run that begins with 0, 0, 0 and stops at the place of *q*." We need formulas for the parts.
 4. "*p* is prime": see Section 18.4.
-5. "*y* is a power of *p*", for a prime number *p*, is the formula ∀*d* ∀*e* (*y* = *d* × *e* → *d* = 1 ∨ ∃*f* *d* = *p* × *f*). In words: each divisor of *y* is 1 or a multiple of *p*. For $y = p^i$, this is true. If *y* > 0 is not a power of *p*, it has a prime divisor other than *p*, and this is not a multiple of *p*. And *y* = 0 has every number as a divisor, so it is excluded, too.
-6. "The digit of *N* at the place of *y* is *d*", where *y* = $p^i$, is the formula ∃*r* ∃*u* (*N* = *r* + *d* × *y* + *u* × *p* × *y* ∧ *r* < *y* ∧ *d* < *p*). Here *r* is the number made of the digits after this place, and *u* the one of the digits before it. There is exactly one such *d*. We write Digit(*N*, *y*, *d*).
+5. "*y* is a power of *p*", for a prime number *p*, is the formula ∀*d* ∀*e* (*y* = *d* × *e* → *d* = 1 ∨ ∃*f* *d* = *p* × *f*). In words: each divisor of *y* is 1 or a multiple of *p*. For $`y = p^i`$, this is true. If *y* > 0 is not a power of *p*, it has a prime divisor other than *p*, and this is not a multiple of *p*. And *y* = 0 has every number as a divisor, so it is excluded, too.
+6. "The digit of *N* at the place of *y* is *d*", where *y* = $`p^i`$, is the formula ∃*r* ∃*u* (*N* = *r* + *d* × *y* + *u* × *p* × *y* ∧ *r* < *y* ∧ *d* < *p*). Here *r* is the number made of the digits after this place, and *u* the one of the digits before it. There is exactly one such *d*. We write Digit(*N*, *y*, *d*).
 7. *One step.* Let *l*, *a*, *b* be the digits of *L*, *A*, *B* at the place of *y*, and *l*′, *a*′, *b*′ those at the next place, the one of *p* × *y*. Step(*l*, *a*, *b*, *l*′, *a*′, *b*′) is a formula with one part for each line of *P*, connected with ∨. For example, if line 0 is "add 1 to *A* and go to line 1", the part is *l* = 0 ∧ *l*′ = 1 ∧ *a*′ = *a* + 1 ∧ *b*′ = *b*. A line with a test for 0 gives two parts.
 8. *Everything together.* Stops(*p*) says: there are *p*, *q*, *L*, *A*, *B* such that *p* is prime, *q* is a power of *p*, all three digits at the place of 1 are 0, for every power *y* of *p* with *y* < *q* the digits at *y* and at *p* × *y* fulfill Step, and the digit of *L* at *q* is the number of a line that says stop.
 9. If *P* stops, the numbers of step 2 make this true. If it is true, then the digits describe a run, step by step, from the beginning to a stop. So *P* stops.
+
 </div>
 
 <figure>
@@ -301,13 +333,17 @@ Now we allow × again. Then the formulas are strong enough to speak about progra
 (In the proof, the letter *p* has two meanings, a code and a prime number. The prime number appears only inside the formula.)
 
 <div class="thm" id="thm-18-11" data-status="proved" data-uses="13.5 13.10 14.2 18.8 18.10">
+
 **Theorem 18.11 (truth cannot be listed).** TRUE is not recognizable. So it is not decidable either.
+
 </div>
 <div class="proof">
+
 *Idea.* The formulas ¬Stops(*p*) are as hard as "runs forever".
 
-1. Let *K* be the set of all codes *p* such that $M_p$ stops on the empty word. It is undecidable, by the first steps in the proof of Theorem 13.10. It is recognizable (run the machine). So by Theorem 13.5, its complement is not recognizable.
+1. Let *K* be the set of all codes *p* such that $`M_p`$ stops on the empty word. It is undecidable, by the first steps in the proof of Theorem 13.10. It is recognizable (run the machine). So by Theorem 13.5, its complement is not recognizable.
 2. *p* is in the complement of *K* if and only if ¬Stops(*p*) is in TRUE. So the function that sends *p* to ¬Stops(*p*) is a reduction from the complement of *K* to TRUE. By Theorem 14.2, TRUE is not recognizable.
+
 </div>
 
 ### An overview
@@ -327,19 +363,23 @@ Mathematicians do not decide truth with a program. They choose axioms and prove 
 So let us call any program that lists closed formulas about numbers a **system**. We say that it *proves* the formulas in its list. We do not care how it works inside: perhaps there are axioms and proofs, perhaps a clever new method, or an AI model.
 
 <div class="thm" id="thm-18-12" data-status="proved" data-uses="17.2 18.10">
+
 **Theorem 18.12 (first incompleteness theorem).** Let *S* be a system. From *S*, one can calculate a code *r* with the following properties.
 
 (a) If *S* proves only true formulas, then ¬Stops(*r*) is true, but *S* proves neither ¬Stops(*r*) nor Stops(*r*).
 
 (b) Suppose only this: *S* never proves both a formula and its negation, and it proves every true formula of the form Stops(*p*). Then also ¬Stops(*r*) is true, and *S* does not prove it.
+
 </div>
 <div class="proof">
+
 *Idea.* The program *r* searches for a proof that it never stops. If it finds one, it stops.
 
 1. By the recursion theorem (17.2), there is a program *r* that knows its own code and does this on every input: "Calculate the formula ¬Stops(*r*). Start *S*. If ¬Stops(*r*) appears in the list, stop. Otherwise, go on forever."
 2. So *r* stops if and only if *S* proves ¬Stops(*r*).
 3. *(a)* Suppose that *r* stops. Then *S* proves ¬Stops(*r*), so this formula is true, so *r* does not stop. Contradiction. So *r* never stops. Hence ¬Stops(*r*) is true, and *S* does not prove it, by step 2. And Stops(*r*) is false, so *S* does not prove it either.
 4. *(b)* Suppose that *r* stops. Then *S* proves ¬Stops(*r*). And Stops(*r*) is true, so *S* proves it as well. This is a formula together with its negation. Contradiction. So *r* never stops, and the rest is as in (a).
+
 </div>
 
 <figure>
@@ -367,11 +407,13 @@ Where do such elements come from? Take *any* set of axioms that is true for the 
 Two more results complete the picture.
 
 <div class="thm" id="thm-18-13" data-status="cited" data-uses="18.6 18.12">
+
 **Theorem 18.13 (Rosser; second incompleteness theorem).** Let *T* be a set of axioms that a program can list, that contains Peano's axioms, and from which one cannot prove a formula together with its negation.
 
 (a) There is a formula *G* such that neither *G* nor ¬*G* can be proved from *T* (Barkley Rosser, 1936 [9]).
 
 (b) Let Con(*T*) be the formula about numbers that says: "there is no proof of 0 = 1 from *T*". It has no proof from *T* (Kurt Gödel, 1931 [8]).
+
 </div>
 
 Why is (b) plausible? The proof of Theorem 18.12 (b) is short. One can write it down inside *T*: "if *T* is consistent, then *r* does not stop." So if *T* could prove Con(*T*), it could also prove ¬Stops(*r*). But it cannot. To check that *T* itself can follow each step of this argument is long work, and we leave it out.
@@ -631,7 +673,7 @@ Allow 100 minutes, on paper. The facts in questions 7, 8, 10, and 11 are standar
 
 10. To decide *F*, start the program of Theorem 18.6 for *F* and for ¬*F* at the same time. One of them accepts, and only one. For Peano's axioms, everything that follows is true in the usual world. If they decided every formula, then what follows would be exactly TRUE, and TRUE would be decidable. This contradicts Theorem 18.11. So some formula is left undecided. (This is a second proof of a weaker form of Theorem 18.12.)
 
-11. Number all formulas with one free variable, $F_0(x), F_1(x), \ldots$. Let *f*(*n*) be the number of the closed formula $F_n(n)$ (the number *n* in the place of *x*). This function is computable. If True exists, then "∃*y* (*y* = *f*(*x*) ∧ ¬True(*y*))" is a formula with one free variable, say $F_k(x)$. Then $F_k(k)$ is true if and only if True(*f*(*k*)) is false, that is, if and only if $F_k(k)$ is false. Contradiction.
+11. Number all formulas with one free variable, $`F_0(x), F_1(x), \ldots`$. Let *f*(*n*) be the number of the closed formula $`F_n(n)`$ (the number *n* in the place of *x*). This function is computable. If True exists, then "∃*y* (*y* = *f*(*x*) ∧ ¬True(*y*))" is a formula with one free variable, say $`F_k(x)`$. Then $`F_k(k)`$ is true if and only if True(*f*(*k*)) is false, that is, if and only if $`F_k(k)`$ is false. Contradiction.
 
 12. Yes. Both functions can be written as formulas with + and ≤. "There is an input for which the results are different" is a closed formula without ×, and Theorem 18.9 decides it. (Theorem 18.9 is about 0, 1, 2, ... For whole numbers that may be negative, write each one as *a* − *b*, and bring the subtracted parts to the other side.) With 64 bits, there are only finitely many inputs, so in theory everything is decidable, even with multiplication. In practice, one needs other methods, for example a translation into a formula of propositional logic and a SAT solver (Chapters 22 and 23). And the answer can be different: *x* + 1 > *x* is true for whole numbers, but not with overflow.
 

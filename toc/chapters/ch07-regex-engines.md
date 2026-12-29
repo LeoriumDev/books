@@ -91,15 +91,19 @@ But look at (*a* | *a*)\**b*, on a word that consists only of letters *a*. For e
 </figure>
 
 <div class="thm" id="thm-7-1" data-status="proved" data-uses="3.1">
-**Theorem 7.1 (backtracking can take exponential time).** With the pattern (*a* | *a*)\**b* and the word $a^n$, the backtracking engine makes at least $2^n$ steps before it says no.
+
+**Theorem 7.1 (backtracking can take exponential time).** With the pattern (*a* | *a*)\**b* and the word $`a^n`$, the backtracking engine makes at least $`2^n`$ steps before it says no.
+
 </div>
 <div class="proof">
+
 *Idea.* Different choices are different ways, and an engine that says no has tried every way.
 
 1. The engine returns "no" from a split only after it has tried both ways, *x* and *y*, and both have failed.
 2. At the split of the star, one way enters the loop. In the loop, there is the split for "or", and both of its ways begin with char *a*. If a letter is left, both succeed in reading it, and both come back to the split of the star.
 3. So for *k* ≥ 0, let T(*k*) be the number of steps from the split of the star, when *k* letters are left. T(0) ≥ 1. For *k* ≥ 1, the engine returns to this split with *k* − 1 letters twice, one time after the other. So T(*k*) ≥ 2 × T(*k* − 1).
-4. By induction, T(*k*) ≥ $2^k$. For *k* = *n*, this is the claim. The answer is no, because the word contains no *b*.
+4. By induction, T(*k*) ≥ $`2^k`$. For *k* = *n*, this is the claim. The answer is no, because the word contains no *b*.
+
 </div>
 
 This is what the engine of the lab really does, step by step counted:
@@ -122,9 +126,9 @@ pattern a*a*b, input n letters a
 
 ```
 
-The exact number is 13 × $2^n$ − 8. With 40 letters, it would be more than 14 trillion steps. The right column belongs to the engine of the next section.
+The exact number is 13 × $`2^n`$ − 8. With 40 letters, it would be more than 14 trillion steps. The right column belongs to the engine of the next section.
 
-Is this only a problem of our small engine? No. The following times are from the engine that comes with Python. (They are from one computer in December 2026.) The pattern (*a*+)+*b* uses the plus sign for "one or more times". There are $2^{n-1}$ ways to cut *n* letters into groups.
+Is this only a problem of our small engine? No. The following times are from the engine that comes with Python. (They are from one computer in December 2026.) The pattern (*a*+)+*b* uses the plus sign for "one or more times". There are $`2^{n-1}`$ ways to cut *n* letters into groups.
 
 ```text
 Python 3.14.2  pattern (a+)+b, input n letters a
@@ -149,10 +153,10 @@ How do you recognize dangerous patterns? Ask: *can the same piece of text be rea
 
 | pattern | ways to read *n* equal letters | why |
 |---|---|---|
-| `(a|b)*c` | 1 | each letter fits only one way |
+| `(a\|b)*c` | 1 | each letter fits only one way |
 | `a*a*b` | *n* + 1 | where does the second star begin? |
-| `(a+)+b` | $2^{n-1}$ | a loop in a loop, both read *a* |
-| `(a|aa)*b` | grows by a factor of about 1.6 per letter | one long step or two short ones? |
+| `(a+)+b` | $`2^{n-1}`$ | a loop in a loop, both read *a* |
+| `(a\|aa)*b` | grows by a factor of about 1.6 per letter | one long step or two short ones? |
 
 If an attacker can choose the text, or even the pattern, such a pattern is a security hole. The attack is called **ReDoS**, for "regular expression denial of service". A study in 2018 looked at the regular expressions in more than 400,000 packages for JavaScript and Python. It found thousands of patterns with more than linear time, in over 10,000 packages [3].
 
@@ -209,9 +213,12 @@ int threads(const Prog *p, const char *w, long *steps) {
 ```
 
 <div class="thm" id="thm-7-2" data-status="proved" data-uses="3.1">
+
 **Theorem 7.2 (matching in linear time).** For a program with *m* instructions and a word with *n* characters, the engine `threads` gives the right answer, and it puts at most *m* × (*n* + 1) instructions into its lists. So for a fixed pattern, its time is *O*(*n*).
+
 </div>
 <div class="proof">
+
 *Idea.* There are only *m* instructions, and for each position none is taken twice.
 
 1. *Claim:* after *k* characters, the list contains exactly the instructions that some way through the program can reach after reading exactly the first *k* characters. We use induction on *k*.
@@ -219,9 +226,10 @@ int threads(const Prog *p, const char *w, long *steps) {
 3. *Step.* A way that has read *k* + 1 characters did three things: it reached a char or any instruction *i* after *k* characters, it read character number *k* + 1 there, and it went on from *i* + 1 without reading. By the hypothesis, *i* is in the old list. `advance` looks at each instruction of the old list. If it can read the character, it calls `add` for *i* + 1. So the new list contains exactly the right instructions.
 4. At the end, *k* = *n*. The answer is yes exactly if match is in the last list. That is the definition of a match.
 5. For each of the *n* + 1 positions, each of the *m* instructions is added at most once. The other work is proportional to this, plus a fixed amount per position to empty the list.
+
 </div>
 
-Compare this with Theorem 7.1. The two engines run the *same program*. One of them forgets what it has already tried, and the other does not. On $a^{25}$, this is the difference between 436,207,608 steps and 180.
+Compare this with Theorem 7.1. The two engines run the *same program*. One of them forgets what it has already tried, and the other does not. On $`a^{25}`$, this is the difference between 436,207,608 steps and 180.
 
 <figure>
 <img src="../figures/fig07-4.svg" width="680" alt="Steps for the pattern (a|a)*b and n letters a, on a logarithmic scale. Backtracking needs 13 times 2 to the n minus 8 steps: 13,304 for n = 10 and 436 million for n = 25. The other engine needs 7n + 5 steps: 75 for n = 10 and 180 for n = 25.">
@@ -231,15 +239,19 @@ Compare this with Theorem 7.1. The two engines run the *same program*. One of th
 There is a second way to repair backtracking: let it remember its failures.
 
 <div class="thm" id="thm-7-3" data-status="proved" data-uses="3.1">
+
 **Theorem 7.3 (backtracking with a memory).** Let the backtracking engine keep a table with one bit for each pair of an instruction *i* and a position *k*. When it comes to a pair for the first time, it marks it. When it comes to a marked pair, it fails at once. Then it still gives the right answer, and it comes to pairs at most 2*m*(*n* + 1) + 1 times.
+
 </div>
 <div class="proof">
+
 *Idea.* What happens after a pair depends only on the pair.
 
 1. *Time.* Each pair is marked at most once, and there are *m* × (*n* + 1) pairs. From a marked pair, at most two others are tried. So there are at most 2*m*(*n* + 1) + 1 visits.
 2. *A yes is right.* The engine says yes only if it has found a way.
 3. *A no is right.* Suppose the engine says no. Then every marked pair has been given up. We look at a marked pair (*i*, *k*), and at each pair to which one can go from there in one step. The engine tried it when it handled (*i*, *k*). So it is marked, too.
 4. The first pair (0, 0) is marked. So by induction, every pair on every way from the beginning is marked. If some way led to a match, the pair (match, *n*) would be marked. But when the engine came to this pair, it would have said yes. So there is no way.
+
 </div>
 
 This needs *m* × *n* bits, while `threads` needs only two lists. But for short texts it is quick. The source code of RE2 contains such an engine, in the file `bitstate.cc`.
@@ -258,7 +270,7 @@ This needs *m* × *n* bits, while `threads` needs only two lists. But for short 
 
 ## 7.4 A deterministic automaton, made on demand
 
-`threads` does up to *m* steps for each character. A DFA does one. But the DFA may have $2^m$ states, and most of them will never be used for a given text. So build only what the text needs.
+`threads` does up to *m* steps for each character. A DFA does one. But the DFA may have $`2^m`$ states, and most of them will never be used for a given text. So build only what the text needs.
 
 - Start with one state, the list at the start.
 - If the arrow for the current character is not known yet, calculate the next list with `advance`. If it is new, make a state of it. Draw the arrow.
@@ -279,7 +291,7 @@ What if there are too many states? Then the engine empties its table when it is 
 |---|---|---|---|
 | backtracking | up to exponential in *n* | grows with *n*: one open call for each split on the way | bad patterns, long texts |
 | all at once (`threads`) | *m* × *n* | 2*m* | always a bit slow |
-| complete DFA | $2^m$ × *m* × (size of the alphabet) to build, then *n* | up to $2^m$ states | size |
+| complete DFA | $`2^m`$ × *m* × (size of the alphabet) to build, then *n* \| up to $`2^m`$ states | size |
 | lazy DFA | *m* × *n* at worst, often close to *n* | as much as you allow | more complicated |
 
 Real engines choose. A comment in the source code of RE2 calls its main loop "s = s->next[c]", as we saw in Chapter 4. If RE2 needs more than a yes or no, for example which part of the text belongs to which parentheses, it runs one of its other engines after the DFA. And good engines first look for a fixed piece of text in the pattern, with instructions that compare many bytes at once. The automaton then starts only near such a place.
@@ -293,11 +305,15 @@ So far, we have asked for yes or no. In practice, you want to know *where* the m
 Many engines offer **backreferences**. `\1` means: here must stand *the same text* that the first group in parentheses has matched. For example, `(a|b)*` in a group, written `((a|b)*)\1`, matches the words that consist of some word written twice.
 
 <div class="thm" id="thm-7-4" data-status="proved" data-uses="6.3">
+
 **Theorem 7.4.** No finite automaton recognizes the language of the pattern `((a|b)*)\1`. So patterns with backreferences can describe languages that are not regular.
+
 </div>
 <div class="proof">
+
 1. The outer group can match any word *w* over {*a*, *b*}, and then `\1` matches the same word *w* once more. So the language is the set of all *ww*.
 2. By Theorem 6.3(d), this language is not regular.
+
 </div>
 
 So no engine that is based on finite automata alone can offer backreferences. RE2 and the engines of Go and Rust leave them out for this reason. Backtracking engines can offer them easily: they compare the two pieces of text. But nobody knows an engine with backreferences that is always fast. Chapter 21 gives the reason: with backreferences, one can write down problems for which no fast method is known at all.
@@ -331,7 +347,9 @@ Other additions look dangerous, but they are not. `(?=`*R*`)` means "here must f
 A finite automaton says yes or no. Many real machines with finite memory do something else: they turn a stream of input into a stream of output. A **Mealy machine** gives one output symbol for each input symbol.
 
 <div class="thm" id="thm-7-5" data-status="definition" data-uses="4.1">
+
 **Definition 7.5 (machines with output).** A **Mealy machine** has a finite, non-empty set of states, a start state, an input alphabet, and an output alphabet. For each state and each input symbol, it has a next state *and* an output symbol. A **Moore machine** is the same, but its output symbol belongs to the *state*: it gives the symbol of the start state first, and then, after each input symbol, the symbol of the new state.
+
 </div>
 
 So for an input with *n* symbols, a Mealy machine gives *n* symbols, and a Moore machine gives *n* + 1.
@@ -344,14 +362,18 @@ So for an input with *n* symbols, a Mealy machine gives *n* symbols, and a Moore
 This is the addition that you learned at school, in binary. Two states are enough for numbers of *any* length, because the carry is never more than 1.
 
 <div class="thm" id="thm-7-6" data-status="proved" data-uses="7.5 3.1">
+
 **Theorem 7.6 (Mealy and Moore).** For every Mealy machine with *s* states and *t* output symbols, there is a Moore machine with at most *s* × *t* + 1 states that gives the same output after its first symbol. For every Moore machine there is a Mealy machine with the same number of states that gives the same output without the first symbol.
+
 </div>
 <div class="proof">
+
 *Idea.* The Moore machine remembers the last output in its state.
 
-1. *From Mealy to Moore.* Take all pairs (*q*, *y*) of a state and an output symbol as states, and give (*q*, *y*) the output *y*. Add a start state $s_0$ with any output. If the Mealy machine goes from *q* to *r* with input *x* and output *z*, let (*q*, *y*) go to (*r*, *z*) with *x*, for every *y*. Let $s_0$ behave like the old start state.
+1. *From Mealy to Moore.* Take all pairs (*q*, *y*) of a state and an output symbol as states, and give (*q*, *y*) the output *y*. Add a start state $`s_0`$ with any output. If the Mealy machine goes from *q* to *r* with input *x* and output *z*, let (*q*, *y*) go to (*r*, *z*) with *x*, for every *y*. Let $`s_0`$ behave like the old start state.
 2. By induction, after each input symbol, the first part of the pair is the state of the Mealy machine, and the second part is its last output. So after its first symbol, the Moore machine gives the same symbols.
 3. *From Moore to Mealy.* Keep the states. If the Moore machine goes from *q* to *r* with *x*, give this step the output of *r*. Then each step gives the symbol that the Moore machine gives after it.
+
 </div>
 
 In hardware, the difference matters. The output of a Moore machine depends only on its memory cells, so it is stable for a whole clock tick.
@@ -359,16 +381,20 @@ In hardware, the difference matters. The output of a Moore machine depends only 
 What can such machines *not* do? The method is the same as in Chapter 6. Find out what must be remembered.
 
 <div class="thm" id="thm-7-7" data-status="proved" data-uses="7.5">
+
 **Theorem 7.7 (no multiplication).** No Mealy machine multiplies all pairs of binary numbers in the following way: in step *k*, it reads digit number *k* of both numbers and gives digit number *k* of the product, counted from the end. (The numbers have so many zeros in front that the product has room.)
+
 </div>
 <div class="proof">
+
 *Idea.* In the middle of the input, it must remember the whole upper half of the result.
 
-1. Suppose there is such a machine, with *s* states. Choose *n* with $2^n - 1$ > *s*.
-2. Let *x* be one of the $2^n - 1$ numbers from 1 to $2^n - 1$, and let *y* = $2^n - 1$. Write both with 2*n* digits: *n* digits, and then *n* zeros in front. The machine reads the zeros last.
-3. The product is $x(2^n - 1) = (x-1)2^n + (2^n - x)$, with 0 < $2^n - x$ < $2^n$. So its upper *n* digits are the number *x* − 1. The machine must give them in its last *n* steps.
+1. Suppose there is such a machine, with *s* states. Choose *n* with $`2^n - 1`$ > *s*.
+2. Let *x* be one of the $`2^n - 1`$ numbers from 1 to $`2^n - 1`$, and let *y* = $`2^n - 1`$. Write both with 2*n* digits: *n* digits, and then *n* zeros in front. The machine reads the zeros last.
+3. The product is $`x(2^n - 1) = (x-1)2^n + (2^n - x)`$, with 0 < $`2^n - x`$ < $`2^n`$. So its upper *n* digits are the number *x* − 1. The machine must give them in its last *n* steps.
 4. In these steps, it reads only zeros. So the output depends only on the state after the first *n* steps.
-5. There are $2^n - 1$ different numbers *x*, and so $2^n - 1$ different outputs. So there are at least $2^n - 1$ different states. This is more than *s*, a contradiction.
+5. There are $`2^n - 1`$ different numbers *x*, and so $`2^n - 1`$ different outputs. So there are at least $`2^n - 1`$ different states. This is more than *s*, a contradiction.
+
 </div>
 
 The theorem needs *two* numbers of any length. If one of them is fixed, a Mealy machine can multiply. For example, three states are enough for "times 3" (question 10).
@@ -486,7 +512,7 @@ Allow 80 minutes, on paper. The pattern in question 9 is a version of a well-kno
 
 6. Give a table of a Moore machine for the output of Figure 7.6. How many states does it need?
 
-7. In how many ways can *k* stars, *a*\**a*\*...*a*\*, read $a^n$? Conclude that for each fixed *k*, backtracking on *a*\**a*\*...*a*\**b* needs only polynomial time, but that no single polynomial works for all patterns.
+7. In how many ways can *k* stars, *a*\**a*\*...*a*\*, read $`a^n`$? Conclude that for each fixed *k*, backtracking on *a*\**a*\*...*a*\**b* needs only polynomial time, but that no single polynomial works for all patterns.
 
 8. A counted repetition (*a* | *b*)\**a*(*a* | *b*){*k*} is written with about 15 characters. How large, as a function of *k*, are (a) the program with a copy for each repetition, and (b) the smallest DFA? How does this look as a function of the *length* of the pattern?
 
@@ -502,7 +528,7 @@ Allow 80 minutes, on paper. The pattern in question 9 is a version of a well-kno
 
 1. 0: split 1, 7. 1: split 2, 5. 2: char *a*. 3: char *b*. 4: jump 6. 5: char *a*. 6: jump 0. 7: char *b*. 8: match. At the start: 2, 5, 7. After *a*: 3 and, through 6 and 0, again 2, 5, 7. After *aa*: the same. After *aab*: from 3, through 4, 6, and 0: 2, 5, 7; and from 7: 8. The list contains match, so the answer is yes.
 
-2. (a) Linear. Each letter fits only one way, and *c* fails at once. Every word without *c* is a worst one. (b) Exponential. Each *ab* can be read in two ways, so $(ab)^n$ has $2^n$ ways. (c) Linear for a word such as $a^nba^n$: the *b* fixes the place, and the stars do not touch each other. (d) Like *n*³ for $a^n$: there are (*n* + 1)(*n* + 2)/2 ways to cut the word into three parts, and the engine repeats up to *n* steps for many of them.
+2. (a) Linear. Each letter fits only one way, and *c* fails at once. Every word without *c* is a worst one. (b) Exponential. Each *ab* can be read in two ways, so $`(ab)^n`$ has $`2^n`$ ways. (c) Linear for a word such as $`a^nba^n`$: the *b* fixes the place, and the stars do not touch each other. (d) Like *n*³ for $`a^n`$: there are (*n* + 1)(*n* + 2)/2 ways to cut the word into three parts, and the engine repeats up to *n* steps for many of them.
 
 3. All these words match. For this pattern, the danger appears only when the match fails. Test with *aaaaaaaaaaaaaaaaaaaaaaaaaaaa*, without a *b*. (In general, a match can be slow, too, if a way with many choices fails first: (*a*+)+*b* | *a*\* matches this word, but late.)
 
@@ -521,11 +547,11 @@ Allow 80 minutes, on paper. The pattern in question 9 is a version of a well-kno
 
     They are also necessary: the outputs separate pairs with different second parts. And if the carries are different, the next input 00 gives different outputs.
 
-7. Each way is a list of *k* numbers ≥ 0 with the sum *n*. Write *n* letters and *k* − 1 separators in a row. There are $\binom{n+k-1}{k-1}$ ways to choose the places of the separators. For a fixed *k*, this is a polynomial in *n* of degree *k* − 1. The engine also reads parts of the word, so for each of the *k* stars it can come to each position in at most as many ways as there are such lists with a smaller sum. This is again a polynomial. But the degree grows with *k*. For *k* = *n*, there are at least $2^{n-1}$ ways.
+7. Each way is a list of *k* numbers ≥ 0 with the sum *n*. Write *n* letters and *k* − 1 separators in a row. There are $`\binom{n+k-1}{k-1}`$ ways to choose the places of the separators. For a fixed *k*, this is a polynomial in *n* of degree *k* − 1. The engine also reads parts of the word, so for each of the *k* stars it can come to each position in at most as many ways as there are such lists with a smaller sum. This is again a polynomial. But the degree grows with *k*. For *k* = *n*, there are at least $`2^{n-1}`$ ways.
 
-8. (a) Each copy of (*a* | *b*) costs 4 instructions, so about 4*k*, linear in *k*. (b) At least $2^{k+1}$ states, by Theorem 5.4 with *n* = *k* + 1. The number *k* is written with about $\log_{10} k$ digits. So with a pattern of length ℓ, one can write *k* up to about $10^\ell$. The program is exponential in the length of the pattern, and the DFA is doubly exponential.
+8. (a) Each copy of (*a* | *b*) costs 4 instructions, so about 4*k*, linear in *k*. (b) At least $`2^{k+1}`$ states, by Theorem 5.4 with *n* = *k* + 1. The number *k* is written with about $`\log_{10} k`$ digits. So with a pattern of length ℓ, one can write *k* up to about $`10^\ell`$. The program is exponential in the length of the pattern, and the DFA is doubly exponential.
 
-9. The group matches *d* ≥ 2 letters. Then the same *d* letters follow at least once more. So the language consists of all $a^n$ with *n* = *d* × *e* for *d*, *e* ≥ 2: *n* is a composite number. Suppose it is regular. By question 12 of Chapter 4, there are *N* and *p* ≥ 1 such that for *n* ≥ *N*, $a^n$ is in the language if and only if $a^{n+p}$ is. Take a prime number *q* ≥ *N*. Then $a^q$ is not in the language. So none of $a^{q+p}, a^{q+2p}, \ldots$ is in it. But *q* + *qp* = *q*(1 + *p*) is composite, a contradiction.
+9. The group matches *d* ≥ 2 letters. Then the same *d* letters follow at least once more. So the language consists of all $`a^n`$ with *n* = *d* × *e* for *d*, *e* ≥ 2: *n* is a composite number. Suppose it is regular. By question 12 of Chapter 4, there are *N* and *p* ≥ 1 such that for *n* ≥ *N*, $`a^n`$ is in the language if and only if $`a^{n+p}`$ is. Take a prime number *q* ≥ *N*. Then $`a^q`$ is not in the language. So none of $`a^{q+p}, a^{q+2p}, \ldots`$ is in it. But *q* + *qp* = *q*(1 + *p*) is composite, a contradiction.
 
 10. (a) Yes. The state is the carry *c* ∈ {0, 1, 2}. For the digit *a*, calculate 3*a* + *c*. The output is its last binary digit, and the next carry is the rest, at most (3 + 2)/2, rounded down to 2. (b) No. The first digit of the output is the *second* digit of the input. The machine must give it before it has read it. Two inputs with the same first digit and different second digits need different first outputs. (c) Yes, by question 10 of Chapter 4: a DFA for this language exists. Give 1 in a step if its new state is accepting.
 

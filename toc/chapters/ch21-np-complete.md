@@ -63,9 +63,12 @@ In this section, a **graph** has vertices and edges without directions, and no e
 For example, the vertices are people, and an edge means "these two know each other". A clique is a group in which everybody knows everybody. If the vertices are exams, and an edge means "some student takes both", then an independent set is a group of exams that can take place at the same time. If the vertices are crossings and the edges are streets, a vertex cover is a set of places for cameras that see each street.
 
 <div class="thm" id="thm-21-1" data-status="proved" data-uses="20.4 20.7 20.10">
+
 **Theorem 21.1 (clique, independent set, vertex cover).** CLIQUE, INDEPENDENT SET, and VERTEX COVER are NP-complete.
+
 </div>
 <div class="proof">
+
 1. All three are in NP. The certificate has one bit for each vertex, which says whether it is chosen. The check counts the chosen vertices, compares this number with *k*, and goes through all pairs or all edges.
 2. *3-SAT ≤ₚ CLIQUE: the translation.* Let the formula have *m* clauses. For each literal in each clause, there is one vertex. (So a literal that appears in three clauses gives three vertices.) Two vertices are neighbors if they are in *different* clauses, and their literals are not opposite, that is, not *x* and ¬*x*. The number is *k* = *m*.
 3. *If the formula is satisfiable, there is a clique.* Take values that make it true. In each clause, choose one literal that is true. These are *m* vertices from different clauses. Two true literals are never opposite. So each two of them are neighbors.
@@ -73,6 +76,7 @@ For example, the vertices are people, and an edge means "these two know each oth
 5. The graph has at most 3*m* vertices. A double loop writes the edges.
 6. *CLIQUE ≤ₚ INDEPENDENT SET.* Keep the vertices and *k*. Remove all edges, and put edges exactly where there were none. A group of vertices is a clique in the old graph if and only if it is an independent set in the new graph.
 7. *INDEPENDENT SET ≤ₚ VERTEX COVER.* Let the graph have *v* vertices. Keep the graph, and ask for a cover with at most *v* − *k* vertices. (If *k* > *v*, the answer is no; write a fixed no-input.) A set *S* is independent if and only if no edge has both ends in *S*. This is so if and only if each edge has at least one end in the rest, that is, if the rest is a cover. So there is an independent set with *k* vertices if and only if there is a cover with *v* − *k* vertices. And if there is a cover with fewer vertices, add any others.
+
 </div>
 
 <figure>
@@ -106,9 +110,12 @@ For example, the vertices are people, and an edge means "these two know each oth
 This is about conflicts. The vertices are radio stations, and the colors are frequencies. Or the vertices are variables in a program, and the colors are registers of the processor.
 
 <div class="thm" id="thm-21-2" data-status="proved" data-uses="20.4 20.7 20.10">
+
 **Theorem 21.2 (coloring).** 3-COLORING is NP-complete.
+
 </div>
 <div class="proof">
+
 *Idea.* Three vertices fix the names of the colors: "true", "false", and "base". A gadget with three vertices calculates "or".
 
 1. The problem is in NP: the certificate gives two bits for the color of each vertex.
@@ -121,6 +128,7 @@ This is about conflicts. The vertices are radio stations, and the colors are fre
 8. *If the formula is satisfiable, there is a coloring.* Color the literals with their values. In each clause, some literal is true. By step 6, one can color its gadgets so that the result is true. (If the first gadget has two false literals, its result is false, and the third literal is true.)
 9. *If there is a coloring, the formula is satisfiable.* Give each variable the value of its color (step 3). Suppose that all literals of some clause are false. By step 5, the result of each gadget is false. But the result of the clause must be true. This is a contradiction.
 10. The graph has 3 vertices, two for each variable, and at most six for each clause.
+
 </div>
 
 <figure>
@@ -149,22 +157,26 @@ With *two* colors, the problem is easy. Color some vertex, then its neighbors mu
 The name comes from William Rowan Hamilton, who invented a game about such paths in the 1850s. There is an old and easy neighbor: a walk that uses each *edge* exactly once. For this, one only has to check that all edges hang together, and to count the edges at each vertex. The idea goes back to Leonhard Euler in 1736. One word is different, and the easy problem becomes NP-complete.
 
 <div class="thm" id="thm-21-3" data-status="proved" data-uses="20.4 20.7 20.10">
+
 **Theorem 21.3 (Hamilton path).** HAMILTON PATH is NP-complete.
+
 </div>
 <div class="proof">
+
 *Idea.* For each variable, there is a row of cells, and one can walk through it to the right or to the left. This is the choice "true" or "false". On the way, one can make a short visit to the clauses that become true.
 
 1. The problem is in NP. The certificate is the list of the vertices in the order of the path.
-2. *The rows.* Let the formula have the variables $x_1, \ldots, x_n$ and the clauses $c_1, \ldots, c_m$. There are *n* + 1 vertices $u_0, \ldots, u_n$, called **joints**, with *s* = $u_0$ and *t* = $u_n$. For each variable $x_i$, there is a row with 3*m* + 1 cells, with the numbers 0 to 3*m*. Neighboring cells in a row are joined in both directions. There are edges from the joint $u_{i-1}$ to both ends of row *i*, and from both ends of row *i* to the joint $u_i$.
-3. *The clauses.* For each clause $c_k$, there is one vertex. In each row, the cells 3*k* − 2 and 3*k* − 1 belong to the clause $c_k$. The cells 0, 3, 6, ... are **separators**. If $x_i$ appears in $c_k$, there are the edges from cell 3*k* − 2 of row *i* to $c_k$, and from $c_k$ to cell 3*k* − 1. If ¬$x_i$ appears in $c_k$, there are the opposite ones: from cell 3*k* − 1 to $c_k$, and from $c_k$ to cell 3*k* − 2.
-4. *If the formula is satisfiable, there is a path.* Take values that make it true. Go from $u_0$ through all rows to $u_n$. Go through row *i* to the right if $x_i$ is true, and to the left if it is false. This visits everything except the clauses. For each clause, choose one true literal. It belongs to some row *i*. If the literal is $x_i$, we go to the right there, and on the way from cell 3*k* − 2 to cell 3*k* − 1, we can visit $c_k$. If it is ¬$x_i$, we go to the left, and we can visit $c_k$ between cell 3*k* − 1 and cell 3*k* − 2.
-5. *From a path to values.* Now let there be any path from *s* to *t* that visits each vertex exactly once. Let *p* be one of the two cells for $c_k$ in some row, and let *p*′ be the other one, its **partner**. We first show: if the path goes from *p* to $c_k$, then it goes next to *p*′. Suppose not. We look at the case *p* = 3*k* − 2, *p*′ = 3*k* − 1. (The other case is the mirror image.)
-6. The path visits *p*′ at some other time. The beginning *s* and the end *t* are joints. So before and after each cell comes another vertex. Which edges can it use there? The edges at *p*′ lead only from and to *p*, the separator 3*k*, and perhaps $c_k$. After $c_k$ comes another vertex than *p*′, and before $c_k$ comes *p*. So $c_k$ is not before or after *p*′. After *p* comes $c_k$, so *p* is not before *p*′. So before *p*′ comes the separator 3*k*, and after it comes *p*.
-7. Now look at the separator 3*k* − 3 on the other side of *p*. Before *p* comes *p*′, and after *p* comes $c_k$. So the path does not use the edges between this separator and *p*. If *k* > 1, the only other neighbor of the separator is the cell 3*k* − 4. The path cannot come from there and also go back there. This is a contradiction.
-8. If *k* = 1, this separator is cell 0, the left end of the row. Its other edges are the one from $u_{i-1}$ and the one to $u_i$. So the path goes from $u_{i-1}$ to cell 0 and then to $u_i$. Now look at the right end, cell 3*m*. The path comes there from $u_{i-1}$ or from the cell 3*m* − 1. $u_{i-1}$ is not possible, because after it comes cell 0. So it comes from cell 3*m* − 1. After it, it must go to $u_i$, but before $u_i$ comes cell 0. This is a contradiction, too.
-9. *The path without the visits.* So each visit to a clause is a short way from a cell to its partner, and we can replace it by the direct edge. We get a path from $u_0$ to $u_n$ that visits all joints and all cells, and uses only the edges of step 2. From $u_{i-1}$, it goes to one end of row *i*. From there, it must go through the whole row to the other end. For if it left the row before, it could never come back to the other cells: a row can be entered only from $u_{i-1}$.
-10. Let $x_i$ be true if the path goes through row *i* to the right, and false otherwise. Each clause $c_k$ is visited, from a cell *p* to its partner. If *p* = 3*k* − 2 in row *i*, the path goes to the right there, and the edge from *p* to $c_k$ exists only because $x_i$ appears in $c_k$. So $c_k$ has a true literal. If *p* = 3*k* − 1, the path goes to the left, $x_i$ is false, and ¬$x_i$ appears in $c_k$. So the formula is true.
+2. *The rows.* Let the formula have the variables $`x_1, \ldots, x_n`$ and the clauses $`c_1, \ldots, c_m`$. There are *n* + 1 vertices $`u_0, \ldots, u_n`$, called **joints**, with *s* = $`u_0`$ and *t* = $`u_n`$. For each variable $`x_i`$, there is a row with 3*m* + 1 cells, with the numbers 0 to 3*m*. Neighboring cells in a row are joined in both directions. There are edges from the joint $`u_{i-1}`$ to both ends of row *i*, and from both ends of row *i* to the joint $`u_i`$.
+3. *The clauses.* For each clause $`c_k`$, there is one vertex. In each row, the cells 3*k* − 2 and 3*k* − 1 belong to the clause $`c_k`$. The cells 0, 3, 6, ... are **separators**. If $`x_i`$ appears in $`c_k`$, there are the edges from cell 3*k* − 2 of row *i* to $`c_k`$, and from $`c_k`$ to cell 3*k* − 1. If ¬$`x_i`$ appears in $`c_k`$, there are the opposite ones: from cell 3*k* − 1 to $`c_k`$, and from $`c_k`$ to cell 3*k* − 2.
+4. *If the formula is satisfiable, there is a path.* Take values that make it true. Go from $`u_0`$ through all rows to $`u_n`$. Go through row *i* to the right if $`x_i`$ is true, and to the left if it is false. This visits everything except the clauses. For each clause, choose one true literal. It belongs to some row *i*. If the literal is $`x_i`$, we go to the right there, and on the way from cell 3*k* − 2 to cell 3*k* − 1, we can visit $`c_k`$. If it is ¬$`x_i`$, we go to the left, and we can visit $`c_k`$ between cell 3*k* − 1 and cell 3*k* − 2.
+5. *From a path to values.* Now let there be any path from *s* to *t* that visits each vertex exactly once. Let *p* be one of the two cells for $`c_k`$ in some row, and let *p*′ be the other one, its **partner**. We first show: if the path goes from *p* to $`c_k`$, then it goes next to *p*′. Suppose not. We look at the case *p* = 3*k* − 2, *p*′ = 3*k* − 1. (The other case is the mirror image.)
+6. The path visits *p*′ at some other time. The beginning *s* and the end *t* are joints. So before and after each cell comes another vertex. Which edges can it use there? The edges at *p*′ lead only from and to *p*, the separator 3*k*, and perhaps $`c_k`$. After $`c_k`$ comes another vertex than *p*′, and before $`c_k`$ comes *p*. So $`c_k`$ is not before or after *p*′. After *p* comes $`c_k`$, so *p* is not before *p*′. So before *p*′ comes the separator 3*k*, and after it comes *p*.
+7. Now look at the separator 3*k* − 3 on the other side of *p*. Before *p* comes *p*′, and after *p* comes $`c_k`$. So the path does not use the edges between this separator and *p*. If *k* > 1, the only other neighbor of the separator is the cell 3*k* − 4. The path cannot come from there and also go back there. This is a contradiction.
+8. If *k* = 1, this separator is cell 0, the left end of the row. Its other edges are the one from $`u_{i-1}`$ and the one to $`u_i`$. So the path goes from $`u_{i-1}`$ to cell 0 and then to $`u_i`$. Now look at the right end, cell 3*m*. The path comes there from $`u_{i-1}`$ or from the cell 3*m* − 1. $`u_{i-1}`$ is not possible, because after it comes cell 0. So it comes from cell 3*m* − 1. After it, it must go to $`u_i`$, but before $`u_i`$ comes cell 0. This is a contradiction, too.
+9. *The path without the visits.* So each visit to a clause is a short way from a cell to its partner, and we can replace it by the direct edge. We get a path from $`u_0`$ to $`u_n`$ that visits all joints and all cells, and uses only the edges of step 2. From $`u_{i-1}`$, it goes to one end of row *i*. From there, it must go through the whole row to the other end. For if it left the row before, it could never come back to the other cells: a row can be entered only from $`u_{i-1}`$.
+10. Let $`x_i`$ be true if the path goes through row *i* to the right, and false otherwise. Each clause $`c_k`$ is visited, from a cell *p* to its partner. If *p* = 3*k* − 2 in row *i*, the path goes to the right there, and the edge from *p* to $`c_k`$ exists only because $`x_i`$ appears in $`c_k`$. So $`c_k`$ has a true literal. If *p* = 3*k* − 1, the path goes to the left, $`x_i`$ is false, and ¬$`x_i`$ appears in $`c_k`$. So the formula is true.
 11. The graph has *n* + 1 + *n*(3*m* + 1) + *m* vertices. A few loops write it.
+
 </div>
 
 <figure>
@@ -177,29 +189,33 @@ The separators look like a detail. But step 7 uses them, and without them this p
 **The traveling salesperson.** A person has to visit *v* cities, each exactly once, and come back to the first one. The input gives the distance between each two cities, a whole number ≥ 0, and a limit *B*. Is there a round trip with a length of at most *B*? This problem is called **TSP**.
 
 <div class="thm" id="thm-21-4" data-status="proved" data-uses="20.7 21.3">
+
 **Theorem 21.4 (no directions, and distances).** (a) HAMILTON PATH is NP-complete also for graphs *without* directions.
 
 (b) TSP is NP-complete, even if all distances are 1 or 2.
+
 </div>
 <div class="proof">
+
 1. Both are in NP. The certificate is the order of the vertices.
-2. *(a)* We translate from the problem with directions. Each vertex *v* becomes three vertices $v_{in}$, $v_{mid}$, $v_{out}$, with edges $v_{in}$–$v_{mid}$ and $v_{mid}$–$v_{out}$. Each directed edge from *v* to *w* becomes the edge $v_{out}$–$w_{in}$. The new path must go from $s_{in}$ to $t_{out}$.
+2. *(a)* We translate from the problem with directions. Each vertex *v* becomes three vertices $`v_{in}`$, $`v_{mid}`$, $`v_{out}`$, with edges $`v_{in}`$–$`v_{mid}`$ and $`v_{mid}`$–$`v_{out}`$. Each directed edge from *v* to *w* becomes the edge $`v_{out}`$–$`w_{in}`$. The new path must go from $`s_{in}`$ to $`t_{out}`$.
 3. A path in the old graph gives a path in the new one: go through each group of three from in to out.
-4. For the other direction, take a path from $s_{in}$ to $t_{out}$ through all vertices. We show that it goes through the groups one after the other, each in the order in, mid, out. It begins with $s_{in}$. Suppose that it has just come to some $v_{in}$, and that all groups before are complete. $v_{mid}$ is not an end of the path. So it has a vertex before it and one after it, and these must be its only two neighbors, $v_{in}$ and $v_{out}$. So $v_{mid}$ stands next to $v_{in}$ in the path, and because it was not visited before, it comes directly after it. Then comes $v_{out}$. The neighbors of $v_{out}$ are $v_{mid}$ and vertices $w_{in}$ for edges from *v* to *w*. So if the path goes on, it comes to such a $w_{in}$. The groups in this order are a path in the old graph.
+4. For the other direction, take a path from $`s_{in}`$ to $`t_{out}`$ through all vertices. We show that it goes through the groups one after the other, each in the order in, mid, out. It begins with $`s_{in}`$. Suppose that it has just come to some $`v_{in}`$, and that all groups before are complete. $`v_{mid}`$ is not an end of the path. So it has a vertex before it and one after it, and these must be its only two neighbors, $`v_{in}`$ and $`v_{out}`$. So $`v_{mid}`$ stands next to $`v_{in}`$ in the path, and because it was not visited before, it comes directly after it. Then comes $`v_{out}`$. The neighbors of $`v_{out}`$ are $`v_{mid}`$ and vertices $`w_{in}`$ for edges from *v* to *w*. So if the path goes on, it comes to such a $`w_{in}`$. The groups in this order are a path in the old graph.
 5. *(b)* We translate from (a). Let the graph have *v* vertices. The cities are the vertices and one new city *h*. The distance between two vertices is 1 if they are neighbors, and 2 if not. The distance from *h* to *s* and to *t* is 1, and to all others 2. The limit is *B* = *v* + 1.
 6. A path from *s* to *t* through all vertices becomes a round trip: *h*, then the path, then back to *h*. It has *v* + 1 steps of length 1.
 7. A round trip has *v* + 1 steps, and each has a length of at least 1. If the sum is at most *v* + 1, each step has the length 1. So the cities before and after *h* are *s* and *t*. The rest is a path between them that uses only edges of the graph.
 8. Both translations are fast: they need one pass over the edges, or over all pairs of vertices.
+
 </div>
 
 ### Check yourself
 
-1. In Theorem 21.4(a), what goes wrong if we use only two vertices, $v_{in}$ and $v_{out}$, for each vertex?
+1. In Theorem 21.4(a), what goes wrong if we use only two vertices, $`v_{in}`$ and $`v_{out}`$, for each vertex?
 2. TSP asks: "is there a round trip with length at most *B*?" In practice, one wants the shortest trip. Suppose that a fast program answers the question. How do you find the *length* of the shortest trip quickly?
 
 <details><summary>Answers</summary>
 
-1. The path could go backward through a group. Take the graph with the edges from *s* to *a*, from *a* to *s*, and from *s* to *t*. There is no path from *s* to *t* that visits *a*. But the new graph has the path $s_{in}, a_{out}, a_{in}, s_{out}, t_{in}, t_{out}$. With the vertex $s_{mid}$, this is not possible: after $s_{in}$ must come $s_{mid}$.
+1. The path could go backward through a group. Take the graph with the edges from *s* to *a*, from *a* to *s*, and from *s* to *t*. There is no path from *s* to *t* that visits *a*. But the new graph has the path $`s_{in}, a_{out}, a_{in}, s_{out}, t_{in}, t_{out}`$. With the vertex $`s_{mid}`$, this is not possible: after $`s_{in}`$ must come $`s_{mid}`$.
 2. Search with halving: ask for *B* in the middle between 0 and twice the sum of all distances, then for the middle of the half that remains, and so on. If this number has *d* binary digits, these are about *d* questions.
 
 </details>
@@ -209,21 +225,25 @@ The separators look like a detail. But step 7 uses them, and without them this p
 SUBSET-SUM was our first example in Chapter 20: given numbers and a target, is there a group with exactly this sum? Numbers have no edges and no clauses. How can a sum check a formula? The trick is to use the *digits* as separate columns.
 
 <div class="thm" id="thm-21-5" data-status="proved" data-uses="20.4 20.7 20.10">
+
 **Theorem 21.5 (sums).** (a) SUBSET-SUM is NP-complete.
 
 (b) PARTITION is NP-complete: given is a list of whole numbers ≥ 0. Can one divide it into two groups with the same sum?
+
 </div>
 <div class="proof">
+
 1. Both are in NP. The certificate gives one bit for each number.
-2. *(a) The translation.* Let the formula have the variables $x_1, \ldots, x_n$ and the clauses $c_1, \ldots, c_m$. All numbers have *n* + *m* decimal digits: one column for each variable and one column for each clause.
-3. For each literal ($x_i$ and ¬$x_i$), there is one number. It has a 1 in the column of the variable $x_i$. In the column of each clause, it has the number of times that this literal appears there (usually 0 or 1). For each clause, there are two more numbers: one has a 1 in the column of this clause, and the other one has a 2. All other digits are 0. The target has a 1 in each column of a variable, and a 4 in each column of a clause.
+2. *(a) The translation.* Let the formula have the variables $`x_1, \ldots, x_n`$ and the clauses $`c_1, \ldots, c_m`$. All numbers have *n* + *m* decimal digits: one column for each variable and one column for each clause.
+3. For each literal ($`x_i`$ and ¬$`x_i`$), there is one number. It has a 1 in the column of the variable $`x_i`$. In the column of each clause, it has the number of times that this literal appears there (usually 0 or 1). For each clause, there are two more numbers: one has a 1 in the column of this clause, and the other one has a 2. All other digits are 0. The target has a 1 in each column of a variable, and a 4 in each column of a clause.
 4. *There is never a carry.* The sum of all digits in the column of a clause is at most 3 + 1 + 2 = 6, because a clause has at most three literals. In the column of a variable it is 2. So the digits of a sum are the sums of the digits, for each group of the numbers.
 5. *If the formula is satisfiable, there is a group.* Take the number of each literal that is true. This gives a 1 in each column of a variable. In the column of a clause, it gives 1, 2, or 3, because at least one literal is true. With the two extra numbers, one can add 3 = 1 + 2, or 2, or 1. So one gets 4.
-6. *If there is a group with this sum, the formula is satisfiable.* Because of the columns of the variables, the group contains exactly one of the numbers for $x_i$ and ¬$x_i$. Make this literal true. In the column of a clause, the extra numbers give at most 3. The digit is 4, so at least 1 comes from a literal in the group. This literal is true, and it appears in the clause.
+6. *If there is a group with this sum, the formula is satisfiable.* Because of the columns of the variables, the group contains exactly one of the numbers for $`x_i`$ and ¬$`x_i`$. Make this literal true. In the column of a clause, the extra numbers give at most 3. The digit is 4, so at least 1 comes from a literal in the group. This literal is true, and it appears in the clause.
 7. The numbers have *n* + *m* digits, and there are 2*n* + 2*m* of them. This is a polynomial length.
 8. *(b)* We show SUBSET-SUM ≤ₚ PARTITION. Let the numbers have the sum *A*, and let *s* be the target. Add one more number, *d* = |*A* − 2*s*|.
 9. Let *A* ≥ 2*s*. Then all numbers together have the sum 2*A* − 2*s*, so each of the two groups needs *A* − *s*. The group *without* *d* consists of old numbers with the sum *A* − *s*. The other old numbers have the sum *s*. And if some old numbers have the sum *s*, put *d* to them: *s* + *A* − 2*s* = *A* − *s*.
 10. Let *A* < 2*s*. Then all numbers together have the sum 2*s*, so each group needs *s*. The group without *d* consists of old numbers with the sum *s*. And if some old numbers have the sum *s*, all the others together with *d* have the sum *A* − *s* + 2*s* − *A* = *s*.
+
 </div>
 
 <figure>
@@ -234,15 +254,19 @@ SUBSET-SUM was our first example in Chapter 20: given numbers and a target, is t
 If numbers are small, SUBSET-SUM is easy.
 
 <div class="thm" id="thm-21-6" data-status="proved" data-uses="19.8">
+
 **Theorem 21.6 (a table for small numbers).** A RAM program decides SUBSET-SUM for *n* ≥ 1 numbers and a target *s* with at most a constant times *n* × (*s* + 1) instructions. So the problem is in P if all numbers are written in *unary*, that is, the number 5 is written as 11111.
+
 </div>
 <div class="proof">
+
 1. Use a table with the fields 0 to *s*. At first, only field 0 is marked. For each number *a*, go through the fields from *s* down to *a*. If field *j* − *a* is marked, mark field *j*, too. At the end, look at field *s*.
 2. After the first *i* numbers, field *j* is marked if and only if a group of these numbers has the sum *j*. This follows by induction: such a group contains the last number or not. (Going down makes sure that field *j* − *a* still belongs to the numbers before *a*.)
 3. For each number, these are at most *s* + 1 fields with a constant number of instructions each. (A number larger than *s* is skipped.) In unary, the input has at least *s* letters and at least *n* signs, because the numbers are separated. So *n* × (*s* + 1) is a polynomial in the length of the input. The numbers in the program are at most as long as the input. So by Theorem 19.8, the problem is in P.
+
 </div>
 
-There is no contradiction to Theorem 21.5. The numbers in its proof have *n* + *m* digits, so *s* is about $10^{n+m}$, and the table would be enormous. Problems of this kind are called *weakly* NP-complete: with short numbers, they are easy. CLIQUE is different. Its hardness does not come from long numbers.
+There is no contradiction to Theorem 21.5. The numbers in its proof have *n* + *m* digits, so *s* is about $`10^{n+m}`$, and the table would be enormous. Problems of this kind are called *weakly* NP-complete: with short numbers, they are easy. CLIQUE is different. Its hardness does not come from long numbers.
 
 The **knapsack** problem is a close relative: each object has a weight and a value, and one wants the largest value with a limited weight. SUBSET-SUM is the special case in which weight and value are the same.
 
@@ -265,16 +289,20 @@ The **knapsack** problem is a close relative: each object has a weight and a val
 **BACKREF.** Given are a pattern with groups and backreferences, and a text. Does the pattern match the whole text?
 
 <div class="thm" id="thm-21-7" data-status="proved" data-uses="20.4 20.7 20.10">
+
 **Theorem 21.7 (backreferences).** BACKREF is NP-hard, even for patterns that contain no star.
+
 </div>
 <div class="proof">
+
 *Idea.* Give the pattern one letter x and two groups that want it. Exactly one of them gets it. This is the choice between true and false.
 
-1. *The translation.* For each variable, the pattern contains `(x?)(x?),` and the text contains `x,`. Here `x?` means "x or nothing". So the variable number *i* has the groups number 2*i* − 1 and 2*i*. For each clause, the pattern contains, for example, `(?:\1|\4|\5),`, and the text contains `x,`. The brackets `(?: )` only hold the alternatives together. They are not a numbered group. The literal $x_i$ becomes the backreference with the number 2*i* − 1, and ¬$x_i$ the one with the number 2*i*.
+1. *The translation.* For each variable, the pattern contains `(x?)(x?),` and the text contains `x,`. Here `x?` means "x or nothing". So the variable number *i* has the groups number 2*i* − 1 and 2*i*. For each clause, the pattern contains, for example, `(?:\1|\4|\5),`, and the text contains `x,`. The brackets `(?: )` only hold the alternatives together. They are not a numbered group. The literal $`x_i`$ becomes the backreference with the number 2*i* − 1, and ¬$`x_i`$ the one with the number 2*i*.
 2. *What a match looks like.* The pattern can produce a comma only with its own commas, and it has as many commas as the text. So each piece of the pattern between two commas must match exactly one letter x.
 3. So for each variable, exactly one of the two groups contains x, and the other one is empty. Call the variable true if it is the first one.
 4. In the piece of a clause, a backreference to a group with x matches x, and a backreference to an empty group matches nothing. So the piece can match x if and only if one of its literals is true.
 5. So the pattern matches the text if and only if the formula is satisfiable. Pattern and text are written in one walk over the formula.
+
 </div>
 
 You can try this in Python, with fewer than 50 variables. (Python reads `\100` as something else.) Figure 21.7 shows the time that Python needs for a formula that *cannot* be true. With each new variable, the time is about twice as long.
@@ -291,13 +319,17 @@ So an engine that is always fast (in polynomial time) *and* offers backreference
 **INSTALL.** Given is a finite list of packages. Each package has a list of *needs*. Each need is a list of packages, and at least one of them must be installed. There is also a list of *conflicts*: pairs of packages that must not both be installed. Can one install the package *a*?
 
 <div class="thm" id="thm-21-8" data-status="proved" data-uses="20.4 20.7 20.10">
+
 **Theorem 21.8 (installing software).** INSTALL is NP-complete.
+
 </div>
 <div class="proof">
+
 1. It is in NP. The certificate is the set of installed packages.
 2. *The translation from 3-SAT.* For each variable *x*, there are two packages, "*x* version 1" and "*x* version 0", with a conflict between them. For each clause, there is a package that has one need: a list with one package for each literal of the clause, version 1 for *x* and version 0 for ¬*x*. And there is the package *a*, which has one need for each clause: the package of this clause.
 3. The translation is one pass over the formula. *If the formula is satisfiable,* install *a*, all clause packages, and for each variable the version that is its value. All needs are fulfilled, and there is no conflict.
 4. *If a can be installed,* all clause packages are installed. For each clause, at least one version package of its literals is installed. For no variable, both versions are installed. So give each variable the value of its installed version (or any value, if there is none). Then each clause has a true literal.
+
 </div>
 
 So "dependency hell" is a real mathematical difficulty. The European project EDOS showed the hardness in a report of 2005, for the packages of the Linux system Debian. Then its members used a SAT solver to check all these packages [2]. Russ Cox wrote about this for the package managers of programming languages in 2016 [3], and our proof follows his idea. There are two ways out, and both are used. Some package managers contain a SAT solver, or a program that works like one (Chapter 22). The Go language takes the other way, which Cox proposed: it changed the problem. A package may only say "at least this version", and it cannot forbid other packages. Then there is always a simple answer: for each package, take the largest version that somebody asks for [15].
@@ -334,7 +366,9 @@ A small change can turn an easy problem into a hard one.
 Are there problems between the two sides, in NP, not in P, and not NP-complete? If P ≠ NP, the answer is yes.
 
 <div class="thm" id="thm-21-9" data-status="cited" data-uses="20.6">
+
 **Theorem 21.9 (Ladner).** If P ≠ NP, there is a language in NP that is neither in P nor NP-complete. (Richard Ladner, 1975 [4].)
+
 </div>
 
 Ladner's language is made only for this purpose. For problems from practice, we do not know such a proof. A candidate is the question whether a number *N* has a divisor between 2 and a given limit. It is in NP, and no polynomial method is known. But there is a good reason to believe that it is not NP-complete: here, also the answer "no" has a short certificate. (We come back to this in Chapter 22.)
