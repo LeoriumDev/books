@@ -5,6 +5,7 @@ This is the text of the free textbooks at leorium.com. The websites are the best
 | Book | Read it | Text |
 |---|---|---|
 | Computer Architecture: Principles and Experiments | [leorium.com/arch](https://leorium.com/arch/) | [arch/](arch/README.md) |
+| Software Engineering: A Hands-On Guide | [leorium.com/software-engineering](https://leorium.com/software-engineering/) | [software-engineering/](software-engineering/README.md) |
 
 ## Report a mistake
 

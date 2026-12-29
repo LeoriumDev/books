@@ -10,6 +10,7 @@ body:
       label: Book
       options:
         - Computer Architecture
+        - Software Engineering
     validations:
       required: true
   - type: input
