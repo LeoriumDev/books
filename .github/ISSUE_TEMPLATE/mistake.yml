@@ -10,6 +10,7 @@ body:
       label: Book
       options:
         - Computer Architecture
+        - Theory of Computation
         - Software Engineering
     validations:
       required: true
